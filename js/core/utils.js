@@ -41,10 +41,7 @@ function openState(s) {
   return { open, text: off ? "วันนี้ร้านหยุด" : open ? `เปิดอยู่ · ปิด ${m[3]}:${m[4]}` : `ปิดแล้ว · เปิด ${m[1]}:${m[2]}` };
 }
 
-// ===== แผนที่ =====
-const mapQuery = s => s.name + " " + (s.addr || "พัทลุง");
-const maps = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery(s));
-const mapEmbed = s => "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery(s)) + "&z=15&output=embed";
+// แผนที่: geo / mapQuery / maps / mapEmbed อยู่ใน config.js (ใช้ร่วมกับหลังบ้าน)
 
 // แชร์ลิงก์
 function shareLink(title, url) {

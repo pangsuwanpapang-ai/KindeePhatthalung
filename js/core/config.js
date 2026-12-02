@@ -39,3 +39,25 @@ const GAL_KINDS = { food: ["🍽️", "เมนูแนะนำ"], vibe: ["�
 
 // ล้างอักษรไอคอนที่ติดมาจากการคัดลอก Google Maps (แสดงเป็นกล่อง □) ให้เป็นตัวคั่น ·
 const cleanTxt = t => t == null ? t : String(t).replace(/\s*[\uE000-\uF8FF]+\s*/g, " · ").replace(/^\s*·\s*|\s*·\s*$/g, "").replace(/\s{2,}/g, " ").trim();
+
+// ===== แผนที่ (ใช้ทั้งหน้าเว็บและหลังบ้าน) =====
+// p = ร้านหรือข่าว: {name, addr, loc} โดย loc = ลิงก์ Google Maps หรือพิกัด "7.6166, 100.0740"
+function geo(p) {
+  const t = String(p && p.loc || "");
+  const m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)
+    || t.match(/[@=/](-?\d{1,2}\.\d{3,}),\s*(-?\d{1,3}\.\d{3,})/)
+    || t.match(/^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/);
+  if (!m) return null;
+  const lat = +m[1], lng = +m[2];
+  return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
+}
+// ลิงก์ Google Maps ที่เปิดได้ตรง ๆ (รวมลิงก์สั้น maps.app.goo.gl ที่อ่านพิกัดไม่ได้)
+const mapLink = p => { const t = String(p && p.loc || "").trim(); return /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.[a-z.]+\/maps)\//.test(t) ? t : null };
+function mapQuery(p) {
+  const g = geo(p); if (g) return g.lat + "," + g.lng;
+  const pc = String(p.addr || "").match(/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}/); // Plus Code จาก Google Maps
+  return pc ? pc[0] + " Phatthalung" : [p.name, p.addr || "พัทลุง"].filter(Boolean).join(" ");
+}
+const hasPlace = p => !!(p && (p.loc || p.addr || p.name));
+const maps = p => mapLink(p) || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery(p));
+const mapEmbed = p => "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery(p)) + "&z=" + (geo(p) ? 17 : 15) + "&output=embed";

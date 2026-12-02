@@ -16,7 +16,7 @@ function randomPage() {
 const rdChip = (on, l, fn) => `<button class="fchip ${on ? "on" : ""}" onclick="${fn};RD.pick=null;refresh()">${l}</button>`;
 const rdPool = () => SHOPS.filter(s => (!RD.cat || s.cat == RD.cat) && (!RD.budget || (s.pmax && s.pmax <= RD.budget)));
 const reelHTML = s => `<span class="e">${CATS[s.cat] ? CATS[s.cat][0] : "🍽️"}</span>${esc(s.name)}`;
-const rdResult = s => `${secHead("🎉 ได้ร้านนี้!")}<div class="grid">${shopCard(s)}</div><div class="row" style="margin-top:12px"><a class="btn" href="${link("shop/" + s.id)}">ดูรายละเอียดร้าน</a><a class="btn ghost" href="${maps(s)}" target="_blank" rel="noopener">🧭 นำทางเลย</a></div>`;
+const rdResult = s => `${secHead("🎉 ได้ร้านนี้!")}<div class="grid">${shopCard(s)}</div><div class="row" style="margin-top:12px"><a class="btn" href="${link("shop/" + s.id)}">ดูรายละเอียดร้าน</a><a class="btn ghost" href="${esc(maps(s))}" target="_blank" rel="noopener">🧭 นำทางเลย</a></div>`;
 
 function spin() {
   if (RD.spinning) return;

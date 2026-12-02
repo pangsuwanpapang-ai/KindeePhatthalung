@@ -16,12 +16,20 @@ ${imgField(d.u, "newsPickImg", "newsRemoveImg()", "รูปข่าว")}
 <label class="lb">ประเภท<select id="nf_k">${NEWS_KINDS.map(x => `<option ${d.k == x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
 <label class="lb">หัวข้อข่าว *<input id="nf_t" value="${esc(d.t)}"></label>
 <label class="lb">รายละเอียด<textarea id="nf_b" rows="4">${esc(d.b)}</textarea></label>
+<div class="lb" style="margin-top:14px">📍 สถานที่ (ไม่ใส่ก็ได้ ถ้าใส่ หน้าข่าวจะมีปุ่มนำทางและแผนที่)</div>
+<label class="lb">เป็นร้านที่มีในเว็บแล้ว?<select id="nf_sid" onchange="newsRead();render()"><option value="">ไม่ใช่ / ใส่ที่ตั้งเอง</option>${SITE.shops.map(s => `<option value="${s.id}" ${d.sid == s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>
+${d.sid ? `<div class="mut">ใช้ที่ตั้งของร้านนี้ และหน้าข่าวจะมีปุ่ม "ดูร้าน"</div>` : `<label class="lb">ชื่อสถานที่ / ชื่อร้าน<input id="nf_where" value="${esc(d.where)}" placeholder="เช่น ระดา RADA (Rada Camp & Chill)"></label>
+<label class="lb">ที่อยู่<input id="nf_addr" value="${esc(d.addr)}" placeholder="เช่น 404 ตำบลลำปำ อำเภอเมืองพัทลุง"></label>
+<label class="lb">ลิงก์ Google Maps หรือพิกัด<input id="nf_loc" value="${esc(d.loc)}" placeholder="วางลิงก์จาก Google Maps หรือพิกัด เช่น 7.6166, 100.0740" onchange="mapPrev(this.closest('.box'))"></label>${mapHelp()}`}
 <div class="row"><button class="btn" onclick="newsSave()">💾 ตกลง</button><button class="btn alt" onclick="newsCancel()">ยกเลิก</button></div></div>`;
 }
 
 function newsRead() {
   const d = NEWS_EDIT.d;
   if ($("#nf_t")) { d.k = $("#nf_k").value; d.t = $("#nf_t").value.trim(); d.b = $("#nf_b").value.trim() }
+  if ($("#nf_sid")) d.sid = +$("#nf_sid").value || null;
+  for (const k of ["where", "addr", "loc"]) { const e = $("#nf_" + k); if (e) d[k] = cleanTxt(e.value) || null }
+  if (d.sid) d.where = d.addr = d.loc = null;
 }
 
 const newsOrigImg = () => NEWS_EDIT.i >= 0 ? SITE.news[NEWS_EDIT.i].u : null;

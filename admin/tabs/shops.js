@@ -23,7 +23,7 @@ function shopForm() {
   return `<h2>${SHOP_EDIT.orig ? "แก้ไขร้าน" : "เพิ่มร้านใหม่"}</h2><div class="box">
 ${imgField(d.img, "shopPickImg", "shopRemoveImg()", "รูปปก")}
 ${galleryEditor(d)}
-${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="${esc(d[k])}"></label>`).join("")}
+${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="${esc(d[k])}" ${k == "loc" ? `placeholder="วางลิงก์จาก Google Maps หรือพิกัด เช่น 7.6166, 100.0740" onchange="mapPrev(this.closest('.box'))"` : ""}></label>${k == "loc" ? mapHelp() : ""}`).join("")}
 <label class="lb">หมวดหมู่<select id="sf_cat"><option value="">ยังไม่จัดหมวด</option>${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${d.cat == k ? "selected" : ""}>${c[0]} ${c[1]}</option>`).join("")}</select></label>
 <label class="lb">ราคาสูงสุดต่อคน (ตัวเลข ใช้กับตัวกรองงบ)<input id="sf_pmax" type="number" min="0" value="${d.pmax || ""}"></label>
 <label class="lb">จุดเด่นของร้าน<textarea id="sf_desc" rows="3">${esc(d.desc)}</textarea></label>
@@ -41,7 +41,7 @@ function shopRead() {
 
 function shopNew() {
   const id = Math.max(0, ...SITE.shops.map(s => s.id)) + 1;
-  SHOP_EDIT = { orig: null, d: { id, name: "", cat: null, sub: null, addr: null, tel: null, hours: null, price: null, pmax: null, desc: null, img: null, gallery: [] } };
+  SHOP_EDIT = { orig: null, d: { id, name: "", cat: null, sub: null, addr: null, loc: null, tel: null, hours: null, price: null, pmax: null, desc: null, img: null, gallery: [] } };
   render();
 }
 

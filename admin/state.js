@@ -64,6 +64,28 @@ function imgField(path, onPick, onRemove, label = "รูป") {
 <div><label class="btn alt sm">📷 ${path ? "เปลี่ยน" : "เพิ่ม"}${label}<input type="file" accept="image/*" hidden onchange="${onPick}(this.files[0]);this.value=''"></label>${path ? ` <button class="btn alt sm" onclick="${onRemove}">🗑️ ลบ${label}</button>` : ""}</div></div>`;
 }
 
+// ===== ตำแหน่งบนแผนที่ (ช่อง loc ของร้านและข่าว) =====
+function mapHelp() {
+  return `<details class="maphelp"><summary>วิธีเอาลิงก์จาก Google Maps</summary><ol>
+<li>เปิด Google Maps แล้วค้นหาร้าน หรือกดค้างตรงจุดที่ร้านตั้งอยู่</li>
+<li>กด <b>แชร์</b> แล้ว <b>คัดลอกลิงก์</b> นำมาวางในช่องนี้ (หรือคัดลอกตัวเลขพิกัด เช่น 7.6166, 100.0740)</li>
+<li>กด <b>ดูตำแหน่ง</b> ด้านล่าง เพื่อเช็กว่าหมุดตรงร้าน</li></ol></details>
+<div class="row" style="margin:4px 0 8px"><button type="button" class="btn alt sm" onclick="mapPrev(this.closest('.box'))">🔎 ดูตำแหน่งบนแผนที่</button><span class="mapnote mut"></span></div><div class="mapprev"></div>`;
+}
+
+// แสดงแผนที่ตัวอย่างจากค่าที่กรอกในฟอร์ม (ร้าน: sf_*, ข่าว: nf_*)
+function mapPrev(box) {
+  if (!box) return;
+  const v = id => { const e = box.querySelector("#" + id); return e ? e.value.trim() : "" };
+  const p = { name: v("sf_name") || v("nf_where"), addr: v("sf_addr") || v("nf_addr"), loc: v("sf_loc") || v("nf_loc") };
+  const note = box.querySelector(".mapnote"), out = box.querySelector(".mapprev");
+  if (!hasPlace(p)) { note.textContent = "ใส่ชื่อ ที่อยู่ หรือลิงก์ก่อน"; out.innerHTML = ""; return }
+  note.textContent = geo(p) ? "✅ ใช้พิกัดจากลิงก์ หมุดจะตรงจุด"
+    : mapLink(p) ? "ℹ️ ลิงก์สั้นอ่านพิกัดไม่ได้: ปุ่มนำทางจะใช้ลิงก์นี้ แต่แผนที่ในหน้าเว็บค้นจากชื่อ/ที่อยู่ (ถ้าอยากให้ตรงเป๊ะ ใช้ลิงก์ยาวหรือพิกัด)"
+    : p.loc ? "⚠️ อ่านลิงก์/พิกัดนี้ไม่ได้ ตอนนี้ค้นจากชื่อและที่อยู่แทน" : "ℹ️ ค้นจากชื่อและที่อยู่ อาจคลาดเคลื่อน ใส่ลิงก์ Google Maps จะแม่นกว่า";
+  out.innerHTML = `<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(mapEmbed(p))}" title="ตัวอย่างแผนที่"></iframe>`;
+}
+
 // ===== เผยแพร่ =====
 async function publish() {
   if (BUSY || !CHANGES.length) return;
