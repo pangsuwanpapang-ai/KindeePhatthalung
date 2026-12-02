@@ -4,18 +4,38 @@
 .hh{position:relative;overflow:hidden;border-radius:28px;padding:38px 22px 30px;color:#fff;background:
   radial-gradient(circle at 85% 15%,#f4b42e66,transparent 40%),
   radial-gradient(circle at 10% 90%,#e86a9255,transparent 45%),
-  linear-gradient(135deg,#0f6e68,#123f3c)}
-.hh::after{content:"🪷";position:absolute;right:-10px;bottom:-24px;font-size:9rem;opacity:.16;transform:rotate(-12deg)}
+  linear-gradient(135deg,#ff6f91 0%,#ff9a8b 45%,#ffc36b 100%)}
+.hh{padding-bottom:46px;box-shadow:0 16px 40px #ff6f9140}
+.hh::after{content:"🍓";position:absolute;right:-6px;bottom:4px;font-size:8rem;opacity:.22;transform:rotate(-14deg);animation:bob 5s ease-in-out infinite}
+.hh>*{position:relative;z-index:1}
+.hh::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;pointer-events:none;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.9' d='M0 30V12c18 0 18 14 36 14s14-16 30-16 16 10 32 10 12-14 30-14 20 18 38 18 16-12 32-12 14 8 30 8 18-14 36-14 16 16 34 16 14-10 30-10 16 6 32 6 14-8 30-8V30z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.9' d='M0 30V12c18 0 18 14 36 14s14-16 30-16 16 10 32 10 12-14 30-14 20 18 38 18 16-12 32-12 14 8 30 8 18-14 36-14 16 16 34 16 14-10 30-10 16 6 32 6 14-8 30-8V30z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.hh .greet{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 14px;font-family:Prompt,sans-serif;font-size:.95rem}
+.hh .greet .chip{background:#fff;color:var(--pri2);border:0;cursor:pointer;text-decoration:none}
+@keyframes bob{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-10px)}}
+
+/* ลูกเล่นหวาน ๆ */
+.cat{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cat:hover{transform:translateY(-4px) rotate(-1.5deg) scale(1.03)}
+.cat:hover .e{animation:jelly .6s}
+@keyframes jelly{0%,100%{transform:scale(1)}30%{transform:scale(1.25,.8)}50%{transform:scale(.85,1.15)}70%{transform:scale(1.08,.95)}}
+.card .heart.on{animation:beat .45s}
+@keyframes beat{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+.logo .mk{cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .mk{transform:rotate(-12deg) scale(1.1)}
+.craving{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 16px;border-radius:var(--r);background:var(--card);border:1.5px dashed var(--lotus);box-shadow:var(--shadow)}
+.craving .e{font-size:2rem}
+.craving b{font-family:Prompt,sans-serif}
 .hh .kicker{display:inline-block;background:#ffffff22;border:1px solid #ffffff33;border-radius:99px;padding:3px 12px;font-size:.82rem;margin-bottom:10px}
 .hh h1{font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:8px}
 .hh h1 em{font-style:normal;color:var(--acc)}
 .hh p{margin:0 0 18px;opacity:.9;max-width:520px}
 .hh .search{max-width:560px}
-.hh .search input{border:0;box-shadow:0 6px 20px #0003;color:#1f2a28;background:#fff}
+.hh .search input{border:0;box-shadow:0 6px 20px #0003;color:#3d2630;background:#fff}
 .hh .stat{display:flex;gap:18px;margin-top:16px;font-size:.85rem;opacity:.9;flex-wrap:wrap}
 .hh .stat b{font-family:Prompt,sans-serif;font-size:1.1rem;color:var(--acc)}
 
-.cta-rand{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(135deg,var(--pri),#f08a3c);color:#fff;cursor:pointer;box-shadow:0 8px 24px #e2553b44;transition:transform .2s}
+.cta-rand{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(135deg,#b97cff,#ff7bb0);color:#fff;cursor:pointer;box-shadow:0 8px 24px #b97cff55;transition:transform .2s}
 .cta-rand:hover{transform:translateY(-2px)}
 .cta-rand .dice{font-size:2.4rem;animation:wob 2.5s infinite}
 @keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-15deg)}90%{transform:rotate(15deg)}95%{transform:rotate(-8deg)}}
@@ -44,13 +64,13 @@
 .hscroll>*{scroll-snap-align:start}
 
 /* ---- ค้นหา ---- */
-.filters{position:sticky;top:var(--top);z-index:10;background:var(--bg);padding:10px 0 4px;margin:0 -2px}
+.filters{position:sticky;top:var(--top);z-index:10;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 8px 4px;margin:0 -8px;border-radius:0 0 18px 18px}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
 .toolbar select{width:auto;margin:0;padding:7px 12px;border-radius:99px;font-size:.9rem}
 
 /* ---- หน้าร้าน ---- */
 .cover{position:relative;height:min(42vw,320px);min-height:180px;border-radius:24px;overflow:hidden;display:grid;place-items:center;font-size:5rem;background-size:cover;background-position:center}
-.cover .back{position:absolute;left:12px;top:12px;background:#fffe;color:#1f2a28}
+.cover .back{position:absolute;left:12px;top:12px;background:#fffe;color:#3d2630}
 .shop-head{margin:-34px 12px 0;position:relative;background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);border:1px solid var(--line)}
 .shop-head h1{font-size:clamp(1.35rem,4.5vw,1.9rem)}
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
@@ -75,13 +95,13 @@
 .rv .t{white-space:pre-wrap;word-break:break-word}
 
 /* ---- สุ่มร้าน ---- */
-.slot{position:relative;border-radius:28px;padding:26px 18px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(circle at 50% 0%,#f08a3c,#e2553b 45%,#8e2416);box-shadow:0 12px 36px #e2553b55}
-.slot .win{background:#fff;color:#1f2a28;border-radius:20px;min-height:170px;display:grid;place-items:center;padding:18px;margin:14px auto;max-width:460px;box-shadow:inset 0 -6px 0 #0001,0 6px 0 #0002}
+.slot{position:relative;border-radius:28px;padding:26px 18px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(circle at 50% 0%,#ffb08a,#ff5d7d 45%,#a8325e);box-shadow:0 12px 36px #ff5d7d55}
+.slot .win{background:#fff;color:#3d2630;border-radius:20px;min-height:170px;display:grid;place-items:center;padding:18px;margin:14px auto;max-width:460px;box-shadow:inset 0 -6px 0 #0001,0 6px 0 #0002}
 .slot .reel{font-family:Prompt,sans-serif;font-size:clamp(1.2rem,4.5vw,1.7rem);font-weight:700;line-height:1.3}
 .slot .reel .e{font-size:3rem;display:block}
 .slot.spinning .reel{animation:blur .09s infinite}
 @keyframes blur{50%{transform:translateY(-3px);filter:blur(1px)}}
-.slot .btn.big{background:var(--acc);color:#1f2a28;box-shadow:0 6px 0 #b98411}
+.slot .btn.big{background:var(--acc);color:#3d2630;box-shadow:0 6px 0 #d98a1a}
 .slot .btn.big:active{transform:translateY(4px);box-shadow:0 2px 0 #b98411}
 .burst{position:absolute;inset:0;pointer-events:none}
 .burst span{position:absolute;top:50%;left:50%;font-size:1.6rem;animation:fly 1s ease-out forwards}
@@ -115,7 +135,7 @@
 @media(max-width:760px){#fab{padding:0;width:56px;justify-content:center}#fab .lbl{display:none}#fab .face{width:56px;height:56px}}
 #chat{position:fixed;right:16px;bottom:calc(var(--tab) + 84px + var(--safe-b));z-index:41;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - var(--tab) - 120px));background:var(--card);border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;box-shadow:0 18px 50px #0004;overflow:hidden}
 #chat.on{display:flex;animation:fade .25s}
-#chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,var(--lagoon),#14524d);color:#fff}
+#chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#ff6f91,#ffa07a);color:#fff}
 #chat .hd .face{width:38px;height:38px;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:1.3rem}
 #chat .hd button{margin-left:auto;background:#fff2;color:#fff}
 #msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}

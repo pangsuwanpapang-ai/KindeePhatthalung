@@ -1,32 +1,69 @@
 /* ===== base.css: สี ตัวอักษร และค่าพื้นฐาน =====
-   โทนสี "พัทลุง": พื้นกระดาษข้าว เขียวทะเลน้อย พริกแดง ขมิ้นเหลือง ดอกบัวชมพู */
+   โทนสี "ขนมหวาน": ครีมนมสด สตรอว์เบอร์รี่ พีช มะม่วง มิ้นต์ ช็อกโกแลต
+   (--lagoon คือสีรอง ใช้กับลิงก์/หัวแชต ตอนนี้เป็นสีราสเบอร์รี่) */
 :root{
-  --bg:#fbf7f0; --bg2:#f4ede1; --card:#fff; --ink:#1f2a28; --mut:#6b746f; --line:#ece4d6;
-  --pri:#e2553b; --pri2:#c94129; --acc:#f4b42e; --lagoon:#0f6e68; --lotus:#e86a92; --ok:#2f9e6b;
-  --shadow:0 1px 2px #1f2a280d,0 6px 20px #1f2a2812; --r:18px; --r-sm:12px;
+  --bg:#fff7f3; --bg2:#ffeae4; --card:#fffdfc; --ink:#3d2630; --mut:#8c6b75; --line:#f6dcd6;
+  --pri:#ff5d7d; --pri2:#e8436a; --acc:#ffb546; --lagoon:#c93f78; --lotus:#ff8fb1; --ok:#2fa58f;
+  --peach:#ffc7a8; --mint:#bfeee0; --butter:#ffe7a3; --berry:#f7b6d0;
+  --shadow:0 1px 2px #6b2c3d0d,0 8px 24px #c93f781a; --r:20px; --r-sm:12px;
   --top:64px; --tab:0px; --safe-b:env(safe-area-inset-bottom,0px);
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#111715; --bg2:#18201e; --card:#1b2422; --ink:#edf2ef; --mut:#98a6a0; --line:#2a3532;
-  --pri:#f06a4f; --pri2:#ff8a70; --acc:#f4b42e; --lagoon:#3fb6aa; --lotus:#f08aab; --ok:#4cc38a;
+  --bg:#1c1317; --bg2:#271a20; --card:#2a1d24; --ink:#fbeef2; --mut:#c4a4af; --line:#3e2a33;
+  --pri:#ff7b95; --pri2:#ff9aae; --acc:#ffc163; --lagoon:#ff8fbf; --lotus:#ff9fbe; --ok:#5fd0b6;
+  --peach:#6b3a33; --mint:#1f4a42; --butter:#5a4521; --berry:#5c2440;
   --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark;
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#111715; --bg2:#18201e; --card:#1b2422; --ink:#edf2ef; --mut:#98a6a0; --line:#2a3532;
-  --pri:#f06a4f; --pri2:#ff8a70; --acc:#f4b42e; --lagoon:#3fb6aa; --lotus:#f08aab; --ok:#4cc38a;
+  --bg:#1c1317; --bg2:#271a20; --card:#2a1d24; --ink:#fbeef2; --mut:#c4a4af; --line:#3e2a33;
+  --pri:#ff7b95; --pri2:#ff9aae; --acc:#ffc163; --lagoon:#ff8fbf; --lotus:#ff9fbe; --ok:#5fd0b6;
+  --peach:#6b3a33; --mint:#1f4a42; --butter:#5a4521; --berry:#5c2440;
   --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;min-height:100vh;position:relative;isolation:isolate}
+
+/* ===== พื้นหลังขนมหวาน: ก้อนสีพาสเทลลอยช้า ๆ + เม็ดสปริงเคิล ===== */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(28vmax 28vmax at 12% 18%,var(--berry),transparent 70%),
+    radial-gradient(30vmax 30vmax at 88% 12%,var(--butter),transparent 70%),
+    radial-gradient(32vmax 32vmax at 80% 78%,var(--mint),transparent 70%),
+    radial-gradient(30vmax 30vmax at 18% 85%,var(--peach),transparent 70%),
+    var(--bg);
+  opacity:.75;animation:blobs 28s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg stroke-linecap='round' stroke-width='4'%3E%3Cpath d='M20 24l9 5' stroke='%23ff8fb1'/%3E%3Cpath d='M92 18l4 9' stroke='%23ffc163'/%3E%3Cpath d='M138 52l-8 5' stroke='%2386d9c4'/%3E%3Cpath d='M48 78l9-3' stroke='%23b99cff'/%3E%3Cpath d='M112 98l3 9' stroke='%23ff8fb1'/%3E%3Cpath d='M18 128l8 4' stroke='%2386d9c4'/%3E%3Cpath d='M74 142l9-4' stroke='%23ffc163'/%3E%3Cpath d='M146 136l-4-8' stroke='%23b99cff'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(#000,#0008 60%,#0003);mask-image:linear-gradient(#000,#0008 60%,#0003)}
+:root[data-theme="dark"] body::after{opacity:.14}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{opacity:.14}}
+@keyframes blobs{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(3vmax,-2vmax) rotate(8deg)}100%{transform:translate(-3vmax,2vmax) rotate(-6deg)}}
+
+/* ขนมลอย (สร้างใน js/ui/fx.js) */
+#floaties{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#floaties span{position:absolute;bottom:-60px;opacity:0;animation:floatUp linear infinite;filter:saturate(1.1)}
+@keyframes floatUp{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:var(--o)}90%{opacity:var(--o)}100%{transform:translate(var(--dx),-115vh) rotate(var(--rot));opacity:0}}
+
+/* อนุภาคตอนกดถูกใจ / ไข่อีสเตอร์ */
+.pop{position:fixed;z-index:200;pointer-events:none;font-size:1.3rem;animation:popFly .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes popFly{0%{transform:translate(-50%,-50%) scale(.4)}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+.rain{position:fixed;top:-50px;z-index:200;pointer-events:none;font-size:1.8rem;animation:rain linear forwards}
+@keyframes rain{to{transform:translateY(110vh) rotate(var(--r))}}
+
+/* แถบเลื่อนอ่านลายลูกกวาด */
+#scrollbar{position:fixed;top:0;left:0;height:4px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--pri) 0 8px,#fff 8px 12px,var(--acc) 12px 20px,#fff 20px 24px)}
+
+@media(prefers-reduced-motion:reduce){body::before,#floaties span,.pop,.rain{animation:none!important}#floaties{display:none}}
 h1,h2,h3,.logo,.btn,.chip,.tab{font-family:Prompt,Sarabun,sans-serif}
 h1,h2,h3{line-height:1.25;margin:0}
 h2{font-size:1.3rem}
 a{color:inherit}
 img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
-::selection{background:var(--acc);color:#1f2a28}
+::selection{background:var(--lotus);color:#3d2630}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
 
 /* ===== ยูทิลิตี ===== */

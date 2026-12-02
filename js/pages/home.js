@@ -4,12 +4,13 @@ function homePage() {
   const today = shopOfDay(), top = ranked().slice(0, 8);
   const rec = recent.map(shopById).filter(Boolean).slice(0, 8);
   const nRev = revs.length;
-  return `<section class="hh"><span class="kicker">🪷 เมืองพัทลุง · ${SHOPS.length} ร้านในระบบ</span>
-<h1>วันนี้กิน<em>อะไรดี?</em></h1><p>รวมร้านอร่อยในอำเภอเมืองพัทลุง ค้นหา สุ่ม และอ่านรีวิวจากคนกินจริง</p>
+  return `<section class="hh"><span class="kicker">🍓 เมืองพัทลุง · ${SHOPS.length} ร้านในระบบ</span>
+<h1>วันนี้กิน<em>อะไรดี?</em></h1><p>รวมร้านอร่อยในอำเภอเมืองพัทลุง ค้นหา สุ่ม และอ่านรีวิวจากคนกินจริง</p>${greeting()}
 <form class="search" onsubmit="event.preventDefault();go('explore?q='+encodeURIComponent(this.q.value.trim()))"><input name="q" type="search" placeholder="ค้นหาร้าน เมนู หรือย่าน เช่น ก๋วยเตี๋ยวเรือ" aria-label="ค้นหา"></form>
 <div class="stat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span>${nRev ? `<span><b>${nRev}</b> รีวิว</span>` : ""}</div></section>
 
 <div class="cta-rand" role="button" tabindex="0" onclick="go('random')" onkeydown="if(event.key=='Enter')go('random')"><span class="dice">🎲</span><div class="grow"><b>คิดไม่ออก? ให้เราสุ่มร้านให้</b><span style="opacity:.9;font-size:.9rem">เลือกหมวดหรืองบได้ กดทีเดียวรู้เลยว่ากินร้านไหน</span></div><span style="font-size:1.4rem">→</span></div>
+${fortuneBox()}
 
 ${secHead("หมวดหมู่")}
 <div class="cats">${Object.entries(CATS).map(([k, c]) => {
