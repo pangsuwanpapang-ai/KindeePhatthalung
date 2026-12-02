@@ -106,7 +106,13 @@ window.SITE = {
       "img": null
     }
   ],
-  "catImg": {},
+  "catImg": {
+    "cafe": "images/categories/cafe-1796198626974.jpg",
+    "order": "images/categories/order-1796198641532.jpg",
+    "shabu": "images/categories/shabu-1796198665367.jpg",
+    "noodle": "images/categories/noodle-1796198677031.jpg",
+    "general": "images/categories/general-1796198683516.jpg"
+  },
   "news": [],
   "videos": []
 };
