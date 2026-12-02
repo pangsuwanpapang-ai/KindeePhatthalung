@@ -5,11 +5,16 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // โปรไฟล์สมาชิก: อ่าน/เขียนได้เฉพาะเจ้าของ
+    // โปรไฟล์และข้อมูลส่วนตัวของสมาชิก: อ่าน/เขียนได้เฉพาะเจ้าของ (คนอื่นและแอดมินบนเว็บอ่านไม่ได้)
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'bio', 'av', 'likes', 'created'])
+        && request.resource.data.keys().hasOnly(['name', 'bio', 'av', 'likes', 'created', 'real', 'phone', 'birth', 'gender', 'fav'])
+        && request.resource.data.get('real', '') is string && request.resource.data.get('real', '').size() <= 80
+        && request.resource.data.get('phone', '') is string && request.resource.data.get('phone', '').size() <= 10
+        && request.resource.data.get('birth', '') is string && request.resource.data.get('birth', '').size() <= 10
+        && request.resource.data.get('gender', '') is string && request.resource.data.get('gender', '').size() <= 20
+        && request.resource.data.get('fav', []) is list && request.resource.data.get('fav', []).size() <= 5
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 40
         && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
