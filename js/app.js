@@ -38,20 +38,3 @@ addEventListener("hashchange", () => {
   const h = location.hash.slice(1);
   if (user && h != V && HASH_PAGES.includes(h)) { V = h; render() }
 });
-
-// เชื่อมต่อที่เก็บข้อมูลร่วม (ใช้ได้เมื่อเปิดผ่าน Claude Artifacts เท่านั้น
-// ถ้าเปิดไฟล์ในเครื่องปกติ จะใช้ localStorage แทนโดยอัตโนมัติ)
-(async function init(n) {
-  try {
-    if (!window.claude) { if (n < 20) setTimeout(() => init(n + 1), 500); return }
-    AS = await claude.use("assets");
-    DB = await claude.use("db");
-    if (DB) {
-      DB.collection("videos").orderBy("t", "desc").onSnapshot(s => { vids = s.docs.map(d => d.data()); if (V == "vid") render() }, () => { });
-      DB.collection("news").orderBy("d", "desc").onSnapshot(s => { NW = s.docs.map(d => ({ ...d.data(), id: d.id })); if (V == "news" || V == "home") render() }, () => { });
-      DB.collection("shopimg").onSnapshot(s => { Object.keys(SI).forEach(k => delete SI[k]); s.docs.forEach(d => SI[d.id] = d.data().u); if (V != "vid") render() }, () => { });
-      DB.collection("catimg").onSnapshot(s => { CS = {}; s.docs.forEach(d => CS[d.id] = d.data().u); if (V == "home") render() }, () => { });
-    }
-    if (V == "vid") render();
-  } catch (e) { console.error(e) }
-})(0);

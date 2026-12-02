@@ -10,8 +10,8 @@ const stars = n => n ? "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round
 // ลิงก์ Google Maps
 const maps = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name + " " + (s.addr || "พัทลุง"));
 
-// รูปของร้าน (ออนไลน์ > ในเครื่อง > ในข้อมูลร้าน)
-const gi = s => SI[s.id] || IMG[s.id] || s.img || null;
+// รูปของร้าน (จาก data.js)
+const gi = s => s.img || null;
 
 // ข้อความแจ้งเตือนด้านล่างจอ
 function toast(t) {
@@ -21,19 +21,10 @@ function toast(t) {
   clearTimeout(d._t); d._t = setTimeout(() => d.className = "", 4500);
 }
 
-// ยืนยันการลบโดยกดสองครั้ง
-let _sure = null;
-function sure(k, msg) {
-  if (_sure == k) { _sure = null; return true }
-  _sure = k; toast(msg || "กดอีกครั้งเพื่อยืนยันการลบ");
-  setTimeout(() => { if (_sure == k) _sure = null }, 4000);
-  return false;
-}
-
 // การ์ดร้านอาหาร
 function card(s) {
   const c = CATS[s.cat];
-  return `<div class="card" role="button" tabindex="0" onclick="go('shop',${s.id})" onkeydown="if(event.key=='Enter')go('shop',${s.id})"><div class="im" ${gi(s) ? `style="background:url('${gi(s)}') center/cover"` : ""}>${gi(s) ? "" : c ? c[0] : "🍽️"}</div><div class="bd"><b>${esc(s.name)}</b><br><span class="chip">${c ? c[1] : "รอจัดหมวด"}</span><div class="mut">${stars(avg(s.id))}<br>ราคา: ${esc(s.price || NA)}</div></div></div>`;
+  return `<div class="card" role="button" tabindex="0" onclick="go('shop',${s.id})" onkeydown="if(event.key=='Enter')go('shop',${s.id})"><div class="im" ${gi(s) ? `style="background:url('${gi(s)}') center/cover"` : ""}>${gi(s) ? "" : c ? c[0] : "🍽️"}</div><div class="bd"><b>${esc(s.name)}</b><br>${c ? `<span class="chip">${c[1]}</span>` : ""}<div class="mut">${stars(avg(s.id))}<br>ราคา: ${esc(s.price || NA)}</div></div></div>`;
 }
 
 // ===== ธีมสว่าง / มืด =====

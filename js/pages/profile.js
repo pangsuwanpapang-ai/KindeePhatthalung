@@ -7,8 +7,26 @@ function prof() {
 <h2>❤️ ร้านที่ถูกใจ</h2><div class="grid">${lk.map(card).join("") || "<div class=mut>ยังไม่มีร้านที่ถูกใจ</div>"}</div><h2>📝 ประวัติรีวิว</h2>${mine.map(r => `<div class="box"><b>${esc(shops.find(s => s.id == r.sid)?.name || "")}</b> <span class="mut">${"★".repeat(r.s)}</span><br>${esc(r.t)}</div>`).join("") || "<div class=mut>ยังไม่มีรีวิว</div>"}`;
 }
 
-function setAv(e) { user.av = e; sv("kd_user", user); render() }
-function setAvImg(f) { shrink(f, 200).then(r => setAv(r.d)).catch(imgErr) }
+function setAv(e) {
+  user.av = e;
+  if (!sv("kd_user", user)) toast("บันทึกรูปโปรไฟล์ไม่ได้ ลองใช้รูปที่เล็กลง");
+  render();
+}
+
+// ย่อรูปโปรไฟล์ให้กว้างไม่เกิน 200px แล้วเก็บเป็น dataURL
+function setAvImg(f) {
+  if (!f) return;
+  const u = URL.createObjectURL(f), im = new Image;
+  im.onload = () => {
+    const z = Math.min(1, 200 / im.width), c = document.createElement("canvas");
+    c.width = Math.round(im.width * z); c.height = Math.round(im.height * z);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u);
+    setAv(c.toDataURL("image/jpeg", .8));
+  };
+  im.onerror = () => { URL.revokeObjectURL(u); toast("เปิดรูปนี้ไม่ได้ ใช้ไฟล์ JPG/PNG/WEBP (รูป HEIC จาก iPhone ให้แปลงเป็น JPG ก่อน)") };
+  im.src = u;
+}
 
 function saveProf() {
   const o = user.name, n = $("#pn").value.trim() || o;

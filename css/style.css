@@ -51,8 +51,6 @@ main{max-width:1000px;margin:0 auto;padding:14px;animation:in .5s}
 .cats .card{padding:14px 18px;text-align:center;flex:1;min-width:130px}
 .cats .cc{height:140px;min-width:140px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;border:0;text-shadow:0 1px 4px #000b}
 .ce{font-size:3rem;line-height:1.1}
-.up{position:absolute;top:6px;right:8px;cursor:pointer;background:#0007;border-radius:99px;padding:2px 8px;font-size:.9rem}
-
 /* ===== วงล้อสุ่ม ===== */
 .spin{font-size:2rem;text-align:center;padding:26px;background:radial-gradient(circle at 50% 35%,#ffb347,#e8673d 40%,#7a1f12);color:#fff;border:3px solid var(--pri2);box-shadow:0 8px 28px #c8512b66;border-radius:20px;margin:12px 0;min-height:130px}
 .spin .btn{background:#f2b632;color:#4a2c17}
