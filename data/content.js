@@ -104,6 +104,47 @@ window.SITE = {
       "pmax": null,
       "desc": null,
       "img": null
+    },
+    {
+      "id": 9,
+      "name": "ระดา RADA",
+      "cat": "general",
+      "sub": null,
+      "addr": "404 ตำนาน ตำบล คูหาสวรรค์ เมือง พัทลุง 93000",
+      "loc": null,
+      "tel": "-",
+      "hours": "🌙 เปิด : ทุกวัน 16.00 - 00.00 น.",
+      "price": "40",
+      "pmax": null,
+      "desc": "ร้านนั่งชิลล์เปิดใหม่ใจกลางเมืองพัทลุง สไตล์แคมป์ปิ้ง (Rada Camp&Chill) เน้นนั่งชิลล์ช่วงค่ำ ลมเย็น มีดนตรีสด อาหารจานโปรด และเครื่องดื่ม",
+      "img": "images/shops/shop9-1796216353294.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop9g-1796216278966.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop9g-1796216316674.jpg",
+          "kind": "food",
+          "cap": "100บาทต่อจาน"
+        },
+        {
+          "src": "images/shops/shop9g-1796216319935.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop9g-1796216348814.jpg",
+          "kind": "food",
+          "cap": "ไม่เกิน80บาท"
+        },
+        {
+          "src": "images/shops/shop9g-1796216392212.jpg",
+          "kind": "food",
+          "cap": "100บาทต่อจาน"
+        }
+      ]
     }
   ],
   "catImg": {
