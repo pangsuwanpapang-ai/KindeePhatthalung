@@ -1,0 +1,81 @@
+/* ===== ธีมสี (สว่าง / มืด) ===== */
+:root{--bg:#fff6e5;--card:#fffdf8;--tx:#4a2c17;--mut:#8a6a52;--pri:#c8512b;--pri2:#f2b632;--ln:#ecd9bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1a10;--card:#3a2517;--tx:#fbe9d0;--mut:#c9a984;--pri:#e8673d;--pri2:#f2b632;--ln:#5a3d28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1a10;--card:#3a2517;--tx:#fbe9d0;--mut:#c9a984;--pri:#e8673d;--pri2:#f2b632;--ln:#5a3d28;color-scheme:dark}
+
+/* ===== พื้นฐาน ===== */
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Prompt,"Noto Sans Thai",sans-serif;background:var(--bg);color:var(--tx)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--card);border:1.5px solid var(--ln);border-radius:12px;padding:9px 12px;width:100%;margin:4px 0}
+h2{color:var(--pri);margin:22px 0 8px}
+video{width:100%;border-radius:14px;background:#000}
+
+/* ===== ส่วนหัว / เมนู ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:2px solid var(--ln);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px}
+.logo{font-weight:700;color:var(--pri);font-size:1.2rem;cursor:pointer;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;padding:6px 10px;border-radius:99px;cursor:pointer}
+nav button.on,nav button:hover{background:var(--pri2);color:#4a2c17}
+nav button:last-child{font-size:1.1rem}
+main{max-width:1000px;margin:0 auto;padding:14px;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+
+/* ===== ปุ่ม ===== */
+.btn{background:var(--pri);color:#fff;border:0;border-radius:99px;padding:10px 20px;cursor:pointer;font-weight:600;transition:transform .15s}
+.btn:hover{transform:scale(1.05)}
+.btn.alt{background:var(--pri2);color:#4a2c17}
+.btn.big{font-size:1.3rem;padding:16px 30px}
+
+/* ===== การ์ด / กล่อง ===== */
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:24px;padding:34px 22px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(1.6rem,5vw,2.6rem)}
+.hero input{max-width:480px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px #c8512b33}
+.card .im{height:110px;display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#f6d9a8,#f2b632)}
+.card .bd{padding:12px}
+.chip{display:inline-block;background:var(--pri2);color:#4a2c17;border-radius:99px;padding:2px 10px;font-size:.8rem;margin:2px}
+.mut{color:var(--mut);font-size:.9rem}
+.box{background:var(--card);border:1.5px solid var(--ln);border-radius:18px;padding:16px;margin:10px 0}
+.warn{background:#f2b63233;border:1.5px dashed var(--pri2);border-radius:12px;padding:8px 12px;font-size:.9rem;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>select,.row>input{flex:1;width:auto;min-width:140px}
+.login{max-width:400px;margin:6vh auto}
+
+/* ===== หมวดหมู่ ===== */
+.cats{display:flex;gap:10px;flex-wrap:wrap}
+.cats .card{padding:14px 18px;text-align:center;flex:1;min-width:130px}
+.cats .cc{height:140px;min-width:140px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;border:0;text-shadow:0 1px 4px #000b}
+.ce{font-size:3rem;line-height:1.1}
+.up{position:absolute;top:6px;right:8px;cursor:pointer;background:#0007;border-radius:99px;padding:2px 8px;font-size:.9rem}
+
+/* ===== วงล้อสุ่ม ===== */
+.spin{font-size:2rem;text-align:center;padding:26px;background:radial-gradient(circle at 50% 35%,#ffb347,#e8673d 40%,#7a1f12);color:#fff;border:3px solid var(--pri2);box-shadow:0 8px 28px #c8512b66;border-radius:20px;margin:12px 0;min-height:130px}
+.spin .btn{background:#f2b632;color:#4a2c17}
+.flip{animation:fl .25s infinite}
+@keyframes fl{50%{transform:rotateY(90deg)}}
+
+/* ===== รีวิว ===== */
+.star{cursor:pointer;font-size:1.5rem;color:#d9c3a4}
+.star.on{color:var(--pri2)}
+
+/* ===== แชตบอท ===== */
+#fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));height:60px;padding:0 18px;border-radius:99px;border:3px solid #fff;background:var(--pri);color:#fff;font-weight:600;display:flex;align-items:center;gap:8px;font-size:1rem;cursor:pointer;z-index:9;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+#chat{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 28px));height:420px;background:var(--card);border:2px solid var(--pri);border-radius:18px;display:none;flex-direction:column;z-index:9}
+#chat.on{display:flex}
+#msgs{flex:1;overflow:auto;padding:10px}
+.m{padding:7px 11px;border-radius:14px;margin:5px 0;max-width:88%;white-space:pre-wrap}
+.m.u{background:var(--pri2);color:#4a2c17;margin-left:auto}
+.m.b{background:var(--bg)}
+
+/* ===== แจ้งเตือน (toast) ===== */
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#4a2c17;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center;box-shadow:0 4px 14px #0005}
+#toast.on{opacity:1}
+
+/* ===== ท้ายเว็บ ===== */
+footer{margin-top:30px;padding:20px 14px 90px;background:var(--card);border-top:2px solid var(--ln);text-align:center}
