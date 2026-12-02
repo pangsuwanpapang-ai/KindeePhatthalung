@@ -48,10 +48,22 @@ ${themeSwitch()}${meButton()}</div>`;
 }
 
 function renderFooter() {
-  $("#foot").innerHTML = `<div class="in"><div><div class="logo" style="margin-bottom:6px"><span class="mk">🍜</span><span>กินไหนดี<small>พัทลุง</small></span></div>
-<div class="mut" style="max-width:420px">รวมร้านอาหารและคาเฟ่ในอำเภอเมือง จังหวัดพัทลุง ค้นหา สุ่ม และรีวิวร้านอร่อยได้ในที่เดียว</div></div>
-<div class="mut"><b style="color:var(--ink)">ติดต่อเรา</b><br>📞 <a href="tel:${CONTACT_TEL}">${CONTACT_TEL.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3")}</a><br>รู้จักร้านอร่อยที่ยังไม่มีในเว็บ? โทรบอกเราได้เลย</div>
-<div class="mut"><b style="color:var(--ink)">ที่มาข้อมูล</b><br>ข้อมูลร้านรวบรวมจากหน้าร้านบน Wongnai<br>รีวิวและคะแนนมาจากสมาชิกของเว็บ</div></div>`;
+  const tel = CONTACT_TEL.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"), yearTH = new Date().getFullYear() + 543;
+  const links = [["", "🏠 หน้าแรก"], ["explore", "🔍 ค้นหาร้าน"], ["random", "🎡 วงล้อสุ่มร้าน"], ["news", "📰 ข่าวสาร"], ["videos", "🎬 พาไปกิน"], ["me", "❤️ ร้านที่ถูกใจ"]];
+  $("#foot").innerHTML = `<div class="in">
+<div class="fcol fbrand"><div class="logo"><span class="mk">🍜</span><span>กินไหนดี<small>พัทลุง</small></span></div>
+<p class="tag">หิวเมื่อไหร่ ให้เราช่วยเลือก 🍓</p>
+<p class="mut">รวมร้านอร่อยในอำเภอเมืองพัทลุง ตั้งแต่ก๋วยเตี๋ยวเจ้าเด็ด ข้าวแกงปักษ์ใต้ คาเฟ่มุมสวย ไปจนถึงชาบูหมูกระทะ ค้นหาตามงบ สุ่มร้านด้วยวงล้อ แล้วอ่านรีวิวจากคนที่ไปกินมาจริง</p>
+<div class="fstat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span><span><b>1</b> อำเภอที่อร่อยที่สุด 😋</span></div></div>
+<nav class="fcol" aria-label="เมนูลัด"><h4>เมนูลัด</h4>${links.map(([p, l]) => `<a href="${link(p)}">${l}</a>`).join("")}</nav>
+<nav class="fcol" aria-label="หมวดอาหาร"><h4>หิวอะไรอยู่?</h4>${Object.entries(CATS).map(([k, c]) => `<a href="${link("explore?cat=" + k)}">${c[0]} ${c[1]}</a>`).join("")}</nav>
+<div class="fcol fcontact"><h4>บอกต่อร้านเด็ด</h4>
+<p class="mut">รู้จักร้านอร่อยที่ยังไม่มีในเว็บ? หรือเป็นเจ้าของร้านแล้วอยากให้ร้านอยู่ในกินไหนดี โทรบอกเราได้เลย</p>
+<a class="btn sm" href="tel:${CONTACT_TEL}">📞 ${tel}</a>
+<p class="mut small">ข้อมูลผิด ร้านย้าย หรือร้านปิดไปแล้ว ก็แจ้งเบอร์นี้ได้เหมือนกัน</p></div></div>
+<div class="fbottom"><div class="in2">
+<p class="mut small">ℹ️ ข้อมูลร้านรวบรวมจากหน้าร้านบน Wongnai, Google Maps และทีมงาน เวลาเปิด-ปิดและราคาอาจเปลี่ยนได้ แนะนำโทรเช็กก่อนไป · คะแนนและรีวิวมาจากสมาชิกของเว็บนี้</p>
+<div class="row" style="gap:12px"><span class="mut small">© ${yearTH} กินไหนดี พัทลุง · ทำด้วย 💗 เพื่อคนหิวในพัทลุง</span><button class="btn alt sm" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️ กลับขึ้นด้านบน</button></div></div></div>`;
 }
 
 // ===== ดูรูปเต็มจอ (ปัดซ้าย/ขวา, ลูกศร, Esc) =====
