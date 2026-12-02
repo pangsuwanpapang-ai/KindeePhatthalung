@@ -206,6 +206,14 @@
 .spinwrap .btn.big:active{transform:translateY(4px);box-shadow:0 2px 0 #b98411}
 .spinwrap .btn.big:disabled{opacity:.85;cursor:wait}
 .sw-shuffle{margin-top:12px;color:#fff;border-color:#fff8}
+.sw-speed{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:16px;padding:6px;border-radius:99px;background:#0000002a}
+.sw-speed>span{font-size:.85rem;padding:0 6px 0 8px;opacity:.95}
+.sw-speed button{border:0;border-radius:99px;padding:6px 12px;background:none;color:#fff;font:600 .88rem Prompt,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
+.sw-speed button small{opacity:.8;font-size:.75rem}
+.sw-speed button:hover{background:#fff2}
+.sw-speed button.on{background:#fff;color:#c93f78;box-shadow:0 3px 10px #0003;transform:scale(1.04)}
+.spinning .sw-speed{opacity:.55;pointer-events:none}
+@media(max-width:480px){.sw-speed{flex-wrap:nowrap;gap:2px;padding:4px}.sw-speed>span{display:none}.sw-speed button{padding:6px 9px;font-size:.8rem;white-space:nowrap}.sw-speed button small{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){.wheel .lights i,.wheel .seg.win,.spinning .wheel .hub{animation:none}}
 .burst{position:absolute;inset:0;pointer-events:none}
 .burst span{position:absolute;top:50%;left:50%;font-size:1.6rem;animation:fly 1s ease-out forwards}

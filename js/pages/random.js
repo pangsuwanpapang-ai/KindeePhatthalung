@@ -6,6 +6,12 @@ let RD = { off: [], budget: 0, cat: "", pick: null, spinning: false, rot: 0 };
 const WHEEL_COL = { cafe: "#a77bff", order: "#ff9a5c", shabu: "#ff6b8a", noodle: "#f4b23a", general: "#3cbfa0" };
 const WHEEL_LBL = { cafe: ["คาเฟ่"], order: ["ตามสั่ง"], shabu: ["ชาบู", "หมูกระทะ"], noodle: ["ก๋วยเตี๋ยว"], general: ["อาหาร", "ทั่วไป"] };
 
+// ความยาวการหมุน (จำไว้ในเครื่อง) [ป้าย, วินาที, จำนวนรอบ, เวลาสลับชื่อร้าน ms]
+const SPEEDS = [["⚡ เร็ว", 5, 6, 900], ["🎡 ลุ้น", 9, 9, 1500], ["😱 ลุ้นสุด ๆ", 15, 13, 2400]];
+let SPD = ld("spd", 1);
+function rdSpeed(i) { SPD = i; sv("spd", i); $$(".sw-speed button").forEach((b, j) => b.classList.toggle("on", j == i)) }
+const speedBar = () => `<div class="sw-speed" role="group" aria-label="ความยาวการหมุน"><span>⏱️ หมุนนาน</span>${SPEEDS.map(([l, s], i) => `<button class="${i == SPD ? "on" : ""}" onclick="rdSpeed(${i})">${l} <small>${s} วิ</small></button>`).join("")}</div>`;
+
 const rdBudgetOk = s => !RD.budget || (s.pmax && s.pmax <= RD.budget);
 const rdPool = () => SHOPS.filter(s => !RD.off.includes(s.cat) && rdBudgetOk(s));
 const rdCatShops = k => rdPool().filter(s => s.cat == k);
@@ -45,7 +51,7 @@ ${ws.length ? `<div class="wheel" id="wheel"><div class="pointer" id="pointer"><
 <div class="disc" id="disc" style="transform:rotate(${RD.rot}deg);--r:${RD.rot}">${wheelSVG(ws)}</div>
 ${wheelLights()}
 <button class="hub" onclick="spin()" aria-label="หมุนวงล้อ">หมุน!</button></div>
-<button class="btn big" id="spinbtn" onclick="spin()">${RD.pick ? "🔄 หมุนอีกรอบ" : "🎡 หมุนเลย!"}</button>`
+<button class="btn big" id="spinbtn" onclick="spin()">${RD.pick ? "🔄 หมุนอีกรอบ" : "🎡 หมุนเลย!"}</button>${speedBar()}`
     : `<div class="sw-empty">😢 ไม่มีร้านที่ตรงงบนี้<br><small>ลองเปลี่ยนงบด้านล่าง</small></div>`}
 <div class="burst" id="burst"></div></div>
 <div class="box"><b>หมวดบนวงล้อ</b> <span class="mut" style="font-size:.85rem">(ไม่อยากกินหมวดไหน แตะเพื่อเอาออก)</span>
@@ -107,17 +113,17 @@ function spin() {
   const n = ws.length, a = 360 / n, distinct = new Set(ws).size;
   const idxs = ws.map((_, i) => i).filter(i => distinct == 1 || !RD.cat || ws[i] != RD.cat);
   const wi = idxs[Math.floor(Math.random() * idxs.length)];
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sp = SPEEDS[SPD] || SPEEDS[1];
 
   // มุมปลายทาง: ให้กลางช่องที่ได้ (เยื้องนิดหน่อยให้ลุ้น) มาอยู่ใต้เข็มด้านบน
   const jitter = (Math.random() - .5) * a * .7;
   const target = -(wi * a + a / 2 + jitter);
-  const start = RD.rot, turns = reduced ? 1 : 6 + Math.floor(Math.random() * 3);
+  const start = RD.rot, turns = sp[2] + Math.floor(Math.random() * 3);
   const end = start - ((start - target) % 360 + 360) % 360 + 360 * turns; // หมุนตามเข็มนาฬิกาเสมอ
-  const dur = reduced ? 900 : 5400 + Math.random() * 1200, t0 = performance.now();
-  const ease = t => 1 - Math.pow(1 - t, 4.2); // เร็วตอนแรก แล้วคลานช้า ๆ ตอนท้าย
+  const dur = sp[1] * 1000 * (.93 + Math.random() * .14), t0 = performance.now(); // หมุนตามเวลาที่เลือกเสมอ (แม้เครื่องตั้งลดภาพเคลื่อนไหว)
+  const ease = t => 1 - Math.pow(1 - t, sp[1] > 10 ? 5 : 4.2); // เร็วตอนแรก แล้วคลานช้า ๆ ตอนท้าย
   const segAt = rot => Math.floor((((-rot) % 360 + 360) % 360) / a) % n;
-  let last = segAt(start);
+  let last = segAt(start), sec = -1;
   const ptr = $("#pointer");
   const setRot = r => { disc.style.transform = `rotate(${r}deg)`; disc.style.setProperty("--r", r) };
 
@@ -125,16 +131,18 @@ function spin() {
     const t = Math.min(1, (now - t0) / dur), rot = start + (end - start) * ease(t);
     setRot(rot);
     const cur = segAt(rot);
+    const left = Math.ceil((1 - t) * dur / 1000);
+    if (left != sec && t < 1) { sec = left; btn.textContent = `🤞 ลุ้น... ${left}` }
     if (cur != last) { last = cur; beep(1300 - t * 500); if (ptr) { ptr.classList.remove("flick"); void ptr.offsetWidth; ptr.classList.add("flick") } }
     if (t < 1) return requestAnimationFrame(frame);
     RD.rot = end % 360; setRot(RD.rot);
-    done(ws[wi], wi);
+    done(ws[wi], wi, sp[3]);
   };
   requestAnimationFrame(frame);
 }
 
 // ได้หมวดแล้ว → สลับชื่อร้านในหมวดให้ลุ้นอีกนิด → เฉลยร้าน
-function done(k, wi) {
+function done(k, wi, shuffleMs = 950) {
   RD.cat = k;
   const seg = $(`.seg[data-i="${wi}"]`); if (seg) seg.classList.add("win");
   const pool = rdCatShops(k), prev = RD.pick;
@@ -158,7 +166,7 @@ function done(k, wi) {
     if (navigator.vibrate) navigator.vibrate([40, 40, 80]);
     box.innerHTML = rdResult();
     toast(`🎉 ${c[1]}: "${pick.name}"`);
-  }, 950);
+  }, shuffleMs);
 }
 
 // ขอร้านอื่นในหมวดเดิม (ไม่ต้องหมุนใหม่)
