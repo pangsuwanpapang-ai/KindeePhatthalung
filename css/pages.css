@@ -245,7 +245,7 @@
 .hh.has-img>:not(.hbg){z-index:2}
 .hh.has-img h1,.hh.has-img p,.hh.has-img .greet>span,.hh.has-img .stat{text-shadow:0 2px 14px #3d263099}
 @keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1.02)}}
-@media(prefers-reduced-motion:reduce){.hh .hbg.on{animation:none}}
+@media(prefers-reduced-motion:reduce){.hh .hbg,.hh .hbg.on{animation:none;transition:none}}
 .gal-head{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
 .gal-head .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,var(--acc),#ff9a5c);box-shadow:0 4px 14px #ffb54666;flex:none}
 .gal-head h2{font-size:1.35rem;line-height:1.1}

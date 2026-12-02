@@ -6,7 +6,7 @@ function homePage() {
   const nRev = revs.length;
   const hb = HERO.imgs.filter(Boolean);
   if (hb.length > 1) heroSlides();
-  return `<section class="hh ${hb.length ? "has-img tint-" + esc(HERO.tint) : ""}">${hb.map((p, i) => `<div class="hbg ${i ? "" : "on"}" style="background-image:url('${esc(p)}')"></div>`).join("")}<span class="kicker">🍓 เมืองพัทลุง · ${SHOPS.length} ร้านในระบบ</span>
+  return `<section class="hh ${hb.length ? "has-img tint-" + esc(HERO.tint) : ""}">${hb.map((p, i) => `<div class="hbg ${i == HERO_I % hb.length ? "on" : ""}" style="background-image:url('${esc(p)}')"></div>`).join("")}<span class="kicker">🍓 เมืองพัทลุง · ${SHOPS.length} ร้านในระบบ</span>
 <h1>วันนี้กิน<em>อะไรดี?</em></h1><p>รวมร้านอร่อยในอำเภอเมืองพัทลุง ค้นหา สุ่ม และอ่านรีวิวจากคนกินจริง</p>${greeting()}
 <form class="search" onsubmit="event.preventDefault();go('explore?q='+encodeURIComponent(this.q.value.trim()))"><input name="q" type="search" placeholder="ค้นหาร้าน เมนู หรือย่าน เช่น ก๋วยเตี๋ยวเรือ" aria-label="ค้นหา"></form>
 <div class="stat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span>${nRev ? `<span><b>${nRev}</b> รีวิว</span>` : ""}</div></section>
@@ -34,14 +34,16 @@ ${VIDEOS.length ? `${secHead("🎬 พาไปกิน", "ดูทั้ง�
 }
 
 // สไลด์รูปพื้นหลังแถบหัว: เปลี่ยนทุก 6 วินาที และหยุดเองเมื่อออกจากหน้าแรก
-let HERO_TIMER = null;
+// HERO_I = รูปที่แสดงอยู่ (จำไว้ หน้าวาดใหม่ก็ไม่ย้อนกลับไปรูปแรก)
+// เปลี่ยนรูปทุกเครื่อง: ถ้าเครื่องตั้ง "ลดภาพเคลื่อนไหว" ไว้ จะสลับทันทีโดยไม่เฟด/ซูม (ดู CSS)
+let HERO_TIMER = null, HERO_I = 0;
 function heroSlides() {
-  clearInterval(HERO_TIMER);
+  if (HERO_TIMER) return; // ตัวจับเวลาทำงานอยู่แล้ว
   HERO_TIMER = setInterval(() => {
     const l = $$(".hh .hbg");
-    if (!l.length) { clearInterval(HERO_TIMER); HERO_TIMER = null; return }
-    if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const i = l.findIndex(x => x.classList.contains("on"));
-    l.forEach((x, j) => x.classList.toggle("on", j == (i + 1) % l.length));
+    if (!l.length) { clearInterval(HERO_TIMER); HERO_TIMER = null; return } // ออกจากหน้าแรกแล้ว
+    if (document.hidden || l.length < 2) return;
+    HERO_I = (HERO_I + 1) % l.length;
+    l.forEach((x, j) => x.classList.toggle("on", j == HERO_I));
   }, 6000);
 }
