@@ -23,7 +23,7 @@ ${fortuneBox()}
 ${secHead("หมวดหมู่")}
 <div class="cats">${Object.entries(CATS).map(([k, c]) => {
     const im = CAT_IMG[k], n = SHOPS.filter(s => s.cat == k).length;
-    return `<a class="cat ${im ? "pic" : ""}" href="${link("explore?cat=" + k)}" style="--c:${c[2]};background:${im ? `linear-gradient(#0000 50%,#0007),url('${esc(im)}') center/cover` : `linear-gradient(160deg,${c[2]},${c[2]}cc)`}">${im ? "" : `<span class="e">${c[0]}</span>`}<span class="cl"><i>${c[0]}</i><span><b>${c[1]}</b><small>${n} ร้าน</small></span></span></a>`;
+    return `<a class="cat ${im ? "pic" : ""}" href="${link("explore?cat=" + k)}" style="--c:${c[2]};${im ? "" : `background:linear-gradient(160deg,${c[2]},${c[2]}cc)`}">${im ? `<span class="ci" style="background-image:url('${esc(im)}')"></span>` : `<span class="e">${c[0]}</span>`}<span class="cl"><i>${c[0]}</i><span><b>${c[1]}</b><small>${n} ร้าน</small></span></span></a>`;
   }).join("")}</div>
 
 ${today ? `${secHead("✨ ร้านแนะนำวันนี้")}
