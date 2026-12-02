@@ -72,6 +72,9 @@ main{max-width:1000px;margin:0 auto;padding:14px;animation:in .5s}
 .m{padding:7px 11px;border-radius:14px;margin:5px 0;max-width:88%;white-space:pre-wrap}
 .m.u{background:var(--pri2);color:#4a2c17;margin-left:auto}
 .m.b{background:var(--bg)}
+.qk{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 0;scrollbar-width:thin}
+.qk button{flex:none;border:1.5px solid var(--pri2);background:var(--bg);color:var(--tx);border-radius:99px;padding:5px 11px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.qk button:hover{background:var(--pri2);color:#4a2c17}
 
 /* ===== แจ้งเตือน (toast) ===== */
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#4a2c17;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center;box-shadow:0 4px 14px #0005}
