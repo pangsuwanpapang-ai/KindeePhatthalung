@@ -43,17 +43,55 @@ function botReply(t) {
   return { t: `เจอร้าน${what} ${r.length} ร้านค่ะ`, s: r.slice(0, 5) };
 }
 
+// ===== น้องกินดี: หัวเสือการ์ตูนสามมิติ (SVG ไล่เฉดให้ดูนูน) กะพริบตา กระดิกหู กลอกตา ส่ายหัว =====
+let TG_N = 0;
+function tigerSVG() {
+  const n = ++TG_N, h = "tgH" + n, m = "tgM" + n, e = "tgE" + n, k = "tgK" + n, s = "tgS" + n;
+  const st = "#4a220c";
+  return `<svg class="tg" viewBox="0 0 100 100" aria-hidden="true"><defs>
+<radialGradient id="${h}" cx=".38" cy=".3" r=".78"><stop offset="0" stop-color="#ffc46b"/><stop offset=".45" stop-color="#ff9124"/><stop offset="1" stop-color="#d9520a"/></radialGradient>
+<radialGradient id="${m}" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff4ea"/><stop offset="1" stop-color="#f0d6c2"/></radialGradient>
+<radialGradient id="${e}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5b3518"/><stop offset="1" stop-color="#1c0c03"/></radialGradient>
+<radialGradient id="${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8fa8"/><stop offset="1" stop-color="#d93a62"/></radialGradient>
+<radialGradient id="${s}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7d9c" stop-opacity=".75"/><stop offset="1" stop-color="#ff7d9c" stop-opacity="0"/></radialGradient></defs>
+<g class="tg-b">
+<g class="ear l"><circle cx="22" cy="27" r="14" fill="url(#${h})"/><circle cx="23" cy="28" r="8" fill="url(#${k})" opacity=".85"/></g>
+<g class="ear r"><circle cx="78" cy="27" r="14" fill="url(#${h})"/><circle cx="77" cy="28" r="8" fill="url(#${k})" opacity=".85"/></g>
+<ellipse cx="50" cy="56" rx="40" ry="36" fill="url(#${h})"/>
+<path d="M50 21v10M41 23l2 8M59 23l-2 8" stroke="${st}" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M11 50q8 1 13 5M10 60q8-1 13 2M89 50q-8 1-13 5M90 60q-8-1-13 2" stroke="${st}" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<ellipse cx="50" cy="77" rx="25" ry="15" fill="url(#${m})"/>
+<ellipse cx="40" cy="69" rx="13" ry="10" fill="url(#${m})"/><ellipse cx="60" cy="69" rx="13" ry="10" fill="url(#${m})"/>
+<ellipse cx="24" cy="66" rx="8" ry="5.5" fill="url(#${s})"/><ellipse cx="76" cy="66" rx="8" ry="5.5" fill="url(#${s})"/>
+<g class="eyes"><ellipse cx="36" cy="49" rx="7" ry="8.6" fill="url(#${e})"/><ellipse cx="64" cy="49" rx="7" ry="8.6" fill="url(#${e})"/>
+<g class="glint"><circle cx="38.6" cy="45.6" r="2.8" fill="#fff"/><circle cx="66.6" cy="45.6" r="2.8" fill="#fff"/><circle cx="34" cy="52.4" r="1.2" fill="#fff" opacity=".8"/><circle cx="62" cy="52.4" r="1.2" fill="#fff" opacity=".8"/></g></g>
+<path d="M44.5 61.5q5.5-3 11 0q-1.5 5.5-5.5 6.5q-4-1-5.5-6.5Z" fill="url(#${k})"/><ellipse cx="48" cy="62.4" rx="2.2" ry="1.1" fill="#fff" opacity=".7"/>
+<path class="mouth" d="M50 68v3.5M41.5 71q4.2 4.2 8.5 0q4.3 4.2 8.5 0" stroke="${st}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path class="tongue" d="M46.5 73.4q3.5 6.5 7 0Z" fill="#ff5d7d"/>
+<ellipse cx="33" cy="33" rx="13" ry="7" fill="#fff" opacity=".28" transform="rotate(-24 33 33)"/>
+</g></svg>`;
+}
+
+// คำพูดในฟองที่เด้งขึ้นข้างหัวเป็นระยะ
+const TG_SAY = ["หิวยัง? 😋", "ถามน้องได้นะ!", "ให้ช่วยหาร้านไหม 🍜", "วันนี้กินอะไรดี?", "งบน้อยก็มีร้านนะ 💸", "แตะเลย! 🐯"];
+let TG_I = 0;
+
 function chatMount() {
-  $("#chat-root").innerHTML = `<button id="fab" onclick="chatToggle()" aria-label="เปิดแชตน้องกินดี" aria-expanded="false"><span class="face">🐯</span><span class="lbl">ถามน้องกินดี</span></button>
-<section id="chat" aria-label="แชตน้องกินดี"><div class="hd"><span class="face">🐯</span><div><b>น้องกินดี</b><div style="font-size:.75rem;opacity:.85">ผู้ช่วยหาร้าน (ตอบอัตโนมัติ)</div></div><button class="icon-btn" onclick="chatToggle()" aria-label="ปิดแชต">✕</button></div>
+  $("#chat-root").innerHTML = `<button id="fab" onclick="chatToggle()" aria-label="เปิดแชตน้องกินดี" aria-expanded="false"><span class="bub" aria-hidden="true">${TG_SAY[0]}</span>${tigerSVG()}<span class="tg-sh" aria-hidden="true"></span><span class="lbl">ถามน้องกินดี</span></button>
+<section id="chat" aria-label="แชตน้องกินดี"><div class="hd"><span class="face">${tigerSVG()}</span><div><b>น้องกินดี</b><div style="font-size:.75rem;opacity:.85">ผู้ช่วยหาร้าน (ตอบอัตโนมัติ)</div></div><button class="icon-btn" onclick="chatToggle()" aria-label="ปิดแชต">✕</button></div>
 <div id="msgs" aria-live="polite"><div class="m b">สวัสดีค่ะ 🐯 วันนี้อยากกินอะไรคะ? เลือกคำถามด่วนด้านล่าง หรือพิมพ์มาได้เลย</div></div>
 <div class="qk">${QUICK.map((q, i) => `<button onclick="chatSend(QUICK[${i}])">${q}</button>`).join("")}</div>
 <form onsubmit="event.preventDefault();chatSend()"><input id="ci" placeholder="พิมพ์ข้อความ..." autocomplete="off" aria-label="ข้อความ"><button class="btn" aria-label="ส่ง">ส่ง</button></form></section>`;
+  // ฟองคำพูดวนเปลี่ยนข้อความทุกรอบแอนิเมชัน
+  const b = $("#fab .bub");
+  b.addEventListener("animationiteration", () => b.textContent = TG_SAY[++TG_I % TG_SAY.length]);
 }
 
 function chatToggle() {
   const c = $("#chat"), on = c.classList.toggle("on");
-  $("#fab").setAttribute("aria-expanded", on);
+  const f = $("#fab");
+  f.setAttribute("aria-expanded", on);
+  f.classList.remove("boop"); void f.offsetWidth; f.classList.add("boop"); // เด้งตอบรับเมื่อแตะ
   if (on && matchMedia("(min-width:761px)").matches) $("#ci").focus();
 }
 
