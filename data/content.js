@@ -127,7 +127,14 @@ window.SITE = {
       "u": "images/news/news-1796213429463.jpg"
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "n": "อาชาคาเฟ่",
+      "d": "",
+      "c": "cafe",
+      "u": "videos/clip-1796215536124.mp4"
+    }
+  ],
   "hero": {
     "imgs": [],
     "tint": "mid"
