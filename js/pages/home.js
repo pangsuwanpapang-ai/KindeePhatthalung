@@ -11,8 +11,14 @@ function homePage() {
 <form class="search" onsubmit="event.preventDefault();go('explore?q='+encodeURIComponent(this.q.value.trim()))"><input name="q" type="search" placeholder="ค้นหาร้าน เมนู หรือย่าน เช่น ก๋วยเตี๋ยวเรือ" aria-label="ค้นหา"></form>
 <div class="stat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span>${nRev ? `<span><b>${nRev}</b> รีวิว</span>` : ""}</div></section>
 
-<div class="cta-rand" role="button" tabindex="0" onclick="go('random')" onkeydown="if(event.key=='Enter')go('random')"><span class="dice">🎲</span><div class="grow"><b>คิดไม่ออก? ให้เราสุ่มร้านให้</b><span style="opacity:.9;font-size:.9rem">เลือกหมวดหรืองบได้ กดทีเดียวรู้เลยว่ากินร้านไหน</span></div><span style="font-size:1.4rem">→</span></div>
+<div class="play2">
+<div class="cta-wheel" role="button" tabindex="0" onclick="go('random')" onkeydown="if(event.key=='Enter')go('random')" aria-label="ไปหน้าวงล้อเสี่ยงทาย">
+<div class="mini-wheel" aria-hidden="true"><div class="mw-disc"></div><div class="mw-hub">🎡</div><div class="mw-ptr"></div></div>
+<div class="cw-txt"><span class="cw-tag">🔥 ฮิตสุดในเว็บ</span><b>คิดไม่ออก? ให้วงล้อเลือกให้!</b>
+<span>หมุนทีเดียว ลุ้นจาก ${SHOPS.length} ร้านในพัทลุง เลือกหมวดหรืองบก่อนหมุนก็ได้</span>
+<span class="cw-btn">หมุนเลย! <i>→</i></span></div></div>
 ${fortuneBox()}
+</div>
 
 ${secHead("หมวดหมู่")}
 <div class="cats">${Object.entries(CATS).map(([k, c]) => {

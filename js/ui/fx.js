@@ -77,24 +77,66 @@ function greeting() {
   return `<div class="greet"><span>${g[0]} ${g[1]}</span>${c ? `<a class="chip" href="${link("explore?cat=" + g[2])}">${c[0]} ${c[1]} →</a>` : ""}</div>`;
 }
 
-// เซียมซีความหิว: แตะแล้วได้คำทำนาย + ร้านแนะนำ
+// ===== เซียมซีความหิว: เขย่ากระบอก ไม้หล่น แล้วได้ใบทำนาย + ร้านที่ดวงเลือก =====
+// [ระดับดวง, คำทำนาย]
 const FORTUNES = [
-  "ดวงวันนี้: ของหวานจะนำโชคมาให้ 🍰", "ซินแสบอกว่า กินเส้นแล้วอายุยืน 🍜", "วันนี้ห้ามอด! กินให้อิ่มแล้วค่อยลุย 💪",
-  "เนื้อคู่อาจนั่งโต๊ะข้าง ๆ ร้านถัดไป 💘", "เงินทองไหลมา แต่หมดที่ร้านนี้ 😆", "ความสุขอยู่ที่ช้อนแรก ✨",
-  "ใครเลี้ยงข้าววันนี้ จะได้บุญสามเท่า 🙏", "กินเผ็ดหน่อย ดวงจะร้อนแรง 🌶️", "ชาเย็นหนึ่งแก้ว แก้ได้ทุกปัญหา 🧋"
+  ["🌟 อิ่มมาก", "ของหวานจะนำโชคมาให้ ขอให้สั่งเพิ่มอีกหนึ่งที่ 🍰"],
+  ["🌟 อิ่มมาก", "ใครเลี้ยงข้าววันนี้ จะได้บุญสามเท่า (คนกินได้อิ่มสามเท่า) 🙏"],
+  ["😋 อร่อยเลิศ", "ซินแสทักว่า กินเส้นแล้วอายุยืน ดวงชะตาเส้นใหญ่น้ำใส 🍜"],
+  ["😋 อร่อยเลิศ", "ความสุขอยู่ที่ช้อนแรก ช้อนที่สองก็สุขพอกัน ✨"],
+  ["💘 ดวงเนื้อคู่", "เนื้อคู่อาจนั่งโต๊ะข้าง ๆ ที่ร้านถัดไป อย่าลืมยิ้มก่อนเคี้ยว"],
+  ["🔥 ดวงร้อนแรง", "กินเผ็ดหน่อยวันนี้ ดวงจะปัง พริกสิบเม็ดกำลังดี 🌶️"],
+  ["💪 ดวงพลังล้น", "วันนี้ห้ามอด! กินให้อิ่มแล้วค่อยลุยงานต่อ"],
+  ["💸 ดวงกระเป๋าเบา", "เงินทองไหลมา... แล้วก็ไหลไปที่ร้านนี้ คุ้มอยู่ 😆"],
+  ["🧋 ดวงชุ่มฉ่ำ", "ชาเย็นหนึ่งแก้ว แก้ได้ทุกปัญหา หวานปกติด้วยนะ"],
+  ["🍀 ดวงเฮง", "ไปร้านที่ดวงเลือก แล้วจะได้โต๊ะริมหน้าต่างพอดี"],
+  ["😴 ดวงหนังท้องตึง", "อิ่มแล้วหนังตาจะหย่อน วางแผนงีบหลังมื้อไว้ด้วย"],
+  ["🌈 ดวงสายมู", "เทวดาประจำท้องกระซิบว่า วันนี้ห้ามกินข้าวคนเดียว ชวนเพื่อนไป"]
 ];
-let LAST_FORTUNE = -1;
-function foodFortune(el) {
-  if (!SHOPS.length) return;
-  let i; do i = Math.floor(Math.random() * FORTUNES.length); while (i == LAST_FORTUNE && FORTUNES.length > 1);
-  LAST_FORTUNE = i;
-  const s = pick(SHOPS);
-  el.innerHTML = `<span class="e">🥠</span><div class="grow"><b>${FORTUNES[i]}</b><div class="mut">ร้านที่ดวงเลือก: <a href="${link("shop/" + s.id)}" onclick="event.stopPropagation()">${esc(s.name)}</a> · แตะอีกครั้งเพื่อเสี่ยงใหม่</div></div>`;
-  popAt(["🥠", "✨", "🍀", "⭐"], 8);
-  if (navigator.vibrate) navigator.vibrate(30);
+let SS = { last: -1, busy: false, res: null }; // res = ผลล่าสุด (หน้าวาดใหม่ก็ยังเห็น)
+
+const ssCup = () => `<div class="ss-cup" aria-hidden="true"><div class="sticks">${Array.from({ length: 7 }, (_, i) => `<i style="--a:${(i - 3) * 5}deg;--h:${34 + (i % 3) * 6}px"></i>`).join("")}</div><div class="body"><span>🏮</span></div></div>`;
+
+function ssResultHTML(r) {
+  const s = r.shop, im = shopImg(s), c = CATS[s.cat];
+  return `<div class="ss-slip"><div class="ss-no">ใบที่ ${r.no}</div><div class="ss-lv">${r.f[0]}</div><p>${r.f[1]}</p>
+<a class="ss-shop" href="${link("shop/" + s.id)}" onclick="event.stopPropagation()"><span class="th" style="${im ? `background-image:url('${esc(im)}')` : `background:${catBg(s.cat)}`}">${im ? "" : c ? c[0] : "🍽️"}</span>
+<span class="grow"><small>ร้านที่ดวงเลือกให้</small><b>${esc(s.name)}</b></span><span class="go">ไปเลย →</span></a></div>
+<button class="ss-again" onclick="event.stopPropagation();foodFortune(this.closest('.siamsi'))">🔁 เขย่าอีกครั้ง</button>`;
 }
+
 function fortuneBox() {
-  return `<div class="craving" role="button" tabindex="0" onclick="foodFortune(this)" onkeydown="if(event.key=='Enter')foodFortune(this)"><span class="e">🥠</span><div class="grow"><b>เซียมซีความหิว</b><div class="mut">แตะเพื่อเสี่ยงทายว่าวันนี้ดวงจะพาไปกินร้านไหน</div></div><span style="font-size:1.3rem">✨</span></div>`;
+  return `<div class="siamsi ${SS.res ? "done" : ""}" role="button" tabindex="0" onclick="if(!this.classList.contains('done'))foodFortune(this)" onkeydown="if(event.key=='Enter'&&!this.classList.contains('done'))foodFortune(this)" aria-label="เขย่าเซียมซีความหิว">
+<div class="ss-left">${ssCup()}</div>
+<div class="ss-right">${SS.res ? ssResultHTML(SS.res) : `<span class="ss-tag">🏮 เสี่ยงทายประจำวัน</span><b class="ss-title">เซียมซีความหิว</b>
+<span class="ss-sub">ยกกระบอกขึ้นมาเขย่า ไม้ใบไหนหล่น ดวงจะพาไปกินร้านนั้น!</span><span class="ss-btn">🙏 อธิษฐานแล้วเขย่าเลย</span>`}</div></div>`;
+}
+
+function foodFortune(el) {
+  if (SS.busy || !SHOPS.length || !el) return;
+  SS.busy = true;
+  let i; do i = Math.floor(Math.random() * FORTUNES.length); while (i == SS.last && FORTUNES.length > 1);
+  SS.last = i;
+  const res = { f: FORTUNES[i], no: 1 + Math.floor(Math.random() * 28), shop: pick(SHOPS) };
+  el.classList.remove("done"); el.classList.add("shaking");
+  const right = el.querySelector(".ss-right");
+  right.innerHTML = `<b class="ss-title">กำลังเขย่า...</b><span class="ss-sub">ตั้งจิตให้มั่น นึกถึงของอร่อย 🙏</span>`;
+  const shake = REDUCED ? 300 : 1500;
+  // เสียงไม้กระทบกระบอก (ใช้ beep ของหน้าวงล้อ ถ้ามี)
+  if (typeof beep == "function") for (let k = 0; k < (REDUCED ? 2 : 11); k++) beep(700 + Math.random() * 500, .03, .05, "square", k * .13);
+  if (navigator.vibrate) navigator.vibrate(REDUCED ? 30 : [30, 60, 30, 60, 30, 60, 30]);
+  setTimeout(() => {
+    el.classList.remove("shaking"); el.classList.add("popped");
+    if (typeof beep == "function") beep(1500, .12, .08, "triangle");
+    setTimeout(() => {
+      SS.res = res; SS.busy = false;
+      el.classList.remove("popped"); el.classList.add("done");
+      right.innerHTML = ssResultHTML(res);
+      const r = el.getBoundingClientRect();
+      popAt(["🏮", "✨", "🍀", "⭐", "🧧"], 12, { x: r.left + 60, y: r.top + r.height / 2 });
+      if (typeof fanfare == "function" && res.f[0].startsWith("🌟")) fanfare();
+    }, REDUCED ? 0 : 650);
+  }, shake);
 }
 
 mountFloaties();
