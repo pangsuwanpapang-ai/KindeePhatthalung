@@ -68,6 +68,16 @@
 .cta-wheel:hover .cw-btn i{transform:translateX(4px)}
 @keyframes glow{70%{box-shadow:0 4px 0 #e0a020,0 0 0 12px #ffd36b00}100%{box-shadow:0 4px 0 #e0a020,0 0 0 0 #ffd36b00}}
 
+/* รูปพื้นหลังการ์ด (ตั้งในหลังบ้าน): รูปซูมช้า ๆ + สีเดิมของการ์ดทับโปร่ง ๆ ให้อ่านตัวหนังสือออก */
+.cta-wheel{--grad:linear-gradient(135deg,#9b6bff,#d86bff 45%,#ff6f9c)}
+.siamsi{--grad:linear-gradient(135deg,#b3122e,#e0303f 55%,#f0663a)}
+.play2 .has-img{--ta:.72}.play2 .has-img.tint-soft{--ta:.5}.play2 .has-img.tint-strong{--ta:.86}
+.play2 .has-img .pbg{position:absolute;inset:0;z-index:0;background:center/cover no-repeat;animation:pbgZoom 16s ease-in-out infinite alternate}
+.play2 .has-img .pbg::after{content:"";position:absolute;inset:0;background:var(--grad);opacity:var(--ta)}
+.play2 .has-img>*:not(.pbg){position:relative;z-index:1}
+.cta-wheel.has-img .cw-txt b,.siamsi.has-img .ss-title{text-shadow:0 2px 10px #0006}
+@keyframes pbgZoom{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
+
 /* เซียมซี */
 .siamsi{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:24px;cursor:pointer;color:#fff8e7;
   background:radial-gradient(circle at 85% 10%,#ffcf5a44,transparent 40%),linear-gradient(135deg,#b3122e,#e0303f 55%,#f0663a);box-shadow:0 12px 30px #e0303f55;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}

@@ -39,6 +39,12 @@ main{max-width:1000px;margin:0 auto;padding:14px}
 .heroprev[class*="tint-"]::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgb(255 111 145/var(--tint)),rgb(255 154 139/calc(var(--tint) * .85)) 45%,rgb(255 195 107/calc(var(--tint) * .75))),linear-gradient(90deg,#3d263055,#0000 70%)}
 .heroprev b,.heroprev span{position:relative;text-shadow:0 2px 14px #3d263099}
 .heroprev b{font:700 1.8rem Prompt,sans-serif}
+.playprev{position:relative;overflow:hidden;height:110px;margin-top:8px;border-radius:16px;display:flex;align-items:center;padding:0 18px;color:#fff;font:700 1.15rem Prompt,sans-serif;--ta:.72;background:var(--grad)}
+.playprev.wheel{--grad:linear-gradient(135deg,#9b6bff,#d86bff 45%,#ff6f9c)}.playprev.fortune{--grad:linear-gradient(135deg,#b3122e,#e0303f 55%,#f0663a)}
+.playprev.img{background:var(--img) center/cover}
+.playprev.img::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:var(--ta)}
+.playprev.tint-soft{--ta:.5}.playprev.tint-strong{--ta:.86}
+.playprev span{position:relative;text-shadow:0 2px 10px #0006}
 
 /* ตำแหน่งบนแผนที่ */
 .maphelp{font-size:.88rem;color:var(--mut);margin:-4px 0 4px}

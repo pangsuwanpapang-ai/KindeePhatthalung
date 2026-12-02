@@ -24,8 +24,30 @@ function heroDel(i) { dropFile(SITE.hero.imgs[i]); SITE.hero.imgs.splice(i, 1); 
 function heroMove(i, d) { const a = SITE.hero.imgs, j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; changed("เรียงรูปพื้นหลังหน้าแรกใหม่") }
 function heroTint(v) { SITE.hero.tint = v; changed("ปรับสีทับรูปพื้นหลังหน้าแรก") }
 
+// ===== รูปพื้นหลังการ์ดวงล้อ / เซียมซี (หน้าแรก) =====
+const PLAY_CARDS = [["wheel", "🎡 การ์ดวงล้อเสี่ยงทาย", "คิดไม่ออก? ให้วงล้อเลือกให้!"], ["fortune", "🏮 การ์ดเซียมซีความหิว", "เซียมซีความหิว"]];
+const playName = k => PLAY_CARDS.find(c => c[0] == k)[1].replace(/^\S+\s/, "");
+function playSection() {
+  const p = SITE.play;
+  return `<h2 style="margin-top:24px">รูปพื้นหลังการ์ดเล่นเกม (หน้าแรก)</h2><div class="mut">การ์ด 2 ใบใต้แถบหัว · แนะนำรูปแนวนอน กว้าง 1000px ขึ้นไป · เว็บจะทับสีเดิมของการ์ดแบบโปร่งให้อ่านตัวหนังสือออก · ไม่ใส่รูปก็แสดงสีเดิม</div>
+<div class="grid" style="margin-top:10px">${PLAY_CARDS.map(([k, t, s]) => `<div class="box" style="margin:0"><b>${t}</b>
+<div class="playprev ${k} ${p[k] ? "img tint-" + esc(p.tint) : ""}" style="${p[k] ? `--img:url('${esc(imgSrc(p[k]))}')` : ""}"><span>${s}</span></div>
+<div class="row" style="margin-top:8px"><label class="btn alt sm">📷 ${p[k] ? "เปลี่ยนรูป" : "เพิ่มรูป"}<input type="file" accept="image/*" hidden onchange="playPick('${k}',this.files[0]);this.value=''"></label>${p[k] ? `<button class="btn alt sm" onclick="playDel('${k}')">🗑️ ลบรูป</button>` : ""}</div></div>`).join("")}</div>
+${p.wheel || p.fortune ? `<label class="lb">ความเข้มของสีทับบนรูป<select onchange="playTint(this.value)">${HERO_TINTS.map(([k, l]) => `<option value="${k}" ${p.tint == k ? "selected" : ""}>${l}</option>`).join("")}</select></label>` : ""}`;
+}
+async function playPick(k, f) {
+  if (!f) return;
+  try {
+    const path = await addImage(f, "play", k, null, 1400);
+    dropFile(SITE.play[k]); SITE.play[k] = path;
+    changed("เปลี่ยนรูปพื้นหลัง" + playName(k));
+  } catch (e) { toast(e.message) }
+}
+function playDel(k) { dropFile(SITE.play[k]); SITE.play[k] = ""; changed("ลบรูปพื้นหลัง" + playName(k)) }
+function playTint(v) { SITE.play.tint = v; changed("ปรับสีทับรูปการ์ดเล่นเกม") }
+
 function catsTab() {
-  return `${heroSection()}<h2 style="margin-top:24px">รูปหมวดหมู่ (หน้าแรก)</h2><div class="mut">ถ้าไม่ใส่รูป หน้าเว็บจะแสดงสีพื้นกับอีโมจิแทน</div>
+  return `${heroSection()}${playSection()}<h2 style="margin-top:24px">รูปหมวดหมู่ (หน้าแรก)</h2><div class="mut">ถ้าไม่ใส่รูป หน้าเว็บจะแสดงสีพื้นกับอีโมจิแทน</div>
 <div class="grid" style="margin-top:10px">${Object.entries(CATS).map(([k, c]) => {
     const p = SITE.catImg[k];
     return `<div class="box" style="margin:0"><div class="catprev" style="background:${p ? `linear-gradient(#0000,#000b),url('${esc(imgSrc(p))}') center/cover` : CG[k]}">${p ? "" : `<span style="font-size:2.4rem">${c[0]}</span>`}<b>${c[1]}</b></div>

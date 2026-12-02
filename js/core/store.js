@@ -7,6 +7,9 @@ const CAT_IMG = CONTENT.catImg || {};
 const NEWS    = CONTENT.news   || [];
 const VIDEOS  = CONTENT.videos || [];
 const HERO    = { imgs: [], tint: "mid", ...(CONTENT.hero || {}) }; // รูปพื้นหลังแถบหัวหน้าแรก (สไลด์ได้หลายรูป)
+const PLAY    = { wheel: "", fortune: "", tint: "mid", ...(CONTENT.play || {}) }; // รูปพื้นหลังการ์ดวงล้อ/เซียมซีหน้าแรก
+// ส่วนต่อท้ายการ์ดที่มีรูปพื้นหลัง: [คลาสเพิ่ม, แท็กรูป]
+const playBg = k => PLAY[k] ? [` has-img tint-${esc(PLAY.tint)}`, `<div class="pbg" style="background-image:url('${esc(PLAY[k])}')"></div>`] : ["", ""];
 
 // ทำความสะอาดข้อความของร้าน และเตรียมแกลเลอรี
 SHOPS.forEach(s => { ["name", "sub", "addr", "hours", "price", "desc"].forEach(k => s[k] = cleanTxt(s[k])); s.gallery = (s.gallery || []).filter(g => g && g.src) });

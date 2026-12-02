@@ -60,6 +60,7 @@ async function loadSite() {
   SITE = r.site; LOADED_SHA = r.sha;
   SITE.shops = SITE.shops || []; SITE.catImg = SITE.catImg || {}; SITE.news = SITE.news || []; SITE.videos = SITE.videos || [];
   SITE.hero = { imgs: [], tint: "mid", ...(SITE.hero || {}) };
+  SITE.play = { wheel: "", fortune: "", tint: "mid", ...(SITE.play || {}) };
   NEW_FILES = {}; DEL_FILES = new Set(); PREV = {}; CHANGES = []; SHOP_EDIT = null; NEWS_EDIT = null;
   render();
 }

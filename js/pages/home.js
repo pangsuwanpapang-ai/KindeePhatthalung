@@ -12,7 +12,7 @@ function homePage() {
 <div class="stat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span>${nRev ? `<span><b>${nRev}</b> รีวิว</span>` : ""}</div></section>
 
 <div class="play2">
-<div class="cta-wheel" role="button" tabindex="0" onclick="go('random')" onkeydown="if(event.key=='Enter')go('random')" aria-label="ไปหน้าวงล้อเสี่ยงทาย">
+<div class="cta-wheel${playBg("wheel")[0]}" role="button" tabindex="0" onclick="go('random')" onkeydown="if(event.key=='Enter')go('random')" aria-label="ไปหน้าวงล้อเสี่ยงทาย">${playBg("wheel")[1]}
 <div class="mini-wheel" aria-hidden="true"><div class="mw-disc"></div><div class="mw-hub">🎡</div><div class="mw-ptr"></div></div>
 <div class="cw-txt"><span class="cw-tag">🔥 ฮิตสุดในเว็บ</span><b>คิดไม่ออก? ให้วงล้อเลือกให้!</b>
 <span>หมุนทีเดียว ลุ้นจาก ${SHOPS.length} ร้านในพัทลุง เลือกหมวดหรืองบก่อนหมุนก็ได้</span>

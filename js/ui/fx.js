@@ -106,7 +106,7 @@ function ssResultHTML(r) {
 }
 
 function fortuneBox() {
-  return `<div class="siamsi ${SS.res ? "done" : ""}" role="button" tabindex="0" onclick="if(!this.classList.contains('done'))foodFortune(this)" onkeydown="if(event.key=='Enter'&&!this.classList.contains('done'))foodFortune(this)" aria-label="เขย่าเซียมซีความหิว">
+  return `<div class="siamsi ${SS.res ? "done" : ""}${playBg("fortune")[0]}" role="button" tabindex="0" onclick="if(!this.classList.contains('done'))foodFortune(this)" onkeydown="if(event.key=='Enter'&&!this.classList.contains('done'))foodFortune(this)" aria-label="เขย่าเซียมซีความหิว">${playBg("fortune")[1]}
 <div class="ss-left">${ssCup()}</div>
 <div class="ss-right">${SS.res ? ssResultHTML(SS.res) : `<span class="ss-tag">🏮 เสี่ยงทายประจำวัน</span><b class="ss-title">เซียมซีความหิว</b>
 <span class="ss-sub">ยกกระบอกขึ้นมาเขย่า ไม้ใบไหนหล่น ดวงจะพาไปกินร้านนั้น!</span><span class="ss-btn">🙏 อธิษฐานแล้วเขย่าเลย</span>`}</div></div>`;
