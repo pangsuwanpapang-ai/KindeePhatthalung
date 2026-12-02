@@ -44,7 +44,7 @@ ${others.length ? `${secHead(`ร้าน${c[1]}อื่น ๆ (${others.leng
 
 function randomPage() {
   const ws = wheelCats();
-  return `<div class="spinwrap" id="slot"><div class="sw-title">🎡 วงล้อเสี่ยงทาย วันนี้กินอะไรดี?</div>
+  return `<div class="spinwrap" id="slot" onpointermove="swTilt(event,this)" onpointerleave="swTilt(null,this)">${swBg()}<div class="sw-title">🎡 วงล้อเสี่ยงทาย วันนี้กินอะไรดี?</div>
 <div class="sw-sub">หมุนเลือกหมวดอาหาร แล้วน้องกินดีจะจับร้านในหมวดนั้นให้</div>
 <button class="sw-sound" onclick="rdSound()" aria-label="เปิด/ปิดเสียง">${SOUND ? "🔊" : "🔇"}</button>
 ${ws.length ? `<div class="wheel" id="wheel"><div class="pointer" id="pointer"></div>
@@ -62,6 +62,21 @@ ${wheelLights()}
 <b>งบต่อคน</b><div class="chips" style="margin-top:6px"><button class="fchip ${!RD.budget ? "on" : ""}" onclick="rdBudget(0)">ไม่จำกัด</button>${BUDGETS.map(([v, l]) => `<button class="fchip ${RD.budget == v ? "on" : ""}" onclick="rdBudget(${v})">${l}</button>`).join("")}</div>
 <div class="mut" id="rdcount">${rdPool().length} ร้านที่ลุ้นได้</div></div>
 <div id="rdres">${rdResult()}</div>`;
+}
+
+// ===== ฉากหลังวงล้อแบบ 3 มิติ: แสงหมุน, พื้นตารางวิ่ง, ขนมลอยหลายระดับความลึก (ขยับตามเมาส์) =====
+// [อีโมจิ, ซ้าย%, บน%, ขนาด rem, ความลึก (มาก = ใกล้), วินาทีลอย]
+const SW_FLOAT = [["🍜", 6, 14, 3.2, 1.4, 6], ["🍓", 88, 10, 2.4, 1.1, 5], ["🧋", 12, 62, 2.8, 1.2, 7], ["🍩", 84, 56, 3, 1.3, 6.5], ["🍰", 22, 34, 1.6, .5, 8], ["🍡", 76, 30, 1.5, .45, 7.5],
+  ["🍗", 4, 86, 2.2, .9, 6], ["🍦", 93, 84, 2, .8, 5.5], ["🥭", 30, 8, 1.2, .3, 9], ["🍣", 68, 7, 1.3, .35, 8.5], ["⭐", 18, 90, 1.1, .3, 4], ["✨", 80, 92, 1.2, .35, 4.5], ["🍪", 95, 36, 1.4, .4, 7], ["🍮", 2, 40, 1.4, .4, 8]];
+const swBg = () => `<div class="sw-bg" aria-hidden="true"><div class="rays"></div><div class="rays fast"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="floor"></div>
+${SW_FLOAT.map(([e, l, t, s, d, du], i) => `<span class="fl" style="left:${l}%;top:${t}%;--d:${d};font-size:${s}rem;z-index:${Math.round(d * 10)}${d < .6 ? ";filter:blur(1.5px);opacity:.55" : ""}"><i style="animation-duration:${du}s;animation-delay:-${(i * .7).toFixed(1)}s">${e}</i></span>`).join("")}</div>`;
+// เอียงฉากตามตำแหน่งเมาส์ (-1..1)
+function swTilt(e, el) {
+  if (!el) return;
+  if (!e || e.pointerType == "touch") { el.style.setProperty("--mx", 0); el.style.setProperty("--my", 0); return }
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+  el.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
 }
 
 // วาดวงล้อ SVG (ช่องแรกเริ่มด้านบน ตามเข็มนาฬิกา) ป้ายแต่ละช่องหมุนสวนวงล้อเพื่อให้ตั้งตรงเสมอ (ดู CSS .lb)

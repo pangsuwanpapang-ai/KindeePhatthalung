@@ -167,6 +167,28 @@
 /* ---- สุ่มร้าน ---- */
 /* วงล้อเสี่ยงทาย: --wr = รัศมีวงล้อ */
 .spinwrap{position:relative;border-radius:28px;padding:24px 16px 26px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(circle at 50% 0%,#ffb08a,#ff5d7d 45%,#a8325e);box-shadow:0 12px 36px #ff5d7d55;--wr:min(42vw,210px)}
+/* ฉากหลัง 3 มิติของวงล้อ */
+.spinwrap{--mx:0;--my:0;perspective:900px}
+.spinwrap>*:not(.sw-bg):not(.sw-sound):not(.burst){position:relative;z-index:1}
+.spinwrap>.sw-sound{z-index:2}.spinwrap>.burst{z-index:3}
+.sw-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.sw-bg .rays{position:absolute;left:50%;top:44%;width:240%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,#ffffff2e 0 7deg,#fff0 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,#0000 62%);mask:radial-gradient(circle,#000 8%,#0000 62%);animation:raysSpin 50s linear infinite}
+.sw-bg .rays.fast{opacity:0;animation-duration:6s;transition:opacity .6s}
+.spinning .sw-bg .rays.fast{opacity:1}
+@keyframes raysSpin{to{rotate:360deg}}
+.sw-bg .orb{position:absolute;border-radius:50%;filter:blur(30px);opacity:.55;animation:orbMove 14s ease-in-out infinite alternate}
+.sw-bg .o1{width:260px;height:260px;left:-60px;top:-40px;background:#ffd36b}
+.sw-bg .o2{width:300px;height:300px;right:-80px;top:30%;background:#b28dff;animation-duration:18s}
+.sw-bg .o3{width:220px;height:220px;left:30%;bottom:-90px;background:#ff8fb1;animation-duration:11s}
+@keyframes orbMove{to{transform:translate(60px,40px) scale(1.25)}}
+.sw-bg .floor{position:absolute;left:-60%;right:-60%;bottom:-6%;height:46%;background:linear-gradient(#fff8 2px,#fff0 2px) 0 0/70px 70px,linear-gradient(90deg,#fff8 2px,#fff0 2px) 0 0/70px 70px;box-shadow:inset 0 0 80px #ffd36b44;transform:perspective(500px) rotateX(70deg) translateX(calc(var(--mx) * -30px));transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 55%);mask:linear-gradient(#0000,#000 55%);animation:floorRun 1.6s linear infinite}
+.spinning .sw-bg .floor{animation-duration:.35s}
+@keyframes floorRun{to{background-position:0 70px,0 70px}}
+.sw-bg .fl{position:absolute;translate:calc(var(--mx) * var(--d) * -26px) calc(var(--my) * var(--d) * -18px);transition:translate .4s ease-out}
+.sw-bg .fl i{display:block;font-style:normal;filter:drop-shadow(0 12px 10px #5a1a3355);animation:flBob 6s ease-in-out infinite}
+@keyframes flBob{0%,100%{transform:translateY(0) rotateY(-35deg) rotate(-8deg) scale(1)}50%{transform:translateY(-18px) rotateY(35deg) rotate(8deg) scale(1.08)}}
+.spinning .sw-bg .fl i{animation-duration:1.2s!important}
+.spinwrap .wheel{transform:rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 9deg));transition:transform .35s ease-out}
 .sw-title{font:700 clamp(1.1rem,4.4vw,1.45rem) Prompt,sans-serif;padding:0 44px}
 .sw-sub{opacity:.9;font-size:.92rem}
 .sw-sound{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:1.1rem;cursor:pointer}
@@ -206,7 +228,7 @@
 .spinwrap .btn.big:active{transform:translateY(4px);box-shadow:0 2px 0 #b98411}
 .spinwrap .btn.big:disabled{opacity:.85;cursor:wait}
 .sw-shuffle{margin-top:12px;color:#fff;border-color:#fff8}
-.sw-speed{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:16px;padding:6px;border-radius:99px;background:#0000002a}
+.sw-speed{display:flex;width:fit-content;margin:16px auto 0;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px;border-radius:99px;background:#0000002a}
 .sw-speed>span{font-size:.85rem;padding:0 6px 0 8px;opacity:.95}
 .sw-speed button{border:0;border-radius:99px;padding:6px 12px;background:none;color:#fff;font:600 .88rem Prompt,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
 .sw-speed button small{opacity:.8;font-size:.75rem}
