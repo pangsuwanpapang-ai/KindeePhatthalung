@@ -12,7 +12,7 @@ window.SITE = {
       "price": "ต่ำกว่า 100 บาท",
       "pmax": 100,
       "desc": "ชาเข้มแบบคนใต้ เน้นซื้อกลับและเดลิเวอรี ที่นั่งไม่มาก",
-      "img": null
+      "img": "images/shops/shop1-1796197843353.jpg"
     },
     {
       "id": 2,
@@ -44,14 +44,14 @@ window.SITE = {
       "id": 4,
       "name": "ลานนา วอเตอร์ไซด์ พัทลุง",
       "cat": null,
-      "sub": null,
-      "addr": null,
-      "tel": null,
-      "hours": null,
+      "sub": " Wi-Fi ฟรี  ที่จอดรถฟรี  สระว่ายน้ำกลางแจ้ง  ร้านอาหาร",
+      "addr": "J36V+X4J Unnamed Road ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง 93000",
+      "tel": "0840623334",
+      "hours": "วันพุธ 10:00–0:00  วันพฤหัสบดี 10:00–0:00  วันศุกร์ 10:00–0:00",
       "price": null,
       "pmax": null,
       "desc": null,
-      "img": null
+      "img": "images/shops/shop4-1796198337113.jpg"
     },
     {
       "id": 5,
