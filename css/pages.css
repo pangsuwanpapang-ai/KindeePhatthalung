@@ -239,7 +239,7 @@
 
 /* ---- แชตบอท ---- */
 /* น้องกินดี: หัวเสือ 3 มิติลอยอยู่มุมจอ (ขยับเบา ๆ ตลอด แม้เครื่องตั้งลดภาพเคลื่อนไหว เพราะเป็นตัวละครหลักของเว็บ) */
-#fab{position:fixed;right:12px;bottom:calc(var(--tab) + 10px + var(--safe-b));z-index:40;width:84px;height:84px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#fab{position:fixed;right:12px;bottom:calc(var(--tab) + 10px + var(--safe-b));z-index:40;width:86px;height:106px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 #fab:hover{transform:scale(1.08) rotate(-3deg)}
 #fab .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #fab .tg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 0 #b5470a) drop-shadow(0 8px 10px #9a3a0855);animation:tgPeek 1s cubic-bezier(.3,1.6,.5,1) both}
@@ -254,6 +254,28 @@
 .tg .ear.r{transform-origin:70px 38px;animation-name:tgEarR;animation-delay:-2.4s}
 .tg .eyes{transform-box:view-box;transform-origin:50px 49px;animation:tgEyes 7s ease-in-out infinite}
 .tg .tongue{transform-box:fill-box;transform-origin:50% 0;animation:tgLick 6s ease-in-out infinite}
+/* ลูกเสืออ้วนเต็มตัว: โยกเยก ตบพุง พุงเด้ง ยกน่องไก่งับ หางกระดิก */
+.tg.full .tg-b{transform-origin:50px 121px;animation:tgWaddle 1.8s ease-in-out infinite}
+.tg.full .hd{transform-box:view-box;transform-origin:50px 68px;animation:tgTilt 3.6s ease-in-out infinite}
+.tg.full .ear.l{transform-origin:26px 28px}
+.tg.full .ear.r{transform-origin:74px 28px}
+.tg.full .eyes{transform-origin:50px 40px}
+.tg.full .belly{transform-box:view-box;transform-origin:50px 112px;animation:tgJiggle 2.4s ease-in-out infinite}
+.tg.full .arm{transform-box:view-box}
+.tg.full .arm.l{transform-origin:27px 76px;animation:tgPat 2.4s ease-in-out infinite}
+.tg.full .arm.r{transform-origin:75px 77px;animation:tgEat 5s ease-in-out infinite}
+.tg.full .chomp{opacity:0;animation:tgChomp 5s steps(1) infinite}
+.tg.full .tongue{animation-delay:-1s}
+.tg.full .tail{transform-box:view-box;transform-origin:75px 104px;animation:tgWag 1.1s ease-in-out infinite alternate}
+#fab.boop .tg.full .belly{animation:tgBoing .7s ease}
+@keyframes tgWaddle{0%,100%{transform:rotate(-4deg)}25%{transform:translateY(-2.5px)}50%{transform:rotate(4deg)}75%{transform:translateY(-2.5px)}}
+@keyframes tgTilt{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-4deg)}}
+@keyframes tgJiggle{0%,8%,17%,30%,100%{transform:none}10%,19%{transform:scale(1.08,.92)}13%,22%{transform:scale(.96,1.05)}26%{transform:scale(1.02,.98)}}
+@keyframes tgPat{0%,24%,100%{transform:none}5%,14%{transform:rotate(24deg)}9%,18%{transform:rotate(-5deg)}}
+@keyframes tgEat{0%,48%,92%,100%{transform:none}60%,64%,72%,80%{transform:rotate(128deg)}68%,76%{transform:rotate(118deg)}}
+@keyframes tgChomp{0%,59%{opacity:0}62%{opacity:1}66%{opacity:0}70%{opacity:1}74%{opacity:0}78%{opacity:1}82%,100%{opacity:0}}
+@keyframes tgWag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+@keyframes tgBoing{0%{transform:none}20%{transform:scale(1.18,.84)}40%{transform:scale(.9,1.12)}60%{transform:scale(1.08,.94)}80%{transform:scale(.98,1.02)}100%{transform:none}}
 @keyframes tgPeek{0%{transform:translateY(80%) scale(.3);opacity:0}100%{transform:none;opacity:1}}
 @keyframes tgBoop{0%{transform:none}30%{transform:scale(.86,1.12)}60%{transform:scale(1.12,.9)}100%{transform:none}}
 @keyframes tgBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
@@ -263,8 +285,8 @@
 @keyframes tgEyes{0%,16%{transform:none}22%,36%{transform:translateX(-3px)}38%{transform:translateX(-3px) scaleY(.08)}40%,48%{transform:translateX(-3px)}54%,68%{transform:translate(3px,-1px)}74%,87%{transform:none}90%{transform:scaleY(.08)}93%,100%{transform:none}}
 @keyframes tgLick{0%,55%,85%,100%{transform:scaleY(0)}62%,78%{transform:scaleY(1)}}
 @keyframes tgBub{0%,6%{opacity:0;transform:scale(.3) translateY(12px)}12%,52%{opacity:1;transform:none}58%,100%{opacity:0;transform:scale(.6) translateY(6px)}}
-@media(max-width:760px){#fab{width:70px;height:70px;right:8px}#fab .bub{right:66px;font-size:.78rem;padding:6px 11px}}
-#chat{position:fixed;right:16px;bottom:calc(var(--tab) + 102px + var(--safe-b));z-index:41;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - var(--tab) - 120px));background:var(--card);border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;box-shadow:0 18px 50px #0004;overflow:hidden}
+@media(max-width:760px){#fab{width:72px;height:89px;right:8px}#fab .bub{right:64px;font-size:.78rem;padding:6px 11px}}
+#chat{position:fixed;right:16px;bottom:calc(var(--tab) + 124px + var(--safe-b));z-index:41;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - var(--tab) - 120px));background:var(--card);border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;box-shadow:0 18px 50px #0004;overflow:hidden}
 #chat.on{display:flex;animation:chatPop .4s cubic-bezier(.3,1.4,.5,1);transform-origin:right bottom}
 @keyframes chatPop{0%{opacity:0;transform:translateY(24px) scale(.55)}100%{opacity:1;transform:none}}
 #chat>*:not(.chat-bg){position:relative;z-index:1}
@@ -282,7 +304,7 @@
 @keyframes patHue{to{background-position:0 300%}}
 .chat-bg span{position:absolute;bottom:-40px;font-size:1.35rem;opacity:0;animation:chatFloat 20s linear infinite}
 @keyframes chatFloat{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.5}50%{transform:translate(14px,-260px) rotate(25deg)}90%{opacity:.45}100%{transform:translate(-10px,-560px) rotate(-20deg);opacity:0}}
-.chat-bg .wm-tg{position:absolute;right:-18px;bottom:96px;width:130px;height:130px;opacity:.13;transform:rotate(-14deg)}
+.chat-bg .wm-tg{position:absolute;right:-14px;bottom:92px;width:120px;height:148px;opacity:.13;transform:rotate(-14deg)}
 .chat-bg .wm-tg .tg{width:100%;height:100%}
 #chat .hd .face{width:46px;height:46px;border-radius:50%;background:#fff3;display:grid;place-items:center;padding:3px;flex:none}
 #chat .hd .face .tg{width:100%;height:100%;filter:drop-shadow(0 2px 2px #0003)}
