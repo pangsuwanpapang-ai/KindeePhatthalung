@@ -177,7 +177,13 @@ window.SITE = {
     }
   ],
   "hero": {
-    "imgs": [],
-    "tint": "mid"
+    "imgs": [
+      "images/hero/hero-1796218351685.jpg",
+      "images/hero/hero-1796218361098.jpg",
+      "images/hero/hero-1796218402892.jpg",
+      "images/hero/hero-1796218483320.jpg",
+      "images/hero/hero-1796218517410.jpg"
+    ],
+    "tint": "soft"
   }
 };
