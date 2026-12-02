@@ -2,35 +2,56 @@
 
 const TOKEN_KEY = "kd_admin_token";
 let TAB = "shops";
-const TABS = { shops: ["🍽️ ร้านอาหาร", shopsTab], cats: ["🖼️ รูปหมวดหมู่", catsTab], news: ["📰 ข่าวสาร", newsTab], videos: ["🎬 คลิป", videosTab] };
+const TABS = { shops: ["🍽️ ร้านอาหาร", shopsTab], cats: ["🖼️ รูปหมวดหมู่", catsTab], news: ["📰 ข่าวสาร", newsTab], videos: ["🎬 คลิป", videosTab], accounts: ["👤 บัญชีแอดมิน", accountsTab] };
 
 // ธีมเดียวกับหน้าเว็บ
 try { const th = JSON.parse(localStorage.getItem("kd_theme")); if (th) document.documentElement.dataset.theme = th } catch (e) { }
 
+let TOKEN_MODE = false; // true = แสดงฟอร์มเข้าด้วย GitHub token
+
 function loginView(msg) {
-  $("#app").innerHTML = `<div class="login"><div class="hero"><h1>🔐 หลังบ้าน</h1>กินไหนดี พัทลุง</div><div class="box">
+  const hasAcc = (window.ADMINS || []).length > 0, tokenMode = TOKEN_MODE || !hasAcc;
+  const err = msg ? `<div style="color:var(--pri);margin-top:8px">${esc(msg)}</div>` : "";
+  const form = tokenMode
+    ? `${hasAcc ? "" : `<div class="warn">ยังไม่มีบัญชีแอดมิน เข้าด้วย GitHub token ก่อน แล้วสร้างไอดี/รหัสผ่านในแท็บ 👤 บัญชีแอดมิน</div>`}
 <label class="lb">GitHub token<input id="tk" type="password" placeholder="github_pat_..." onkeydown="if(event.key=='Enter')adminLogin()"></label>
 <label class="row" style="gap:6px;margin:6px 0"><input id="rm" type="checkbox" style="width:auto"> จำไว้ในเครื่องนี้ (ใช้เฉพาะเครื่องส่วนตัว)</label>
-<button class="btn" onclick="adminLogin()">เข้าสู่ระบบ</button><div class="mut" style="margin-top:8px">${msg ? `<span style="color:var(--pri)">${esc(msg)}</span><br>` : ""}ใช้ Fine-grained token ที่ให้สิทธิ์ <b>Contents: Read and write</b> เฉพาะ repo ${GH.repo}</div></div>
+<button class="btn" onclick="adminLogin()">เข้าสู่ระบบ</button>${err}
+<div class="mut" style="margin-top:8px">ใช้ Fine-grained token ที่ให้สิทธิ์ <b>Contents: Read and write</b> เฉพาะ repo ${GH.repo}</div>
+${hasAcc ? `<div style="margin-top:8px"><a href="#" onclick="TOKEN_MODE=false;loginView();return false">← เข้าด้วยไอดี/รหัสผ่าน</a></div>` : ""}`
+    : `<label class="lb">ไอดี<input id="lg_id" autocomplete="username" onkeydown="if(event.key=='Enter')$('#lg_pw').focus()"></label>
+<label class="lb">รหัสผ่าน<input id="lg_pw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')pwLogin()"></label>
+<button class="btn" onclick="pwLogin()">เข้าสู่ระบบ</button><div id="lg_msg" style="color:var(--pri);margin-top:8px">${msg ? esc(msg) : ""}</div>
+<div class="mut" style="margin-top:8px"><a href="#" onclick="TOKEN_MODE=true;loginView();return false">เข้าด้วย GitHub token</a></div>`;
+  $("#app").innerHTML = `<div class="login"><div class="hero"><h1>🔐 หลังบ้าน</h1>กินไหนดี พัทลุง</div><div class="box">${form}</div>
 <div style="text-align:center"><a href="./" class="mut">← กลับหน้าเว็บ</a></div></div>`;
 }
 
-async function adminLogin(saved) {
-  const tk = saved || $("#tk").value.trim();
+// fromPw = token มาจากการเข้าด้วยไอดี/รหัสผ่าน (เก็บไว้แค่จนปิดแท็บ)
+// ถ้าไม่ส่ง tk มา จะอ่านจากช่อง token ในฟอร์ม
+async function adminLogin(tk, fromPw, restored) {
+  tk = tk || ($("#tk") ? $("#tk").value.trim() : "");
   if (!tk) return;
   GH.token = tk;
-  if (!saved) $("#app").innerHTML = `<div class="login box">⏳ กำลังตรวจสอบ...</div>`;
+  $("#app").innerHTML = `<div class="login box">⏳ กำลังตรวจสอบ...</div>`;
   try {
     await ghCheckToken();
-    if (!saved) {
-      const store = $("#rm") && $("#rm").checked ? localStorage : sessionStorage;
+    if (!restored) {
+      const store = !fromPw && $("#rm") && $("#rm").checked ? localStorage : sessionStorage;
       store.setItem(TOKEN_KEY, tk);
     }
     await loadSite();
   } catch (e) {
-    GH.token = null; localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
-    loginView(e.status == 401 ? "token ไม่ถูกต้องหรือหมดอายุ" : e.status == 404 ? "token นี้เข้าถึง repo ไม่ได้" : "เข้าสู่ระบบไม่สำเร็จ: " + e.message);
+    clearSession();
+    loginView(e.status == 401
+      ? (fromPw ? "token ในบัญชีนี้หมดอายุหรือถูกยกเลิก ให้เข้าด้วย token ใหม่ แล้วตั้งรหัสผ่านใหม่" : "token ไม่ถูกต้องหรือหมดอายุ")
+      : e.status == 404 ? "token นี้เข้าถึง repo ไม่ได้" : "เข้าสู่ระบบไม่สำเร็จ: " + e.message);
   }
+}
+
+function clearSession() {
+  GH.token = null; MY_ID = null; ACCOUNTS = null;
+  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem("kd_admin_id");
 }
 
 async function loadSite() {
@@ -50,14 +71,15 @@ function reloadSite() {
 
 function adminLogout() {
   if (CHANGES.length && !confirm("ยังมีการแก้ไขที่ไม่ได้เผยแพร่ ออกจากระบบเลยไหม?")) return;
-  CHANGES = []; GH.token = null; SITE = null;
-  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+  CHANGES = []; SITE = null; TOKEN_MODE = false;
+  clearSession();
   loginView();
 }
 
 function goTab(t) {
   if ((SHOP_EDIT || NEWS_EDIT) && !confirm("ยังไม่ได้กดตกลงในฟอร์ม ออกจากหน้านี้เลยไหม?")) return;
   if (SHOP_EDIT) shopCancel(); if (NEWS_EDIT) newsCancel();
+  if (t == "accounts") ACCOUNTS = null; // โหลดรายชื่อล่าสุดทุกครั้งที่เปิดแท็บ
   TAB = t; render(); scrollTo(0, 0);
 }
 
@@ -72,4 +94,5 @@ function render() {
 
 // เริ่มต้น: ถ้าเคยจำ token ไว้ให้เข้าระบบอัตโนมัติ
 const savedToken = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
-if (savedToken) adminLogin(savedToken); else loginView();
+MY_ID = sessionStorage.getItem("kd_admin_id");
+if (savedToken) adminLogin(savedToken, !!MY_ID, true); else loginView();
