@@ -1,0 +1,36 @@
+// กฎความปลอดภัยของ Firestore สำหรับเว็บกินไหนดี พัทลุง
+// วิธีใช้: Firebase Console → Firestore Database → Rules → วางทั้งไฟล์นี้ → Publish
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // โปรไฟล์สมาชิก: อ่าน/เขียนได้เฉพาะเจ้าของ
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'bio', 'av', 'likes', 'created'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 40
+        && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
+        && request.resource.data.av is string && request.resource.data.av.size() <= 60000
+        && request.resource.data.likes is list && request.resource.data.likes.size() <= 500;
+      allow delete: if false;
+    }
+
+    // รีวิว: ทุกคนอ่านได้, สมาชิกเขียนได้ร้านละ 1 รีวิว (id = รหัสร้าน_uid) และแก้/ลบได้เฉพาะของตัวเอง
+    match /reviews/{rid} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['sid', 'uid', 'u', 's', 't', 'd'])
+        && request.resource.data.uid == request.auth.uid
+        && rid == string(request.resource.data.sid) + '_' + request.auth.uid
+        && request.resource.data.sid is int
+        && request.resource.data.u is string && request.resource.data.u.size() <= 40
+        && request.resource.data.s is int && request.resource.data.s >= 1 && request.resource.data.s <= 5
+        && request.resource.data.t is string && request.resource.data.t.size() >= 3 && request.resource.data.t.size() <= 1000
+        && request.resource.data.d is int;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}
