@@ -1,0 +1,24 @@
+/* ===== สไตล์เพิ่มเติมของหลังบ้าน (ใช้ร่วมกับ css/style.css) ===== */
+.btn.sm{padding:6px 12px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.grow{flex:1;min-width:0}
+.lb{display:block;margin:6px 0;font-size:.9rem;color:var(--mut)}
+.lb input,.lb select,.lb textarea{color:var(--tx);font-size:1rem}
+
+/* แถบเผยแพร่ */
+.pubbar{position:sticky;top:52px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1000px;margin:10px auto 0;padding:10px 14px;background:var(--card);border:1.5px solid var(--ln);border-radius:14px}
+.pubbar.on{border-color:var(--pri);box-shadow:0 4px 14px #c8512b33}
+
+/* รายการ */
+.alist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.aitem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--ln);border-radius:14px;padding:8px 10px}
+.aitem img,.aitem .noimg{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.noimg{display:grid;place-items:center;background:linear-gradient(135deg,#f6d9a8,#f2b632);color:#4a2c17;font-size:1.6rem;border-radius:10px}
+
+/* ช่องรูป */
+.imgf{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.imgf img,.imgf .noimg{width:180px;height:120px;object-fit:cover;border-radius:12px}
+.imgf .noimg{font-size:.9rem}
+
+/* พรีวิวการ์ดหมวดหมู่ */
+.catprev{height:130px;border-radius:14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px;text-shadow:0 1px 4px #000b}
