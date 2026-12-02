@@ -1,0 +1,38 @@
+/* ===== layout.css: แถบบน แถบล่าง (มือถือ) เนื้อหา และท้ายเว็บ ===== */
+
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topbar .in{max-width:1080px;margin:0 auto;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo .mk{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--pri),var(--acc));display:grid;place-items:center;font-size:1.2rem;box-shadow:0 3px 10px #e2553b44}
+.logo small{display:block;font-size:.7rem;font-weight:500;color:var(--mut);margin-top:-3px}
+.links{display:flex;gap:2px}
+.links a{padding:8px 12px;border-radius:99px;text-decoration:none;font-family:Prompt,sans-serif;font-size:.93rem;color:var(--mut);font-weight:500}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+.links a.on{color:var(--ink);background:var(--bg2);font-weight:600}
+.me-btn{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px 3px 3px;cursor:pointer;text-decoration:none;font-family:Prompt,sans-serif;font-size:.9rem;max-width:170px}
+.me-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+main#view{max-width:1080px;margin:0 auto;padding:16px 16px 40px;min-height:70vh;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.sec{margin:28px 0 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.sec h2{display:flex;align-items:center;gap:8px}
+.sec a{font-size:.9rem;color:var(--lagoon);text-decoration:none;font-weight:600;white-space:nowrap}
+
+/* แถบล่างบนมือถือ */
+.tabbar{display:none}
+@media(max-width:760px){
+  :root{--top:56px;--tab:64px}
+  .links,.topbar .me-btn span{display:none}
+  .me-btn{padding:3px;border:0;background:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe-b));box-shadow:0 -4px 20px #0000000f}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;font-size:.7rem;color:var(--mut);padding:4px 0;border-radius:12px}
+  .tab .i{font-size:1.3rem;line-height:1.2;filter:grayscale(1);opacity:.75}
+  .tab.on{color:var(--ink);font-weight:600}
+  .tab.on .i{filter:none;opacity:1}
+  .tab.mid .i{width:50px;height:50px;margin-top:-24px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--acc));display:grid;place-items:center;filter:none;opacity:1;box-shadow:0 6px 16px #e2553b66;border:4px solid var(--card)}
+  main#view{padding-bottom:calc(var(--tab) + 40px)}
+}
+
+footer#foot{border-top:1px solid var(--line);background:var(--bg2);padding:28px 16px calc(var(--tab) + 28px + var(--safe-b))}
+footer#foot .in{max-width:1080px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer#foot a{color:var(--lagoon)}

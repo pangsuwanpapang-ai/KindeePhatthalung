@@ -27,7 +27,8 @@ service cloud.firestore {
     match /reviews/{rid} {
       allow read: if true;
       allow create, update: if request.auth != null
-        && request.resource.data.keys().hasOnly(['sid', 'uid', 'u', 's', 't', 'd'])
+        && request.resource.data.keys().hasOnly(['sid', 'uid', 'u', 'av', 's', 't', 'd'])
+        && request.resource.data.get('av', '') is string && request.resource.data.get('av', '').size() <= 16
         && request.resource.data.uid == request.auth.uid
         && rid == string(request.resource.data.sid) + '_' + request.auth.uid
         && request.resource.data.sid is int

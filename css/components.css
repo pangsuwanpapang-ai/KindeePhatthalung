@@ -1,0 +1,89 @@
+/* ===== components.css: ปุ่ม ชิป การ์ด ฟอร์ม และกล่องแจ้งเตือน ===== */
+
+/* ปุ่ม */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pri);color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{background:var(--pri2);box-shadow:0 4px 14px #e2553b40}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--bg2);color:var(--ink)}
+.btn.alt:hover{background:var(--line);box-shadow:none}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.lagoon{background:var(--lagoon)}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.btn.big{padding:14px 28px;font-size:1.1rem}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg2);display:grid;place-items:center;cursor:pointer;font-size:1.15rem;flex:none}
+.icon-btn:hover{background:var(--line)}
+
+/* ชิป */
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg2);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:.8rem;font-weight:500;white-space:nowrap}
+.chip.acc{background:#f4b42e33;color:inherit}
+.chip.ok{background:#2f9e6b22;color:var(--ok)}
+.chip.no{background:#e2553b1c;color:var(--pri)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.fchip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;cursor:pointer;font-family:Prompt,sans-serif;font-size:.9rem;scroll-snap-align:start;transition:.15s}
+.fchip:hover{border-color:var(--mut)}
+.fchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* กล่อง / การ์ด */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.warn{background:#f4b42e22;border:1.5px dashed var(--acc);border-radius:var(--r-sm);padding:10px 14px;font-size:.92rem;margin:8px 0}
+.empty{text-align:center;padding:34px 16px;color:var(--mut)}
+.empty .em{font-size:2.6rem;display:block;margin-bottom:6px}
+
+/* การ์ดร้าน */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px #1f2a281f}
+.card .pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:2.8rem;background-size:cover;background-position:center}
+.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .nm{font-family:Prompt,sans-serif;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--mut)}
+.card .badge{position:absolute;left:8px;top:8px}
+.heart{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:0;background:#fffe;display:grid;place-items:center;cursor:pointer;font-size:1.05rem;box-shadow:0 2px 8px #0002;transition:transform .15s}
+.heart:hover{transform:scale(1.12)}
+.heart.on{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.rate{color:#e9a316;font-weight:600}
+.rate .n{color:var(--mut);font-weight:400}
+
+/* ฟอร์ม */
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin:4px 0;transition:border .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lagoon)}
+input[type=checkbox],input[type=radio]{width:auto;margin:0;accent-color:var(--pri)}
+.lb{display:block;margin:8px 0;font-size:.88rem;color:var(--mut);font-weight:600}
+.lb input,.lb select,.lb textarea{color:var(--ink);font-size:1rem;font-weight:400}
+.search{position:relative}
+.search input{padding-left:42px;border-radius:99px;height:48px;margin:0}
+.search::before{content:"🔍";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:1rem;opacity:.7;pointer-events:none}
+
+/* ดาว */
+.stars-in{display:flex;gap:4px}
+.star{cursor:pointer;font-size:1.9rem;color:var(--line);transition:transform .1s;background:none;border:0;padding:0}
+.star.on{color:#f0b323}
+.star:hover{transform:scale(1.15)}
+.stars{color:#f0b323;letter-spacing:1px}
+
+/* แท็บสลับ */
+.tabs{display:flex;gap:4px;background:var(--bg2);border-radius:99px;padding:4px;margin-bottom:10px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--mut);font-family:Prompt,sans-serif}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+
+/* แจ้งเตือน */
+#toast{position:fixed;left:50%;bottom:calc(var(--tab) + 24px + var(--safe-b));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;z-index:60;opacity:0;pointer-events:none;transition:.3s;max-width:min(92vw,460px);text-align:center;box-shadow:0 8px 24px #0004;font-size:.95rem}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* โครงโหลด */
+.skel{background:linear-gradient(90deg,var(--bg2),var(--line),var(--bg2));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r)}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* รูปโปรไฟล์ */
+.av{border-radius:50%;background:#fff3d6 center/cover;display:grid;place-items:center;line-height:1;flex:none;border:2px solid var(--card);box-shadow:0 2px 8px #0002}
+
+/* ส่วนเก่าที่หลังบ้านใช้ */
+.hero{background:linear-gradient(135deg,var(--lagoon),#14524d);color:#fff;border-radius:24px;padding:28px 20px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:1.7rem}
+.login{max-width:420px;margin:5vh auto}
+.amsg{min-height:1.3em;margin-top:8px;color:var(--pri);font-size:.9rem}
+.amsg.ok{color:var(--mut)}
+.noimg{display:grid;place-items:center;background:var(--bg2);border-radius:10px}

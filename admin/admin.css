@@ -1,9 +1,10 @@
-/* ===== สไตล์เพิ่มเติมของหลังบ้าน (ใช้ร่วมกับ css/style.css) ===== */
-.btn.sm{padding:6px 12px;font-size:.9rem}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.grow{flex:1;min-width:0}
-.lb{display:block;margin:6px 0;font-size:.9rem;color:var(--mut)}
-.lb input,.lb select,.lb textarea{color:var(--tx);font-size:1rem}
+/* ===== สไตล์เพิ่มเติมของหลังบ้าน (ใช้ร่วมกับ css/base.css + css/components.css) ===== */
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav button{border:0;background:none;padding:7px 12px;border-radius:99px;cursor:pointer;font-family:Prompt,sans-serif}
+header nav button.on,header nav button:hover{background:var(--bg2);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.logo{margin-right:auto}
 
 /* แถบเผยแพร่ */
 .pubbar{position:sticky;top:52px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1000px;margin:10px auto 0;padding:10px 14px;background:var(--card);border:1.5px solid var(--ln);border-radius:14px}

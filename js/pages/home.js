@@ -1,42 +1,31 @@
-// ===== หน้าแรก + วงล้อสุ่มหมวดอาหาร =====
+// ===== หน้าแรก =====
 
-function home() {
-  const top = shops.filter(s => avg(s.id) > 0).sort((a, b) => avg(b.id) - avg(a.id)).slice(0, 4);
-  const day = shops.length ? shops[new Date().getDate() % shops.length] : null;
-  return `<div class="hero"><h1>วันนี้กินอะไรดี ให้ AI ช่วยเลือก!</h1><input id="hq" placeholder="ค้นหาร้านอาหารหรือเมนู" onkeydown="if(event.key=='Enter')sq()"><br><button class="btn alt" onclick="sq()">ค้นหา</button></div>
-<div class="spin" id="sp">${wheel()}<div id="res" style="margin-top:10px;min-height:60px">🎲 กดปุ่มด้านล่างเพื่อหมุนวงล้อ</div></div><div style="text-align:center"><button class="btn big" onclick="roll()">สุ่มเลย! วันนี้กินอะไรดี?</button></div>
-<h2>หมวดหมู่ยอดนิยม</h2><div class="cats">${Object.entries(CATS).map(([k, c]) => { const im = CAT_IMG[k]; return `<div class="card cc" role="button" tabindex="0" onclick="go('list','${k}')" onkeydown="if(event.key=='Enter')go('list','${k}')" style="background:${im ? `linear-gradient(#0000,#000b),url('${im}') center/cover` : CG[k]}"><div class="ce">${im ? "" : c[0]}</div><b>${c[1]}</b></div>` }).join("")}</div>
-<h2>ร้านแนะนำประจำวัน</h2><div class="grid">${day ? card(day) : '<div class="mut">ยังไม่มีร้านในระบบ</div>'}</div><h2>ยอดนิยมจากคะแนนรีวิว</h2><div class="grid">${top.map(card).join("") || '<div class="mut">ยังไม่มีร้านที่ได้รับรีวิว เข้าไปให้คะแนนร้านที่เคยกินได้เลย</div>'}</div>${NEWS.length ? `<h2>ร้านเปิดใหม่ / ข่าวสาร</h2><div class="grid">${NEWS.slice(0, 3).map(ncard).join("")}</div>` : ""}`;
-}
+function homePage() {
+  const today = shopOfDay(), top = ranked().slice(0, 8);
+  const rec = recent.map(shopById).filter(Boolean).slice(0, 8);
+  const nRev = revs.length;
+  return `<section class="hh"><span class="kicker">🪷 เมืองพัทลุง · ${SHOPS.length} ร้านในระบบ</span>
+<h1>วันนี้กิน<em>อะไรดี?</em></h1><p>รวมร้านอร่อยในอำเภอเมืองพัทลุง ค้นหา สุ่ม และอ่านรีวิวจากคนกินจริง</p>
+<form class="search" onsubmit="event.preventDefault();go('explore?q='+encodeURIComponent(this.q.value.trim()))"><input name="q" type="search" placeholder="ค้นหาร้าน เมนู หรือย่าน เช่น ก๋วยเตี๋ยวเรือ" aria-label="ค้นหา"></form>
+<div class="stat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span>${nRev ? `<span><b>${nRev}</b> รีวิว</span>` : ""}</div></section>
 
-// ค้นหาจากหน้าแรก -> ไปหน้ารายการร้าน
-function sq() { q = (($("#hq") || {}).value || "").trim(); go("list", null, 1) }
+<div class="cta-rand" role="button" tabindex="0" onclick="go('random')" onkeydown="if(event.key=='Enter')go('random')"><span class="dice">🎲</span><div class="grow"><b>คิดไม่ออก? ให้เราสุ่มร้านให้</b><span style="opacity:.9;font-size:.9rem">เลือกหมวดหรืองบได้ กดทีเดียวรู้เลยว่ากินร้านไหน</span></div><span style="font-size:1.4rem">→</span></div>
 
-// ===== วงล้อ =====
-let rot = 0, spinning = false;
+${secHead("หมวดหมู่")}
+<div class="cats">${Object.entries(CATS).map(([k, c]) => {
+    const im = CAT_IMG[k], n = SHOPS.filter(s => s.cat == k).length;
+    return `<a class="cat" href="${link("explore?cat=" + k)}" style="background:${im ? `linear-gradient(#0000 35%,#000a),url('${esc(im)}') center/cover` : `linear-gradient(160deg,${c[2]},${c[2]}cc)`}">${im ? "" : `<span class="e">${c[0]}</span>`}<b>${c[1]}</b><small>${n} ร้าน</small></a>`;
+  }).join("")}</div>
 
-function wheel() {
-  const k = Object.keys(CATS), a = Math.PI * 2 / 5;
-  let p = "";
-  k.forEach((x, i) => {
-    const a0 = i * a - Math.PI / 2, a1 = a0 + a, am = (a0 + a1) / 2,
-      P = (r, t) => [160 + r * Math.cos(t), 160 + r * Math.sin(t)],
-      s = P(150, a0), e = P(150, a1), e1 = P(98, am), l1 = P(68, am), d = am * 180 / Math.PI + 90;
-    p += `<path d="M160 160 L${s[0]} ${s[1]} A150 150 0 0 1 ${e[0]} ${e[1]} Z" fill="${WC[i]}" stroke="#fff" stroke-width="3"/><text transform="translate(${e1[0]} ${e1[1]}) rotate(${d})" text-anchor="middle" font-size="32">${CATS[x][0]}</text><text transform="translate(${l1[0]} ${l1[1]}) rotate(${d})" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" stroke="#4a2c17" stroke-width=".6" paint-order="stroke">${WN[i]}</text>`;
-  });
-  return `<div style="position:relative;width:min(320px,92%);margin:0 auto"><div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:2.2rem;z-index:2;color:#fff;text-shadow:0 0 6px #000">▼</div><svg id="wh" viewBox="0 0 320 320" style="width:100%;display:block;transform:rotate(${rot}deg);transition:transform 4.5s cubic-bezier(.12,.8,.12,1);filter:drop-shadow(0 4px 8px #0004)"><circle cx="160" cy="160" r="156" fill="#fff" stroke="#c8512b" stroke-width="5"/>${p}<circle cx="160" cy="160" r="24" fill="#fff" stroke="#c8512b" stroke-width="4"/><text x="160" y="169" text-anchor="middle" font-size="24">🎯</text></svg></div>`;
-}
+${today ? `${secHead("✨ ร้านแนะนำวันนี้")}
+<div class="today" role="link" tabindex="0" onclick="go('shop/${today.id}')" onkeydown="if(event.key=='Enter')go('shop/${today.id}')"><div class="pic" ${picStyle(today)}>${picEmoji(today)}</div>
+<div class="bd"><span class="chip acc">เปลี่ยนทุกวัน</span><h3>${esc(today.name)}</h3><div class="row mut">${CATS[today.cat] ? `<span>${CATS[today.cat][0]} ${CATS[today.cat][1]}</span>` : ""}${ratingHTML(today.id)}${openBadge(today)}</div>
+${today.desc ? `<div class="mut">${esc(today.desc.length > 110 ? today.desc.slice(0, 110) + "…" : today.desc)}</div>` : ""}<div><span class="btn sm">ดูร้านนี้ →</span></div></div></div>` : ""}
 
-function roll() {
-  if (spinning) return;
-  spinning = true;
-  const k = Object.keys(CATS), idx = Math.floor(Math.random() * 5), j = (Math.random() - .5) * 50;
-  rot = rot - rot % 360 + 2160 + 360 - ((idx + .5) * 72 + j);
-  $("#wh").style.transform = `rotate(${rot}deg)`;
-  $("#res").innerHTML = "🥁 กำลังหมุน... ลุ้นไหมนะ!";
-  setTimeout(() => {
-    spinning = false;
-    const key = k[idx], c = CATS[key], r = $("#res");
-    if (r) r.innerHTML = `<div style="font-size:1.6rem">🎉 ${c[0]} <b>${c[1]}</b> 🎉</div><button class="btn" onclick="go('list','${key}')">ดูร้านอาหารหมวดนี้</button>`;
-  }, 4600);
+${secHead(revs.length ? "🔥 ยอดนิยม" : "🍽️ ร้านในระบบ", "ดูทั้งหมด", link("explore"))}
+<div class="hscroll">${top.map(shopCard).join("")}</div>
+
+${rec.length ? `${secHead("🕒 ร้านที่เพิ่งดู")}<div class="hscroll">${rec.map(shopCard).join("")}</div>` : ""}
+${NEWS.length ? `${secHead("📰 ข่าวล่าสุด", "ดูทั้งหมด", link("news"))}<div class="grid">${NEWS.slice(0, 3).map(newsCard).join("")}</div>` : ""}
+${VIDEOS.length ? `${secHead("🎬 พาไปกิน", "ดูทั้งหมด", link("videos"))}<div class="grid">${VIDEOS.slice(0, 2).map(videoCard).join("")}</div>` : ""}`;
 }

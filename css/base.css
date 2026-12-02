@@ -1,0 +1,41 @@
+/* ===== base.css: สี ตัวอักษร และค่าพื้นฐาน =====
+   โทนสี "พัทลุง": พื้นกระดาษข้าว เขียวทะเลน้อย พริกแดง ขมิ้นเหลือง ดอกบัวชมพู */
+:root{
+  --bg:#fbf7f0; --bg2:#f4ede1; --card:#fff; --ink:#1f2a28; --mut:#6b746f; --line:#ece4d6;
+  --pri:#e2553b; --pri2:#c94129; --acc:#f4b42e; --lagoon:#0f6e68; --lotus:#e86a92; --ok:#2f9e6b;
+  --shadow:0 1px 2px #1f2a280d,0 6px 20px #1f2a2812; --r:18px; --r-sm:12px;
+  --top:64px; --tab:0px; --safe-b:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#111715; --bg2:#18201e; --card:#1b2422; --ink:#edf2ef; --mut:#98a6a0; --line:#2a3532;
+  --pri:#f06a4f; --pri2:#ff8a70; --acc:#f4b42e; --lagoon:#3fb6aa; --lotus:#f08aab; --ok:#4cc38a;
+  --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111715; --bg2:#18201e; --card:#1b2422; --ink:#edf2ef; --mut:#98a6a0; --line:#2a3532;
+  --pri:#f06a4f; --pri2:#ff8a70; --acc:#f4b42e; --lagoon:#3fb6aa; --lotus:#f08aab; --ok:#4cc38a;
+  --shadow:0 1px 2px #0006,0 8px 24px #0005; color-scheme:dark}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.logo,.btn,.chip,.tab{font-family:Prompt,Sarabun,sans-serif}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:1.3rem}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--acc);color:#1f2a28}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+/* ===== ยูทิลิตี ===== */
+.mut{color:var(--mut);font-size:.92rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.center{text-align:center}
+.grow{flex:1;min-width:0}
+.hide{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}

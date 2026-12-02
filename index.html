@@ -3,37 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>กินไหนดี พัทลุง (KinDee Phatthalung AI)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>กินไหนดี พัทลุง · รวมร้านอร่อยเมืองพัทลุง</title>
+  <meta name="description" content="รวมร้านอาหารและคาเฟ่ในอำเภอเมือง จังหวัดพัทลุง ค้นหา สุ่มร้าน และอ่านรีวิวจากคนกินจริง">
+  <meta name="theme-color" content="#0f6e68">
+  <meta property="og:title" content="กินไหนดี พัทลุง">
+  <meta property="og:description" content="วันนี้กินอะไรดี? รวมร้านอร่อยเมืองพัทลุง ค้นหา สุ่ม และรีวิว">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🍜%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261202c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=20261202d">
+  <link rel="stylesheet" href="css/components.css?v=20261202d">
+  <link rel="stylesheet" href="css/layout.css?v=20261202d">
+  <link rel="stylesheet" href="css/pages.css?v=20261202d">
 </head>
 <body>
-  <div id="app"></div>
+  <header class="topbar" id="top"></header>
+  <main id="view"></main>
+  <footer id="foot"></footer>
+  <nav class="tabbar" id="tabbar" aria-label="เมนูหลัก"></nav>
+  <div id="chat-root"></div>
+  <noscript><p style="padding:20px">กรุณาเปิด JavaScript เพื่อใช้งานเว็บนี้</p></noscript>
 
-  <!-- เนื้อหาเว็บ (แก้ไขผ่านหลังบ้าน admin.html) -->
-  <script src="data/content.js?v=20261202c"></script>
+  <!-- เนื้อหา (แก้ผ่านหลังบ้าน admin.html) -->
+  <script src="data/content.js?v=20261202d"></script>
 
-  <!-- ข้อมูลและฟังก์ชันพื้นฐาน (ต้องโหลดก่อน) -->
-  <script src="js/data.js?v=20261202c"></script>
-  <script src="js/storage.js?v=20261202c"></script>
-  <script src="js/utils.js?v=20261202c"></script>
+  <!-- แกนหลัก -->
+  <script src="js/core/config.js?v=20261202d"></script>
+  <script src="js/core/utils.js?v=20261202d"></script>
+  <script src="js/core/store.js?v=20261202d"></script>
+  <script src="js/core/router.js?v=20261202d"></script>
 
   <!-- ระบบสมาชิก (Firebase) -->
-  <script src="js/firebase-config.js?v=20261202c"></script>
-  <script src="js/auth.js?v=20261202c"></script>
+  <script src="js/firebase-config.js?v=20261202d"></script>
+  <script src="js/services/auth.js?v=20261202d"></script>
 
-  <!-- หน้าต่าง ๆ ของเว็บ -->
-  <script src="js/pages/auth.js?v=20261202c"></script>
-  <script src="js/pages/home.js?v=20261202c"></script>
-  <script src="js/pages/list.js?v=20261202c"></script>
-  <script src="js/pages/shop.js?v=20261202c"></script>
-  <script src="js/pages/news.js?v=20261202c"></script>
-  <script src="js/pages/video.js?v=20261202c"></script>
-  <script src="js/pages/profile.js?v=20261202c"></script>
+  <!-- ส่วนประกอบหน้าจอ -->
+  <script src="js/ui/components.js?v=20261202d"></script>
+  <script src="js/ui/chatbot.js?v=20261202d"></script>
 
-  <!-- แชตบอท และตัวควบคุมหลัก (โหลดท้ายสุด) -->
-  <script src="js/chatbot.js?v=20261202c"></script>
-  <script src="js/app.js?v=20261202c"></script>
+  <!-- หน้าต่าง ๆ -->
+  <script src="js/pages/home.js?v=20261202d"></script>
+  <script src="js/pages/explore.js?v=20261202d"></script>
+  <script src="js/pages/shop.js?v=20261202d"></script>
+  <script src="js/pages/random.js?v=20261202d"></script>
+  <script src="js/pages/news.js?v=20261202d"></script>
+  <script src="js/pages/video.js?v=20261202d"></script>
+  <script src="js/pages/auth.js?v=20261202d"></script>
+  <script src="js/pages/profile.js?v=20261202d"></script>
+
+  <!-- เริ่มทำงาน -->
+  <script src="js/app.js?v=20261202d"></script>
 </body>
 </html>

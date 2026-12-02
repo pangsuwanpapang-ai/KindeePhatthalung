@@ -5,7 +5,7 @@ let TAB = "shops";
 const TABS = { shops: ["🍽️ ร้านอาหาร", shopsTab], cats: ["🖼️ รูปหมวดหมู่", catsTab], news: ["📰 ข่าวสาร", newsTab], videos: ["🎬 คลิป", videosTab], accounts: ["👤 บัญชีแอดมิน", accountsTab] };
 
 // ธีมเดียวกับหน้าเว็บ
-try { const th = JSON.parse(localStorage.getItem("kd_theme")); if (th) document.documentElement.dataset.theme = th } catch (e) { }
+try { const th = JSON.parse(localStorage.getItem("kd2_theme")); if (th) document.documentElement.dataset.theme = th } catch (e) { }
 
 let TOKEN_MODE = false; // true = แสดงฟอร์มเข้าด้วย GitHub token
 
