@@ -130,8 +130,15 @@
 .cat{position:relative;aspect-ratio:1/1.05;border-radius:var(--r);overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;text-decoration:none;background-size:cover;background-position:center;box-shadow:var(--shadow);transition:transform .2s}
 .cat:hover{transform:translateY(-3px)}
 .cat .e{font-size:2.2rem;position:absolute;top:10px;left:10px}
-.cat b{font-family:Prompt,sans-serif;font-size:.95rem;line-height:1.2;text-shadow:0 1px 4px #0008}
-.cat small{opacity:.85;font-size:.75rem}
+/* ป้ายชื่อหมวด: แถบสีของหมวดตัวหนังสือขาวหนา เด่นกว่ารูป */
+.cat .cl{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 7px;border-radius:16px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 72%,#3d1020));box-shadow:0 6px 16px #0006,inset 0 1px 0 #fff5;border:1.5px solid #fff8;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cat:hover .cl{transform:translateY(-3px) scale(1.04)}
+.cat .cl>i{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:1.1rem;box-shadow:0 2px 6px #0003}
+.cat .cl>span{display:flex;flex-direction:column;min-width:0}
+.cat b{font:800 1.02rem/1.2 Prompt,sans-serif;color:#fff;text-shadow:0 1px 3px #0006}
+.cat small{align-self:flex-start;margin-top:2px;font:700 .72rem Prompt,sans-serif;color:color-mix(in srgb,var(--c) 70%,#000);background:#fff;border-radius:99px;padding:0 8px}
+.cat:not(.pic) .cl{background:#fff3;border-color:#fff6;box-shadow:none}
+@media(max-width:600px){.cat .cl{padding:6px 8px 6px 6px;gap:6px}.cat .cl>i{width:26px;height:26px;font-size:.9rem}.cat b{font-size:.88rem}}
 
 .today{display:grid;grid-template-columns:1.1fr 1fr;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}
 .today .pic{min-height:200px;display:grid;place-items:center;font-size:4rem;background-size:cover;background-position:center}
