@@ -2,7 +2,7 @@
 
 const TOKEN_KEY = "kd_admin_token";
 let TAB = "shops";
-const TABS = { shops: ["🍽️ ร้านอาหาร", shopsTab], cats: ["🖼️ รูปหมวดหมู่", catsTab], news: ["📰 ข่าวสาร", newsTab], videos: ["🎬 คลิป", videosTab], accounts: ["👤 บัญชีแอดมิน", accountsTab] };
+const TABS = { shops: ["🍽️ ร้านอาหาร", shopsTab], cats: ["🖼️ รูปหน้าเว็บ", catsTab], news: ["📰 ข่าวสาร", newsTab], videos: ["🎬 คลิป", videosTab], accounts: ["👤 บัญชีแอดมิน", accountsTab] };
 
 // ธีมเดียวกับหน้าเว็บ
 try { const th = JSON.parse(localStorage.getItem("kd2_theme")); if (th) document.documentElement.dataset.theme = th } catch (e) { }
@@ -59,6 +59,7 @@ async function loadSite() {
   const r = await ghLoadContent();
   SITE = r.site; LOADED_SHA = r.sha;
   SITE.shops = SITE.shops || []; SITE.catImg = SITE.catImg || {}; SITE.news = SITE.news || []; SITE.videos = SITE.videos || [];
+  SITE.hero = { imgs: [], tint: "mid", ...(SITE.hero || {}) };
   NEW_FILES = {}; DEL_FILES = new Set(); PREV = {}; CHANGES = []; SHOP_EDIT = null; NEWS_EDIT = null;
   render();
 }

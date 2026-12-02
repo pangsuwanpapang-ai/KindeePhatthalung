@@ -53,3 +53,35 @@ function renderFooter() {
 <div class="mut"><b style="color:var(--ink)">ติดต่อเรา</b><br>📞 <a href="tel:${CONTACT_TEL}">${CONTACT_TEL.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3")}</a><br>รู้จักร้านอร่อยที่ยังไม่มีในเว็บ? โทรบอกเราได้เลย</div>
 <div class="mut"><b style="color:var(--ink)">ที่มาข้อมูล</b><br>ข้อมูลร้านรวบรวมจากหน้าร้านบน Wongnai<br>รีวิวและคะแนนมาจากสมาชิกของเว็บ</div></div>`;
 }
+
+// ===== ดูรูปเต็มจอ (ปัดซ้าย/ขวา, ลูกศร, Esc) =====
+let LB = null; // {items:[{src,cap}], i}
+function openLightbox(items, i = 0) {
+  if (!items.length) return;
+  LB = { items, i };
+  let el = $("#lb");
+  if (!el) {
+    el = document.createElement("div"); el.id = "lb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.onclick = e => { if (e.target == el || e.target.classList.contains("lb-stage")) closeLightbox() };
+    let x0 = null;
+    el.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+    el.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); x0 = null });
+    document.body.append(el);
+  }
+  lbDraw(); el.classList.add("on"); document.body.style.overflow = "hidden";
+}
+function lbDraw() {
+  const { items, i } = LB, it = items[i], n = items.length;
+  $("#lb").innerHTML = `<button class="lb-x" onclick="closeLightbox()" aria-label="ปิด">✕</button>
+${n > 1 ? `<button class="lb-nav l" onclick="lbStep(-1)" aria-label="รูปก่อนหน้า">‹</button><button class="lb-nav r" onclick="lbStep(1)" aria-label="รูปถัดไป">›</button>` : ""}
+<div class="lb-stage"><img src="${esc(it.src)}" alt="${esc(it.cap || "")}"></div>
+<div class="lb-cap">${it.cap ? `<b>${esc(it.cap)}</b>` : ""}${n > 1 ? `<span>${i + 1} / ${n}</span>` : ""}</div>`;
+}
+function lbStep(d) { if (!LB) return; LB.i = (LB.i + d + LB.items.length) % LB.items.length; lbDraw() }
+function closeLightbox() { const el = $("#lb"); if (el) el.classList.remove("on"); document.body.style.overflow = ""; LB = null }
+addEventListener("keydown", e => {
+  if (!LB) return;
+  if (e.key == "Escape") closeLightbox();
+  if (e.key == "ArrowRight") lbStep(1);
+  if (e.key == "ArrowLeft") lbStep(-1);
+});

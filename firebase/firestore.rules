@@ -38,5 +38,28 @@ service cloud.firestore {
         && request.resource.data.d is int;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
+
+    // รูปจากรีวิว: ทุกคนอ่านได้, สมาชิกเก็บได้ร้านละ 1 ชุด (ไม่เกิน 3 รูป JPEG ที่ย่อแล้ว) และลบได้เฉพาะของตัวเอง
+    match /photos/{pid} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['sid', 'uid', 'ph', 'd'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.sid is int
+        && pid == string(request.resource.data.sid) + '_' + request.auth.uid
+        && request.resource.data.d is int
+        && request.resource.data.ph is list
+        && request.resource.data.ph.size() >= 1 && request.resource.data.ph.size() <= 3
+        && photoOk(request.resource.data.ph, 0)
+        && photoOk(request.resource.data.ph, 1)
+        && photoOk(request.resource.data.ph, 2);
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // รูปที่ i ต้องเป็นรูป JPEG แบบ data URL ขนาดไม่เกิน ~250KB (หรือไม่มีรูปลำดับนั้น)
+    function photoOk(ph, i) {
+      return ph.size() <= i
+        || (ph[i] is string && ph[i].size() <= 250000 && ph[i].matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'));
+    }
   }
 }

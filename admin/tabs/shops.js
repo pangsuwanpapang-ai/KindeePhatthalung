@@ -15,13 +15,14 @@ function shopsTab() {
   if (SHOP_EDIT) return shopForm();
   const list = SITE.shops;
   return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">ร้านอาหาร (${list.length})</h2><button class="btn" onclick="shopNew()">➕ เพิ่มร้านใหม่</button></div>
-<div class="alist">${list.map(s => `<div class="aitem">${s.img ? `<img src="${esc(imgSrc(s.img))}" alt="">` : `<div class="noimg">${CATS[s.cat] ? CATS[s.cat][0] : "🍽️"}</div>`}<div class="grow"><b>${esc(s.name)}</b><div class="mut">${CATS[s.cat] ? CATS[s.cat][1] : "ยังไม่จัดหมวด"}${s.img ? "" : " · ยังไม่มีรูป"}</div></div><button class="btn alt sm" onclick="shopEdit(${s.id})">✏️ แก้ไข</button><button class="btn alt sm" onclick="shopDel(${s.id})">🗑️</button></div>`).join("") || "<div class=mut>ยังไม่มีร้าน</div>"}</div>`;
+<div class="alist">${list.map(s => `<div class="aitem">${s.img ? `<img src="${esc(imgSrc(s.img))}" alt="">` : `<div class="noimg">${CATS[s.cat] ? CATS[s.cat][0] : "🍽️"}</div>`}<div class="grow"><b>${esc(s.name)}</b><div class="mut">${CATS[s.cat] ? CATS[s.cat][1] : "ยังไม่จัดหมวด"}${s.img ? "" : " · ยังไม่มีรูปปก"}${(s.gallery || []).length ? ` · 📸 ${s.gallery.length} รูปในแกลเลอรี` : ""}</div></div><button class="btn alt sm" onclick="shopEdit(${s.id})">✏️ แก้ไข</button><button class="btn alt sm" onclick="shopDel(${s.id})">🗑️</button></div>`).join("") || "<div class=mut>ยังไม่มีร้าน</div>"}</div>`;
 }
 
 function shopForm() {
   const d = SHOP_EDIT.d;
   return `<h2>${SHOP_EDIT.orig ? "แก้ไขร้าน" : "เพิ่มร้านใหม่"}</h2><div class="box">
-${imgField(d.img, "shopPickImg", "shopRemoveImg()", "รูปร้าน")}
+${imgField(d.img, "shopPickImg", "shopRemoveImg()", "รูปปก")}
+${galleryEditor(d)}
 ${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="${esc(d[k])}"></label>`).join("")}
 <label class="lb">หมวดหมู่<select id="sf_cat"><option value="">ยังไม่จัดหมวด</option>${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${d.cat == k ? "selected" : ""}>${c[0]} ${c[1]}</option>`).join("")}</select></label>
 <label class="lb">ราคาสูงสุดต่อคน (ตัวเลข ใช้กับตัวกรองงบ)<input id="sf_pmax" type="number" min="0" value="${d.pmax || ""}"></label>
@@ -31,7 +32,8 @@ ${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="
 
 // อ่านค่าจากฟอร์มเข้าฉบับร่าง
 function shopRead() {
-  const d = SHOP_EDIT.d, v = k => { const e = $("#sf_" + k); return e ? e.value.trim() || null : d[k] };
+  const d = SHOP_EDIT.d, v = k => { const e = $("#sf_" + k); return e ? cleanTxt(e.value) || null : d[k] };
+  (d.gallery || []).forEach((g, i) => { const k = $("#gk_" + i), t = $("#gc_" + i); if (k) g.kind = k.value; if (t) g.cap = t.value.trim().slice(0, 60) });
   SHOP_FIELDS.forEach(([k]) => d[k] = v(k));
   d.cat = v("cat"); d.desc = v("desc");
   const pm = +($("#sf_pmax") || {}).value; d.pmax = pm > 0 ? pm : null;
@@ -39,13 +41,13 @@ function shopRead() {
 
 function shopNew() {
   const id = Math.max(0, ...SITE.shops.map(s => s.id)) + 1;
-  SHOP_EDIT = { orig: null, d: { id, name: "", cat: null, sub: null, addr: null, tel: null, hours: null, price: null, pmax: null, desc: null, img: null } };
+  SHOP_EDIT = { orig: null, d: { id, name: "", cat: null, sub: null, addr: null, tel: null, hours: null, price: null, pmax: null, desc: null, img: null, gallery: [] } };
   render();
 }
 
 function shopEdit(id) {
   const s = SITE.shops.find(x => x.id == id);
-  SHOP_EDIT = { orig: s, d: { ...s } };
+  SHOP_EDIT = { orig: s, d: { ...s, gallery: (s.gallery || []).map(g => ({ ...g })) } };
   render();
 }
 
@@ -74,6 +76,8 @@ function shopSave() {
   if (!d.name) { toast("กรุณาใส่ชื่อร้าน"); return }
   if (orig) {
     if (orig.img && orig.img != d.img) dropFile(orig.img);
+    const keep = new Set(d.gallery.map(g => g.src));
+    (orig.gallery || []).forEach(g => { if (!keep.has(g.src)) dropFile(g.src) });
     Object.assign(orig, d);
   } else SITE.shops.push(d);
   SHOP_EDIT = null;
@@ -83,6 +87,8 @@ function shopSave() {
 function shopCancel() {
   const { orig, d } = SHOP_EDIT;
   if (d.img && d.img != (orig && orig.img)) dropFile(d.img);
+  const had = new Set(((orig && orig.gallery) || []).map(g => g.src));
+  d.gallery.forEach(g => { if (!had.has(g.src)) dropFile(g.src) });
   SHOP_EDIT = null;
   render();
 }
@@ -91,6 +97,44 @@ function shopDel(id) {
   const s = SITE.shops.find(x => x.id == id);
   if (!confirm(`ลบร้าน "${s.name}" ใช่ไหม?`)) return;
   dropFile(s.img);
+  (s.gallery || []).forEach(g => dropFile(g.src));
   SITE.shops = SITE.shops.filter(x => x.id != id);
   changed("ลบร้าน " + s.name);
+}
+
+// ===== แกลเลอรีรูปของร้าน (เมนูแนะนำ / บรรยากาศ / อื่น ๆ) =====
+function galleryEditor(d) {
+  const g = d.gallery || (d.gallery = []);
+  return `<div class="lb" style="margin-top:14px">📸 แกลเลอรีรูป (${g.length} รูป) <span class="mut">— รูปเมนูเด็ดใส่ชื่อเมนูและราคาในคำบรรยาย จะขึ้นในหัวข้อ "เมนูแนะนำ"</span></div>
+<div class="galed">${g.map((it, i) => `<div class="gi"><img src="${esc(imgSrc(it.src))}" alt="">
+<select id="gk_${i}" aria-label="ประเภทรูป">${Object.entries(GAL_KINDS).map(([k, v]) => `<option value="${k}" ${it.kind == k ? "selected" : ""}>${v[0]} ${v[1]}</option>`).join("")}</select>
+<input id="gc_${i}" value="${esc(it.cap)}" maxlength="60" placeholder="เช่น ข้าวผัดปู 80 บาท" aria-label="คำบรรยาย">
+<div class="row"><button class="btn alt sm" onclick="galMove(${i},-1)" ${i ? "" : "disabled"} aria-label="เลื่อนไปก่อน">←</button><button class="btn alt sm" onclick="galMove(${i},1)" ${i < g.length - 1 ? "" : "disabled"} aria-label="เลื่อนไปหลัง">→</button><button class="btn alt sm" onclick="galDel(${i})" aria-label="ลบรูป">🗑️</button></div></div>`).join("")}
+<label class="gi add">📷<b>เพิ่มรูป</b><small>เลือกได้หลายรูปพร้อมกัน</small><input type="file" accept="image/*" multiple hidden onchange="galAdd(this.files);this.value=''"></label></div>`;
+}
+
+async function galAdd(files) {
+  shopRead();
+  const d = SHOP_EDIT.d;
+  for (const f of files) {
+    try { d.gallery.push({ src: await addImage(f, "shops", "shop" + d.id + "g"), kind: "food", cap: "" }) }
+    catch (e) { toast(e.message) }
+  }
+  render();
+}
+
+function galDel(i) {
+  shopRead();
+  const { orig, d } = SHOP_EDIT, it = d.gallery[i];
+  if (!((orig && orig.gallery) || []).some(g => g.src == it.src)) dropFile(it.src); // รูปที่เพิ่งเพิ่ม ทิ้งได้เลย
+  d.gallery.splice(i, 1);
+  render();
+}
+
+function galMove(i, dir) {
+  shopRead();
+  const g = SHOP_EDIT.d.gallery, j = i + dir;
+  if (j < 0 || j >= g.length) return;
+  [g[i], g[j]] = [g[j], g[i]];
+  render();
 }

@@ -42,8 +42,8 @@ function resizeImage(f, max) {
 }
 
 // เพิ่มรูปใหม่ในโฟลเดอร์ folder คืนค่า path ใหม่ (และนัดลบรูปเดิม oldPath)
-async function addImage(file, folder, name, oldPath) {
-  const r = await resizeImage(file, 1200);
+async function addImage(file, folder, name, oldPath, max = 1200) {
+  const r = await resizeImage(file, max);
   const path = `images/${folder}/${name}-${Date.now()}.jpg`;
   NEW_FILES[path] = r.b64;
   PREV[path] = r.url;

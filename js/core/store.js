@@ -6,6 +6,10 @@ const SHOPS   = CONTENT.shops  || [];
 const CAT_IMG = CONTENT.catImg || {};
 const NEWS    = CONTENT.news   || [];
 const VIDEOS  = CONTENT.videos || [];
+const HERO    = { imgs: [], tint: "mid", ...(CONTENT.hero || {}) }; // รูปพื้นหลังแถบหัวหน้าแรก (สไลด์ได้หลายรูป)
+
+// ทำความสะอาดข้อความของร้าน และเตรียมแกลเลอรี
+SHOPS.forEach(s => { ["name", "sub", "addr", "hours", "price", "desc"].forEach(k => s[k] = cleanTxt(s[k])); s.gallery = (s.gallery || []).filter(g => g && g.src) });
 
 const shopById = id => SHOPS.find(s => s.id == id);
 const shopImg = s => s && s.img || null;
@@ -16,6 +20,7 @@ const shopImg = s => s && s.img || null;
 // ===== สมาชิกและรีวิว (เติมโดย services/auth.js) =====
 let user = null;   // สมาชิกที่ล็อกอินอยู่
 let revs = [];     // รีวิวทั้งหมด
+const PHOTOS = {}; // รูปจากรีวิว แยกตามร้าน: PHOTOS[sid] = [{uid, ph:[dataURL]}] (undefined = ยังไม่โหลด, null = กำลังโหลด)
 
 const shopRevs = id => revs.filter(r => r.sid == id).sort((a, b) => b.d - a.d);
 function avg(id) { const r = revs.filter(x => x.sid == id); return r.length ? r.reduce((a, b) => a + b.s, 0) / r.length : 0 }

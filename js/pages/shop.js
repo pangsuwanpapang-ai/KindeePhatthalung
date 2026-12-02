@@ -1,6 +1,8 @@
 // ===== หน้าร้าน: ข้อมูล แผนที่ รีวิว และร้านคล้ายกัน =====
 
-let RS = 5; // ดาวที่เลือกในฟอร์มรีวิว
+let RS = 5;        // ดาวที่เลือกในฟอร์มรีวิว
+let RV_PH = [];     // รูปที่เลือกแนบกับรีวิว (dataURL ที่ย่อแล้ว)
+let GAL = { sid: null, tab: "all", list: [], food: [], rv: {} }; // แกลเลอรีของร้านที่เปิดอยู่
 
 function shopPage(id) {
   const s = shopById(id);
@@ -16,6 +18,7 @@ function shopPage(id) {
 <a class="act ${s.tel ? "" : "off"}" href="${s.tel ? "tel:" + esc(s.tel) : "#"}"><span class="i">📞</span>โทร</a>
 <button class="act" onclick="toggleLike(${s.id})"><span class="i">${liked ? "❤️" : "🤍"}</span>${liked ? "ถูกใจแล้ว" : "ถูกใจ"}</button>
 <button class="act" onclick="shareLink(${esc(JSON.stringify(s.name + " - กินไหนดี พัทลุง"))},'${esc(url)}')"><span class="i">🔗</span>แชร์</button></div></div>
+${galleryBlock(s)}
 
 <div class="cols" style="margin-top:16px"><div>
 ${s.desc ? `<div class="box"><h2 style="font-size:1.1rem;margin-bottom:6px">จุดเด่นของร้าน</h2>${esc(s.desc)}</div>` : ""}
@@ -38,7 +41,7 @@ function reviewsBlock(s) {
 ${!REVS_READY ? `<div class="skel" style="height:80px"></div>` : n ? `<div class="rsum"><div class="center"><div class="big">${a.toFixed(1)}</div><div class="stars">${"★".repeat(Math.round(a))}${"☆".repeat(5 - Math.round(a))}</div><div class="mut">${n} รีวิว</div></div>
 <div class="bars">${dist.map(([k, c]) => `<div class="bar"><span>${k}</span><i><b style="width:${n ? c / n * 100 : 0}%"></b></i><span>${c}</span></div>`).join("")}</div></div>` : ""}
 ${reviewForm(s)}
-<div style="margin-top:8px">${rv.map(r => `<div class="rv">${avatar(r.av, 38)}<div class="grow"><div class="row between"><b>${esc(r.u)}</b><span class="mut" style="font-size:.8rem">${ago(r.d)}</span></div><div class="stars" style="font-size:.85rem">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><div class="t">${esc(r.t)}</div>${user && r.uid == user.uid ? `<button class="btn alt sm" style="margin-top:6px" onclick="removeReview(${s.id})">🗑️ ลบรีวิวของฉัน</button>` : ""}</div></div>`).join("") || (REVS_READY ? `<div class="mut center" style="padding:10px">ยังไม่มีรีวิว มาเป็นคนแรกกัน!</div>` : "")}</div></div>`;
+<div style="margin-top:8px">${rv.map(r => `<div class="rv">${avatar(r.av, 38)}<div class="grow"><div class="row between"><b>${esc(r.u)}</b><span class="mut" style="font-size:.8rem">${ago(r.d)}</span></div><div class="stars" style="font-size:.85rem">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><div class="t">${esc(r.t)}</div>${revPhotosHTML(s.id, r.uid)}${user && r.uid == user.uid ? `<div class="row" style="margin-top:6px"><label class="btn alt sm">📷 ${myPhotos(s.id).length ? "เปลี่ยนรูป" : "เพิ่มรูป"}<input type="file" accept="image/*" multiple hidden onchange="addPhotosToMyReview(${s.id},this.files);this.value=''"></label><button class="btn alt sm" onclick="removeReview(${s.id})">🗑️ ลบรีวิวของฉัน</button></div>` : ""}</div></div>`).join("") || (REVS_READY ? `<div class="mut center" style="padding:10px">ยังไม่มีรีวิว มาเป็นคนแรกกัน!</div>` : "")}</div></div>`;
 }
 
 function reviewForm(s) {
@@ -46,7 +49,8 @@ function reviewForm(s) {
   if (!user) return `<div class="private center">อยากบอกต่อความอร่อย?<div style="margin-top:8px"><button class="btn" onclick="needLogin('shop/${s.id}')">เข้าสู่ระบบเพื่อรีวิว</button></div></div>`;
   if (myReview(s.id)) return "";
   return `<div class="private"><b>ให้คะแนนร้านนี้</b><div class="stars-in" role="radiogroup" aria-label="คะแนน">${[1, 2, 3, 4, 5].map(i => `<button class="star ${i <= RS ? "on" : ""}" role="radio" aria-checked="${i == RS}" aria-label="${i} ดาว" onclick="RS=${i};$$('.stars-in .star').forEach((b,j)=>b.classList.toggle('on',j<${i}))">★</button>`).join("")}</div>
-<textarea id="rvt" rows="3" maxlength="1000" placeholder="ชอบอะไร เมนูไหนเด็ด บรรยากาศเป็นยังไง"></textarea><div class="row between"><span id="rvm" class="mut"></span><button class="btn" onclick="submitReview(${s.id})">ส่งรีวิว</button></div></div>`;
+<textarea id="rvt" rows="3" maxlength="1000" placeholder="ชอบอะไร เมนูไหนเด็ด บรรยากาศเป็นยังไง"></textarea>
+<div class="rv-ph" id="rvph">${rvPhHTML()}</div><div class="row between"><span id="rvm" class="mut"></span><button class="btn" onclick="submitReview(${s.id})">ส่งรีวิว</button></div></div>`;
 }
 
 async function submitReview(id) {
@@ -54,11 +58,96 @@ async function submitReview(id) {
   if (t.length < 3) { m.textContent = "เขียนอย่างน้อย 3 ตัวอักษร"; return }
   if (hasBad(t)) { m.textContent = "มีคำไม่เหมาะสม"; return }
   m.textContent = "⏳ กำลังส่ง...";
-  try { await saveReview(id, RS, t); $("#rvt").value = ""; RS = 5; toast("🙏 ขอบคุณสำหรับรีวิว!") }
+  try {
+    const ph = RV_PH.slice();
+    await saveReview(id, RS, t); // ฟอร์มอาจหายไปแล้วระหว่างรอ (Firestore อัปเดตหน้าทันที) จึงไม่แตะฟอร์มหลังจากนี้
+    RS = 5; RV_PH = [];
+    if (ph.length) { try { await saveReviewPhotos(id, ph); refresh() } catch (e) { toast("ส่งรีวิวแล้ว แต่อัปโหลดรูปไม่สำเร็จ: " + authErr(e)); return } }
+    toast("🙏 ขอบคุณสำหรับรีวิว!");
+  }
   catch (e) { m.textContent = "ส่งไม่สำเร็จ: " + authErr(e) }
 }
 
 async function removeReview(sid) {
   if (!confirm("ลบรีวิวนี้ใช่ไหม?")) return;
   try { await deleteReview(sid); toast("ลบรีวิวแล้ว") } catch (e) { toast("ลบไม่สำเร็จ: " + authErr(e)) }
+}
+
+// ===== แกลเลอรีของร้าน: รูปจากแอดมิน (เมนูแนะนำ/บรรยากาศ) + รูปจากรีวิวสมาชิก =====
+function shopPhotos(s) {
+  const own = s.gallery.map(g => { const k = GAL_KINDS[g.kind] ? g.kind : "other"; return { src: g.src, cap: g.cap || GAL_KINDS[k][1], kind: k, named: !!g.cap } });
+  const fromRev = (PHOTOS[s.id] || []).flatMap(p => {
+    const r = revs.find(x => x.sid == s.id && x.uid == p.uid);
+    return r ? p.ph.filter(okPhoto).map(src => ({ src, cap: "รูปจากรีวิวของ " + r.u, kind: "rev" })) : [];
+  });
+  return [...own, ...fromRev];
+}
+const okPhoto = u => typeof u == "string" && u.startsWith("data:image/jpeg;base64,");
+const myPhotos = sid => user ? ((PHOTOS[sid] || []).find(p => p.uid == user.uid) || { ph: [] }).ph : [];
+
+function galleryBlock(s) {
+  if (FB && PHOTOS[s.id] === undefined) setTimeout(() => loadPhotos(s.id));
+  if (GAL.sid != s.id) { GAL = { sid: s.id, tab: "all", list: [], food: [], rv: {} }; RV_PH = [] }
+  const all = shopPhotos(s);
+  GAL.food = all.filter(p => p.kind == "food" && p.named); // เมนูที่ใส่ชื่อไว้ ขึ้นในแถบ "เมนูแนะนำ"
+  const tabs = [["all", "ทั้งหมด"], ["food", "🍽️ เมนู"], ["vibe", "🌿 บรรยากาศ"], ["rev", "💬 จากรีวิว"], ["other", "📷 อื่น ๆ"]]
+    .map(([k, l]) => [k, l, k == "all" ? all.length : all.filter(p => p.kind == k).length]).filter(t => t[2]);
+  if (!tabs.some(t => t[0] == GAL.tab)) GAL.tab = "all";
+  GAL.list = GAL.tab == "all" ? all : all.filter(p => p.kind == GAL.tab);
+  const max = 8, more = GAL.list.length - max;
+
+  const menu = GAL.food.length ? `${secHead("🍽️ เมนูแนะนำ")}<div class="hscroll dishes">${GAL.food.map((p, i) => `<button class="dish" onclick="openLightbox(GAL.food,${i})"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap)}"><span>${esc(p.cap)}</span></button>`).join("")}</div>` : "";
+  if (!all.length) return menu + (PHOTOS[s.id] === null ? `<div class="skel" style="height:120px;margin-top:16px"></div>` : MEMBER_ON ? `<div class="gal-empty">📸 ยังไม่มีรูปของร้านนี้ <span class="mut">ไปกินมาแล้ว? รีวิวพร้อมแนบรูปได้เลย</span></div>` : "");
+
+  return menu + `<div class="gal-head"><span class="ic">🖼️</span><div><h2>รูปภาพเพิ่มเติม <span class="mut" style="font-size:.9rem">(${all.length})</span></h2><small>Photo gallery</small></div></div>
+${tabs.length > 1 ? `<div class="tabs gal-tabs">${tabs.map(([k, l, n]) => `<button class="${GAL.tab == k ? "on" : ""}" onclick="GAL.tab='${k}';refresh()">${l} <small>${n}</small></button>`).join("")}</div>` : ""}
+<div class="gal">${GAL.list.slice(0, max).map((p, i) => `<button class="g" onclick="openLightbox(GAL.list,${i})" aria-label="ดูรูป ${esc(p.cap)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap)}">${p.named || p.kind == "rev" ? `<span class="cap">${esc(p.kind == "rev" ? "💬 รีวิว" : p.cap)}</span>` : ""}${i == max - 1 && more > 0 ? `<span class="more">+${more + 1}</span>` : ""}</button>`).join("")}</div>`;
+}
+
+// รูปใต้รีวิวแต่ละอัน
+function revPhotosHTML(sid, uid) {
+  const p = (PHOTOS[sid] || []).find(x => x.uid == uid);
+  if (!p) return "";
+  const items = GAL.rv[uid] = p.ph.filter(okPhoto).map(src => ({ src, cap: "" }));
+  return items.length ? `<div class="rv-thumbs">${items.map((it, i) => `<img loading="lazy" src="${esc(it.src)}" alt="รูปจากรีวิว" onclick="openLightbox(GAL.rv['${esc(uid)}'],${i})">`).join("")}</div>` : "";
+}
+
+// ===== แนบรูปกับรีวิว (สูงสุด 3 รูป ย่อในเครื่องก่อนส่ง) =====
+function shrinkPhoto(f) {
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(f), im = new Image;
+    im.onload = () => {
+      URL.revokeObjectURL(u);
+      let max = 1000, q = .75, out;
+      do {
+        const z = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * z); c.height = Math.round(im.height * z);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", q); max *= .85; q = Math.max(.45, q - .08);
+      } while (out.length > 240000 && max > 300);
+      ok(out);
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error("เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG")) };
+    im.src = u;
+  });
+}
+
+function rvPhHTML() {
+  return RV_PH.map((u, i) => `<div class="th"><img src="${u}" alt=""><button onclick="RV_PH.splice(${i},1);$('#rvph').innerHTML=rvPhHTML()" aria-label="เอารูปออก">✕</button></div>`).join("")
+    + (RV_PH.length < 3 ? `<label class="th add">📷<small>เพิ่มรูป (${RV_PH.length}/3)</small><input type="file" accept="image/*" multiple hidden onchange="rvPhAdd(this.files);this.value=''"></label>` : "");
+}
+
+async function rvPhAdd(files) {
+  for (const f of [...files].slice(0, 3 - RV_PH.length)) {
+    try { RV_PH.push(await shrinkPhoto(f)) } catch (e) { toast(e.message) }
+  }
+  const b = $("#rvph"); if (b) b.innerHTML = rvPhHTML();
+}
+
+async function addPhotosToMyReview(sid, files) {
+  const ph = [];
+  for (const f of [...files].slice(0, 3)) { try { ph.push(await shrinkPhoto(f)) } catch (e) { toast(e.message) } }
+  if (!ph.length) return;
+  toast("⏳ กำลังอัปโหลดรูป...");
+  try { await saveReviewPhotos(sid, ph); toast("📸 เพิ่มรูปในรีวิวแล้ว"); refresh() } catch (e) { toast("อัปโหลดไม่สำเร็จ: " + authErr(e)) }
 }

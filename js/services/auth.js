@@ -121,4 +121,25 @@ async function syncMyReviews(data) {
 // รูปในรีวิวเก็บเฉพาะอีโมจิ (รูปอัปโหลดใหญ่เกินไป)
 const revAv = () => String(user.av || "").startsWith("data:") ? "📷" : (user.av || "😋");
 const saveReview = (sid, s, t) => FB.db.collection("reviews").doc(`${sid}_${user.uid}`).set({ sid, uid: user.uid, u: user.name, av: revAv(), s, t, d: Date.now() });
-const deleteReview = sid => FB.db.collection("reviews").doc(`${sid}_${user.uid}`).delete();
+async function deleteReview(sid) {
+  await FB.db.collection("reviews").doc(`${sid}_${user.uid}`).delete();
+  try { await FB.db.collection("photos").doc(`${sid}_${user.uid}`).delete() } catch (e) { }
+  if (PHOTOS[sid]) PHOTOS[sid] = PHOTOS[sid].filter(p => p.uid != user.uid);
+}
+
+// ===== รูปจากรีวิว: เก็บแยกในคอลเลกชัน photos (id = รหัสร้าน_uid) โหลดเฉพาะตอนเปิดหน้าร้าน =====
+async function loadPhotos(sid) {
+  if (!FB || PHOTOS[sid] !== undefined) return;
+  PHOTOS[sid] = null;
+  try {
+    const q = await FB.db.collection("photos").where("sid", "==", sid).get();
+    PHOTOS[sid] = q.docs.map(d => d.data()).filter(p => Array.isArray(p.ph)).sort((a, b) => b.d - a.d);
+  } catch (e) { console.warn("photos", e); PHOTOS[sid] = [] }
+  if (ROUTE.name == "shop" && ROUTE.id == sid) refresh();
+}
+
+async function saveReviewPhotos(sid, ph) {
+  const doc = { sid, uid: user.uid, ph, d: Date.now() };
+  await FB.db.collection("photos").doc(`${sid}_${user.uid}`).set(doc);
+  PHOTOS[sid] = [doc, ...(PHOTOS[sid] || []).filter(p => p.uid != user.uid)];
+}
