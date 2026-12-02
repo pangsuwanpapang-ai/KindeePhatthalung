@@ -15,7 +15,7 @@ const ROUTES = {
   explore: [() => explorePage(), "ค้นหาร้าน"],
   shop: [() => shopPage(ROUTE.id), "ร้าน"],
   random: [() => randomPage(), "สุ่มร้าน"],
-  news: [() => newsPage(), "ข่าวสาร"],
+  news: [() => ROUTE.id != null ? newsDetail(ROUTE.id) : newsPage(), "ข่าวสาร"],
   videos: [() => videosPage(), "พาไปกิน"],
   me: [() => mePage(), "โปรไฟล์"],
   login: [() => loginPage(), "เข้าสู่ระบบ"]
@@ -53,7 +53,8 @@ function route() {
 function renderView() {
   const r = ROUTES[ROUTE.name];
   $("#view").innerHTML = r[0]();
-  document.title = (ROUTE.name == "shop" && shopById(ROUTE.id) ? shopById(ROUTE.id).name : r[1]) + " · กินไหนดี พัทลุง";
+  const nw = ROUTE.name == "news" && ROUTE.id != null && newsByKey(ROUTE.id);
+  document.title = (ROUTE.name == "shop" && shopById(ROUTE.id) ? shopById(ROUTE.id).name : nw ? nw.t : r[1]) + " · กินไหนดี พัทลุง";
   if (afterRender) { const f = afterRender; afterRender = null; f() }
 }
 

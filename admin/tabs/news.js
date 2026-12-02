@@ -34,7 +34,8 @@ function newsRead() {
 
 const newsOrigImg = () => NEWS_EDIT.i >= 0 ? SITE.news[NEWS_EDIT.i].u : null;
 
-function newsNew() { NEWS_EDIT = { i: -1, d: { k: NEWS_KINDS[0], t: "", b: "", u: null } }; render() }
+const newsId = () => Date.now().toString(36); // รหัสข่าวสำหรับลิงก์ #/news/<id>
+function newsNew() { NEWS_EDIT = { i: -1, d: { id: newsId(), k: NEWS_KINDS[0], t: "", b: "", u: null } }; render() }
 function newsEdit(i) { NEWS_EDIT = { i, d: { ...SITE.news[i] } }; render() }
 
 async function newsPickImg(f) {
@@ -60,6 +61,7 @@ function newsSave() {
   newsRead();
   const { i, d } = NEWS_EDIT;
   if (!d.t) { toast("กรุณาใส่หัวข้อข่าว"); return }
+  if (!d.id) d.id = i >= 0 ? String(i) : newsId(); // ข่าวเก่า: ใช้ลำดับเดิมเป็นรหัส ลิงก์ที่เคยแชร์จะยังใช้ได้
   if (i >= 0) {
     const o = SITE.news[i];
     if (o.u && o.u != d.u) dropFile(o.u);
