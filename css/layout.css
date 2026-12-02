@@ -3,8 +3,11 @@
 .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .topbar .in{max-width:1080px;margin:0 auto;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 16px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
-.logo .mk{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--pri),var(--acc));display:grid;place-items:center;font-size:1.2rem;box-shadow:0 3px 10px #ff5d7d55}
-.logo small{display:block;font-size:.7rem;font-weight:500;color:var(--mut);margin-top:-3px}
+.logo .mk{width:40px;height:44px;flex:none;overflow:visible;filter:drop-shadow(0 3px 6px #ff5d7d44)}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font:800 1.28rem/1.1 Prompt,sans-serif;letter-spacing:-.2px;background:linear-gradient(90deg,#ff4f86,#ff7a6b 55%,#ff9f3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .wm small{align-self:flex-start;margin-top:3px;font:700 .66rem Prompt,sans-serif;color:var(--pri2);background:color-mix(in srgb,var(--pri) 14%,transparent);border-radius:99px;padding:1px 8px}
+@media(max-width:420px){.logo .mk{width:34px;height:38px}.logo .wm b{font-size:1.12rem}}
 .links{display:flex;gap:2px}
 .links a{padding:8px 12px;border-radius:99px;text-decoration:none;font-family:Prompt,sans-serif;font-size:.93rem;color:var(--mut);font-weight:500}
 .links a:hover{color:var(--ink);background:var(--bg2)}

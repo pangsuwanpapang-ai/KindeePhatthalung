@@ -40,7 +40,7 @@ function meButton() {
 
 function renderChrome() {
   const cur = ROUTE.name;
-  $("#top").innerHTML = `<div class="in"><a class="logo" href="${link("")}"><span class="mk">🍜</span><span>กินไหนดี<small>พัทลุง</small></span></a>
+  $("#top").innerHTML = `<div class="in"><a class="logo" href="${link("")}">${logoInner()}</a>
 <nav class="links">${NAV.map(([p, l]) => `<a href="${link(p)}" class="${cur == p ? "on" : ""}">${l}</a>`).join("")}</nav>
 ${themeSwitch()}${meButton()}</div>`;
   const tabs = [["", "หน้าแรก", "🏠"], ["explore", "ค้นหา", "🔍"], ["random", "สุ่มเลย", "🎲", "mid"], ["news", "ข่าวสาร", "📰"], ["me", user ? "ฉัน" : "ถูกใจ", user ? "👤" : "❤️"]];
@@ -51,7 +51,7 @@ function renderFooter() {
   const tel = CONTACT_TEL.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"), yearTH = new Date().getFullYear() + 543;
   const links = [["", "🏠 หน้าแรก"], ["explore", "🔍 ค้นหาร้าน"], ["random", "🎡 วงล้อสุ่มร้าน"], ["news", "📰 ข่าวสาร"], ["videos", "🎬 พาไปกิน"], ["me", "❤️ ร้านที่ถูกใจ"]];
   $("#foot").innerHTML = `<div class="in">
-<div class="fcol fbrand"><div class="logo"><span class="mk">🍜</span><span>กินไหนดี<small>พัทลุง</small></span></div>
+<div class="fcol fbrand"><div class="logo">${logoInner()}</div>
 <p class="tag">หิวเมื่อไหร่ ให้เราช่วยเลือก 🍓</p>
 <p class="mut">รวมร้านอร่อยในอำเภอเมืองพัทลุง ตั้งแต่ก๋วยเตี๋ยวเจ้าเด็ด ข้าวแกงปักษ์ใต้ คาเฟ่มุมสวย ไปจนถึงชาบูหมูกระทะ ค้นหาตามงบ สุ่มร้านด้วยวงล้อ แล้วอ่านรีวิวจากคนที่ไปกินมาจริง</p>
 <div class="fstat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span><span><b>1</b> อำเภอที่อร่อยที่สุด 😋</span></div></div>
@@ -105,3 +105,23 @@ function themeSwitch() {
 <span class="track"><span class="sky">${d ? "✦ ✧" : "☁"}</span><span class="knob">${d ? "🌙" : "☀️"}</span></span>
 <span class="lbl"><b><span class="w">โหมด</span>${d ? "มืด" : "สว่าง"}</b><small>แตะเพื่อเปลี่ยน</small></span></button>`;
 }
+
+// ===== โลโก้: หมุดแผนที่ + ชามก๋วยเตี๋ยว + ไอน้ำเป็น "?" (ไฟล์เดียวกับ images/logo.svg) =====
+let LOGO_N = 0;
+function logoMark() {
+  const n = ++LOGO_N; // id ของ gradient ต้องไม่ซ้ำกัน เพราะโลโก้อยู่ทั้งหัวและท้ายเว็บ
+  return `<svg class="mk" viewBox="0 0 48 52" aria-hidden="true"><defs>
+<linearGradient id="kdPin${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".55" stop-color="#ff7a6b"/><stop offset="1" stop-color="#ffb546"/></linearGradient>
+<linearGradient id="kdBowl${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6f91"/><stop offset="1" stop-color="#e8436a"/></linearGradient></defs>
+<ellipse class="shadow" cx="24" cy="49.5" rx="7" ry="1.8" fill="#c93f78" opacity=".25"/>
+<g class="pin"><path d="M24 2C12.4 2 4 10.6 4 21.4 4 35 24 49 24 49S44 35 44 21.4C44 10.6 35.6 2 24 2Z" fill="url(#kdPin${n})"/>
+<path d="M11 12.5C13.5 8 18 5.5 23 5.2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"/>
+<circle cx="24" cy="21.5" r="13.2" fill="#fff"/>
+<path d="M31 9.6 35.6 20M33.6 9 37 19.6" stroke="#a86b45" stroke-width="1.5" stroke-linecap="round"/>
+<g class="steam"><path d="M20.6 11.6a3.4 3.4 0 1 1 4.6 3.2c-1 .45-1.3 1-1.3 2" stroke="#ffb546" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="23.9" cy="18.4" r="1.05" fill="#ffb546"/></g>
+<path d="M13.2 21.4h21.6a10.8 8.6 0 0 1-21.6 0Z" fill="url(#kdBowl${n})"/>
+<rect x="12.2" y="19.8" width="23.6" height="2.6" rx="1.3" fill="#c93f78"/>
+<path d="M17.5 25.2q3 1.8 6.5 0t6.5 0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".8"/>
+<path class="spark" d="M15.6 13.2l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#ff8fb1"/></g></svg>`;
+}
+const logoInner = () => `${logoMark()}<span class="wm"><b>กินไหนดี</b><small>📍 พัทลุง</small></span>`;
