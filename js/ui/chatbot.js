@@ -72,13 +72,19 @@ function tigerSVG() {
 </g></svg>`;
 }
 
+// พื้นหลังหน้าแชต: ลายขนมกับรอยเท้าเสือเลื่อนช้า ๆ, ขนมลอยขึ้น, เสือจาง ๆ มุมล่าง
+const CHAT_FLOAT = [["🍓", 8, 17, 0], ["🍜", 30, 21, -6], ["🧋", 55, 19, -12], ["🐾", 78, 23, -3], ["🍰", 18, 25, -15], ["💖", 66, 18, -9], ["🍡", 90, 22, -18], ["✨", 42, 16, -4]];
+function chatBg() {
+  return `<div class="chat-bg" aria-hidden="true"><i class="pat"></i>${CHAT_FLOAT.map(([e, l, d, dl]) => `<span style="left:${l}%;animation-duration:${d}s;animation-delay:${dl}s">${e}</span>`).join("")}<div class="wm-tg">${tigerSVG()}</div></div>`;
+}
+
 // คำพูดในฟองที่เด้งขึ้นข้างหัวเป็นระยะ
 const TG_SAY = ["หิวยัง? 😋", "ถามน้องได้นะ!", "ให้ช่วยหาร้านไหม 🍜", "วันนี้กินอะไรดี?", "งบน้อยก็มีร้านนะ 💸", "แตะเลย! 🐯"];
 let TG_I = 0;
 
 function chatMount() {
   $("#chat-root").innerHTML = `<button id="fab" onclick="chatToggle()" aria-label="เปิดแชตน้องกินดี" aria-expanded="false"><span class="bub" aria-hidden="true">${TG_SAY[0]}</span>${tigerSVG()}<span class="tg-sh" aria-hidden="true"></span><span class="lbl">ถามน้องกินดี</span></button>
-<section id="chat" aria-label="แชตน้องกินดี"><div class="hd"><span class="face">${tigerSVG()}</span><div><b>น้องกินดี</b><div style="font-size:.75rem;opacity:.85">ผู้ช่วยหาร้าน (ตอบอัตโนมัติ)</div></div><button class="icon-btn" onclick="chatToggle()" aria-label="ปิดแชต">✕</button></div>
+<section id="chat" aria-label="แชตน้องกินดี">${chatBg()}<div class="hd"><span class="face">${tigerSVG()}</span><div><b>น้องกินดี</b><div class="st"><i></i>ออนไลน์ · ผู้ช่วยหาร้าน (ตอบอัตโนมัติ)</div></div><button class="icon-btn" onclick="chatToggle()" aria-label="ปิดแชต">✕</button></div>
 <div id="msgs" aria-live="polite"><div class="m b">สวัสดีค่ะ 🐯 วันนี้อยากกินอะไรคะ? เลือกคำถามด่วนด้านล่าง หรือพิมพ์มาได้เลย</div></div>
 <div class="qk">${QUICK.map((q, i) => `<button onclick="chatSend(QUICK[${i}])">${q}</button>`).join("")}</div>
 <form onsubmit="event.preventDefault();chatSend()"><input id="ci" placeholder="พิมพ์ข้อความ..." autocomplete="off" aria-label="ข้อความ"><button class="btn" aria-label="ส่ง">ส่ง</button></form></section>`;
@@ -100,7 +106,7 @@ function chatSend(q) {
   if (!t) return;
   if (q == null) i.value = "";
   const m = $("#msgs");
-  m.insertAdjacentHTML("beforeend", `<div class="m u">${esc(t)}</div><div class="typing">น้องกินดีกำลังพิมพ์...</div>`);
+  m.insertAdjacentHTML("beforeend", `<div class="m u">${esc(t)}</div><div class="typing"><span class="dots"><i></i><i></i><i></i></span>น้องกินดีกำลังพิมพ์</div>`);
   m.scrollTop = m.scrollHeight;
   setTimeout(() => {
     $$(".typing", m).forEach(e => e.remove());
