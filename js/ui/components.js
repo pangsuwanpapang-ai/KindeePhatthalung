@@ -42,7 +42,7 @@ function renderChrome() {
   const cur = ROUTE.name;
   $("#top").innerHTML = `<div class="in"><a class="logo" href="${link("")}"><span class="mk">🍜</span><span>กินไหนดี<small>พัทลุง</small></span></a>
 <nav class="links">${NAV.map(([p, l]) => `<a href="${link(p)}" class="${cur == p ? "on" : ""}">${l}</a>`).join("")}</nav>
-<button class="icon-btn" onclick="toggleTheme()" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">${isDark() ? "☀️" : "🌙"}</button>${meButton()}</div>`;
+${themeSwitch()}${meButton()}</div>`;
   const tabs = [["", "หน้าแรก", "🏠"], ["explore", "ค้นหา", "🔍"], ["random", "สุ่มเลย", "🎲", "mid"], ["news", "ข่าวสาร", "📰"], ["me", user ? "ฉัน" : "ถูกใจ", user ? "👤" : "❤️"]];
   $("#tabbar").innerHTML = tabs.map(([p, l, i, cls]) => `<a class="tab ${cls || ""} ${cur == p || (p == "me" && cur == "login") ? "on" : ""}" href="${link(p)}"><span class="i">${i}</span>${l}</a>`).join("");
 }
@@ -85,3 +85,11 @@ addEventListener("keydown", e => {
   if (e.key == "ArrowRight") lbStep(1);
   if (e.key == "ArrowLeft") lbStep(-1);
 });
+
+// ===== สวิตช์เปลี่ยนธีม: บอกโหมดปัจจุบันชัด ๆ และปุ่มเลื่อนได้ =====
+function themeSwitch() {
+  const d = isDark();
+  return `<button class="theme-sw ${d ? "dark" : ""}" onclick="toggleTheme()" role="switch" aria-checked="${d}" aria-label="โหมดมืด" title="${d ? "แตะเพื่อเปลี่ยนเป็นโหมดสว่าง ☀️" : "แตะเพื่อเปลี่ยนเป็นโหมดมืด 🌙"}">
+<span class="track"><span class="sky">${d ? "✦ ✧" : "☁"}</span><span class="knob">${d ? "🌙" : "☀️"}</span></span>
+<span class="lbl"><b><span class="w">โหมด</span>${d ? "มืด" : "สว่าง"}</b><small>แตะเพื่อเปลี่ยน</small></span></button>`;
+}

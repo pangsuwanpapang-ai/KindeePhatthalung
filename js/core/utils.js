@@ -53,7 +53,20 @@ function shareLink(title, url) {
 let THEME = ld("theme", null);
 if (THEME) document.documentElement.dataset.theme = THEME;
 const isDark = () => THEME ? THEME == "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-function toggleTheme() { THEME = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = THEME; sv("theme", THEME); renderChrome() }
+function toggleTheme() {
+  const root = document.documentElement;
+  THEME = isDark() ? "light" : "dark";
+  root.classList.add("theming"); clearTimeout(toggleTheme.t); toggleTheme.t = setTimeout(() => root.classList.remove("theming"), 600); // สีค่อย ๆ เปลี่ยน
+  root.dataset.theme = THEME; sv("theme", THEME);
+  // อัปเดตสวิตช์เดิมแทนการวาดหัวเว็บใหม่ ปุ่มจะได้เลื่อนแบบมีแอนิเมชัน
+  const sw = document.querySelector(".theme-sw");
+  if (sw && typeof themeSwitch == "function") {
+    const d = isDark(), n = document.createElement("div"); n.innerHTML = themeSwitch();
+    sw.classList.toggle("dark", d); sw.setAttribute("aria-checked", d); sw.title = n.firstChild.title;
+    setTimeout(() => { if (sw.isConnected) sw.innerHTML = n.firstChild.innerHTML }, 180);
+  } else if (typeof renderChrome == "function") renderChrome();
+  toast(isDark() ? "🌙 เปลี่ยนเป็นโหมดมืดแล้ว" : "☀️ เปลี่ยนเป็นโหมดสว่างแล้ว");
+}
 
 // รูปโปรไฟล์ (อีโมจิ หรือรูป dataURL)
 function avatar(av, size) {
