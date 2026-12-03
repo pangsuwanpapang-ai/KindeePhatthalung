@@ -1,0 +1,62 @@
+/* ===== edges.css: ขอบมีลูกเล่นทั่วทั้งเว็บ =====
+   --ang (มุมหมุน) กับ @keyframes edgeSpin ประกาศไว้ใน layout.css
+   ring = เทคนิคมาสก์ให้เหลือแค่เส้นขอบ (ใช้กับ ::before/::after) */
+
+/* ---- 1) แถบหัว: เส้นรุ้งวิ่งใต้แถบ ---- */
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#ff5d8f,#ffb546,#ffe27a,#7ed3b2,#5cc8e8,#b28dff,#ff5d8f) 0 0/200% 100%;animation:railRun 6s linear infinite;opacity:.85}
+@keyframes railRun{to{background-position:200% 0}}
+
+/* ---- 2) แถบหัวหน้าแรก: ขอบเรืองแสงเปลี่ยนสีเป็นจังหวะหายใจ ---- */
+.hh{animation:heroGlow 6s ease-in-out infinite}
+@keyframes heroGlow{
+  0%,100%{box-shadow:0 0 0 2px #ffffff55,0 10px 34px #ff5d8f55}
+  33%{box-shadow:0 0 0 2px #ffffff77,0 10px 40px #ffb54677}
+  66%{box-shadow:0 0 0 2px #ffffff55,0 10px 40px #b28dff66}}
+
+/* ---- 3) ช่องค้นหา: วงแหวนสีรุ้งตอนพิมพ์ ---- */
+.search input:focus{outline:0;animation:focusRing 2.4s linear infinite}
+@keyframes focusRing{
+  0%,100%{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff8fb1,0 0 26px #ff5d8f88}
+  33%{box-shadow:0 0 0 3px #fff,0 0 0 6px #ffb546,0 0 26px #ffb54688}
+  66%{box-shadow:0 0 0 3px #fff,0 0 0 6px #b28dff,0 0 26px #b28dff88}}
+
+/* ---- ดาวหาง: แสงวิ่งรอบขอบ ---- */
+.cta-wheel::before,.gm-promo::before,.today::after,#chat::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:2.5px;pointer-events:none;
+  background:conic-gradient(from var(--ang),#0000 0 62%,#ffffff66 76%,#fff 89%,#ffe27a 95%,#0000 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:edgeSpin 3.2s linear infinite}
+.gm-promo::before{animation-duration:2.6s;animation-direction:reverse}
+#chat::after{background:conic-gradient(from var(--ang),#0000 0 60%,#ff8fb1 78%,#ffb546 90%,#ffe27a 96%,#0000 100%);animation-duration:4s}
+/* ร้านแนะนำวันนี้: ไฟรุ้งวิ่งรอบ */
+.today{position:relative}
+.today::after{padding:3px;background:conic-gradient(from var(--ang),#ff5d8f,#ffb546,#ffe27a,#7ed3b2,#5cc8e8,#b28dff,#ff5d8f);animation-duration:5s;opacity:.9}
+
+/* ---- 4) เซียมซี: ไฟงานวัดวิ่งไล่รอบการ์ด ---- */
+.siamsi::before{border:0;inset:7px;border-radius:18px;
+  background:
+    radial-gradient(circle,#fff6c9 0 2px,#ffd36b99 2.8px,#0000 3.8px) 0 0/16px 8px repeat-x,
+    radial-gradient(circle,#fff6c9 0 2px,#ffd36b99 2.8px,#0000 3.8px) 0 100%/16px 8px repeat-x,
+    radial-gradient(circle,#fff6c9 0 2px,#ffd36b99 2.8px,#0000 3.8px) 0 0/8px 16px repeat-y,
+    radial-gradient(circle,#fff6c9 0 2px,#ffd36b99 2.8px,#0000 3.8px) 100% 0/8px 16px repeat-y;
+  filter:drop-shadow(0 0 3px #ffd36b);animation:bulbs .9s steps(2) infinite}
+@keyframes bulbs{to{background-position:16px 0,-16px 100%,0 -16px,100% 16px}}
+.siamsi.shaking::before{animation-duration:.25s}
+
+/* ---- 5) การ์ดร้าน: ขอบหวาน ชี้แล้วเป็นไฟรุ้งหมุน + เรืองแสง ---- */
+.card{border:1.5px solid #0000;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ff8fb166,var(--line) 35%,var(--line) 65%,#ffb54666) border-box}
+.card:hover{background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),#ff5d8f,#ffb546,#ffe27a,#7ed3b2,#5cc8e8,#b28dff,#ff5d8f) border-box;
+  animation:edgeSpin 2s linear infinite;box-shadow:0 12px 30px #ff5d8f33,0 0 18px #ffb54633}
+
+/* ---- 6) การ์ดหมวด: ชี้แล้วมีวงแหวนสีของหมวด ---- */
+.cat{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.cat:hover{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--c),0 12px 30px color-mix(in srgb,var(--c) 55%,#0000)}
+
+/* ---- 7) กล่องเนื้อหา: ขอบไล่สีหวาน มีแสงจาง ๆ ไหลรอบช้า ๆ ---- */
+.box{border:1.5px solid #0000;background:linear-gradient(var(--card),var(--card)) padding-box,
+  conic-gradient(from var(--ang),#ff8fb177,var(--line) 18%,var(--line) 42%,#ffb54677 52%,var(--line) 66%,var(--line) 90%,#ff8fb177) border-box;animation:edgeSpin 14s linear infinite}
+
+/* ---- 8) ส่วนท้ายเว็บ: เส้นรุ้งวิ่งด้านบน ---- */
+footer#foot{position:relative;border-top:0}
+footer#foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#ff5d8f,#ffb546,#ffe27a,#7ed3b2,#5cc8e8,#b28dff,#ff5d8f) 0 0/200% 100%;animation:railRun 8s linear infinite reverse}
