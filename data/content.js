@@ -8,11 +8,48 @@ window.SITE = {
       "sub": "ร้านกาแฟ/ชา",
       "addr": "109/17 ถนนพัฒนา คูหาสวรรค์ เมืองพัทลุง พัทลุง",
       "tel": "0936197273",
-      "hours": null,
+      "hours": "ทุกวัน: 07:00 - 17:30",
       "price": "ต่ำกว่า 100 บาท",
       "pmax": 100,
       "desc": "ชาเข้มแบบคนใต้ เน้นซื้อกลับและเดลิเวอรี ที่นั่งไม่มาก",
-      "img": "images/shops/shop1-1796197843353.jpg"
+      "img": "images/shops/shop1-1796302519929.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop1g-1796302478379.jpg",
+          "kind": "food",
+          "cap": "35 บาท"
+        },
+        {
+          "src": "images/shops/shop1g-1796302483170.jpg",
+          "kind": "food",
+          "cap": "35 บาท"
+        },
+        {
+          "src": "images/shops/shop1g-1796302486895.jpg",
+          "kind": "food",
+          "cap": "45 บาท"
+        },
+        {
+          "src": "images/shops/shop1g-1796302490906.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop1g-1796302495387.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop1g-1796302501174.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop1g-1796302504681.jpg",
+          "kind": "other",
+          "cap": ""
+        }
+      ]
     },
     {
       "id": 2,
@@ -145,6 +182,72 @@ window.SITE = {
           "cap": "100บาทต่อจาน"
         }
       ]
+    },
+    {
+      "id": 10,
+      "name": "XOXO",
+      "cat": null,
+      "sub": "ร้านสเต็ก บิงซู",
+      "addr": "J39J+J6 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0980566034",
+      "hours": "ทุกวัน 10:30–19:00",
+      "price": "บิงซูเริ่มต้น89 บาททาน2คนได้",
+      "pmax": 200,
+      "desc": "ร้านเก๋มาก ราคาไม่แพงเลย ให้เยอะ จานใหญ่ เป็นร้านที่ malint มาบ่อยและอยากแนะนำมาก ๆ❌ ร้านไม่ขายเนื้อหมูค่ะ ❌",
+      "img": "images/shops/shop10-1796302841727.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop10g-1796302850412.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796302864447.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796302870735.jpg",
+          "kind": "vibe",
+          "cap": "ตกแต่งภายในค่อนข้างเรียบง่าย แต่มีกิมมิคกราฟิกบนผนัง อ่านต่อ"
+        },
+        {
+          "src": "images/shops/shop10g-1796302875789.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796302889272.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796302895474.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796302994812.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796303074635.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796303078263.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop10g-1796303137027.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
@@ -185,5 +288,10 @@ window.SITE = {
       "images/hero/hero-1796218517410.jpg"
     ],
     "tint": "soft"
+  },
+  "play": {
+    "wheel": "",
+    "fortune": "",
+    "tint": "mid"
   }
 };
