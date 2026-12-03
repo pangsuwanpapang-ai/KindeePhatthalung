@@ -173,6 +173,7 @@ function done(k, wi, shuffleMs = 950) {
   setTimeout(() => {
     clearInterval(tick);
     RD.pick = pick; RD.spinning = false;
+    track("spins");
     if (!box.isConnected) return;
     $("#slot").classList.remove("spinning");
     const btn = $("#spinbtn"); if (btn) { btn.disabled = false; btn.textContent = "🔄 หมุนอีกรอบ" }

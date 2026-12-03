@@ -53,7 +53,7 @@ let LOGO_TAPS = [];
 document.addEventListener("click", e => {
   if (!e.target.closest(".logo .mk")) return;
   const t = Date.now(); LOGO_TAPS = [...LOGO_TAPS.filter(x => t - x < 2000), t];
-  if (LOGO_TAPS.length >= 5) { e.preventDefault(); LOGO_TAPS = []; sweetRain() }
+  if (LOGO_TAPS.length >= 5) { e.preventDefault(); LOGO_TAPS = []; sweetRain(); track("egg") }
   else if (LOGO_TAPS.length >= 2) { e.preventDefault(); popAt(SWEETS, 4) }
 });
 
@@ -129,7 +129,7 @@ function foodFortune(el) {
     el.classList.remove("shaking"); el.classList.add("popped");
     if (typeof beep == "function") beep(1500, .12, .08, "triangle");
     setTimeout(() => {
-      SS.res = res; SS.busy = false;
+      SS.res = res; SS.busy = false; track("fortunes");
       el.classList.remove("popped"); el.classList.add("done");
       right.innerHTML = ssResultHTML(res);
       const r = el.getBoundingClientRect();

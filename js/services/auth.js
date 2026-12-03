@@ -31,6 +31,7 @@ async function initFirebase() {
     FB.db.collection("reviews").onSnapshot(s => {
       revs = s.docs.map(d => ({ ...d.data(), id: d.id }));
       REVS_READY = true; refresh();
+      if (user) checkBadges();
     }, e => { console.warn("reviews", e); REVS_READY = true; refresh() });
 
     FB.auth.onAuthStateChanged(async u => {
@@ -38,6 +39,7 @@ async function initFirebase() {
       catch (e) { console.error(e); user = null; toast("โหลดโปรไฟล์ไม่สำเร็จ: " + authErr(e)) }
       AUTH_READY = true;
       if (user) await mergeLocalLikes();
+      if (user) await gameLogin();
       if (user && ROUTE.name == "login") go(AFTER_LOGIN || "me");
       else { renderChrome(); refresh() }
     });

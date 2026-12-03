@@ -16,10 +16,11 @@ function mePage() {
   const mine = revs.filter(r => r.uid == user.uid).sort((a, b) => b.d - a.d);
   const lk = likeList().map(shopById).filter(Boolean);
   const tab = (k, l) => `<button class="${PF.tab == k ? "on" : ""}" onclick="PF.tab='${k}';refresh()">${l}</button>`;
-  return `<div class="box"><div class="phead">${avatar(user.av, 84)}<div class="grow"><h1 style="font-size:1.5rem">${esc(user.name)}</h1><div class="mut">${esc(user.bio || "นักชิมประจำพัทลุง 🍜")}</div>
-<div class="stats" style="margin-top:10px"><div><b>${lk.length}</b><span class="mut">ถูกใจ</span></div><div><b>${mine.length}</b><span class="mut">รีวิว</span></div><div><b>${recent.length}</b><span class="mut">เพิ่งดู</span></div></div></div></div>
-<div class="row" style="margin-top:14px"><button class="btn ${PF.edit ? "alt" : ""}" onclick="PF.edit=!PF.edit;refresh()">✏️ ${PF.edit ? "ปิดการแก้ไข" : "แก้ไขโปรไฟล์"}</button><button class="btn ghost" onclick="signOut()">ออกจากระบบ</button></div></div>
-${PF.edit ? profileForm() : privateInfo()}
+  return `${gameCard()}
+<div class="row" style="margin:14px 0 4px"><button class="btn ${PF.edit ? "alt" : ""}" onclick="PF.edit=!PF.edit;refresh()">✏️ ${PF.edit ? "ปิดการแก้ไข" : "แก้ไขโปรไฟล์"}</button><button class="btn ghost" onclick="signOut()">ออกจากระบบ</button></div>
+${PF.edit ? profileForm() : ""}
+<div class="cols pgame"><div>${dailyBox()}</div><div>${badgeBox()}</div></div>
+${PF.edit ? "" : privateInfo()}
 <div class="tabs" style="margin-top:18px">${tab("likes", `❤️ ถูกใจ (${lk.length})`)}${tab("reviews", `⭐ รีวิวของฉัน (${mine.length})`)}${tab("recent", "🕒 เพิ่งดู")}</div>
 ${PF.tab == "likes" ? shopGrid(lk, "ยังไม่มีร้านที่ถูกใจ กด 🤍 บนการ์ดร้านเพื่อเก็บไว้ที่นี่")
     : PF.tab == "reviews" ? (mine.map(r => { const s = shopById(r.sid); return `<div class="box"><div class="row between"><b>${s ? `<a href="${link("shop/" + r.sid)}">${esc(s.name)}</a>` : "ร้านที่ถูกลบแล้ว"}</b><span class="mut">${ago(r.d)}</span></div><div class="stars">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><div style="white-space:pre-wrap">${esc(r.t)}</div><div style="text-align:right"><button class="btn alt sm" onclick="removeReview(${r.sid})">🗑️ ลบ</button></div></div>` }).join("") || emptyState("✍️", "ยังไม่มีรีวิว ลองรีวิวร้านที่เคยไปกินดูสิ"))
@@ -29,8 +30,15 @@ ${PF.tab == "likes" ? shopGrid(lk, "ยังไม่มีร้านที�
 // ผู้เยี่ยมชม: ร้านที่ถูกใจ (เก็บในเครื่อง) + ชวนสมัคร
 function guestPage() {
   const lk = localLikes.map(shopById).filter(Boolean), rc = recent.map(shopById).filter(Boolean);
-  return `${MEMBER_ON ? `<div class="hero" style="text-align:left"><h1 style="font-size:1.4rem">สมัครสมาชิกฟรี 🎉</h1><div style="opacity:.9">รีวิวร้าน ให้คะแนน และเก็บร้านที่ชอบไว้ใช้ได้ทุกเครื่อง</div>
-<div class="row" style="margin-top:12px"><button class="btn" onclick="AUTH_TAB='up';needLogin('me')">สมัครสมาชิก</button><button class="btn alt" onclick="AUTH_TAB='in';needLogin('me')">เข้าสู่ระบบ</button></div></div>` : ""}
+  const s = gameStats();
+  return `${MEMBER_ON ? `<div class="join"><div class="jn-txt"><span class="jn-tag">🎟️ ฟรี! ไม่มีค่าใช้จ่าย</span>
+<h1>รับ <em>บัตรนักชิม</em> ของคุณเอง</h1><p>สะสม XP เลื่อนเลเวลจาก 🥚 ไข่ต้มมือใหม่ จนเป็น 👑 เซียนกินพัทลุง</p>
+<ul class="jn-perks"><li><span>🏆</span>เก็บเหรียญตรา ${BADGES.length} แบบ และภารกิจรายวัน</li><li><span>✍️</span>รีวิว ให้ดาว แนบรูปอาหารได้</li><li><span>❤️</span>ร้านที่ถูกใจซิงก์ทุกเครื่อง</li><li><span>⚡</span>ตอนนี้คุณมี ${s.xp} XP ในเครื่องนี้ สมัครแล้วย้ายเข้าบัญชีทันที</li></ul>
+<div class="row"><button class="btn big jn-go" onclick="AUTH_TAB='up';needLogin('me')">🎉 สมัครฟรีเลย</button><button class="btn alt" onclick="AUTH_TAB='in';needLogin('me')">มีบัญชีแล้ว เข้าสู่ระบบ</button></div></div>
+<div class="jn-pet" aria-hidden="true"><span class="jn-b b1">🏆</span><span class="jn-b b2">🍜</span><span class="jn-b b3">⭐</span><span class="jn-b b4">💖</span>${tigerBody()}</div></div>
+${secHead("👀 ความคืบหน้าของคุณ (ยังไม่ได้บันทึกเข้าบัญชี)")}` : ""}
+${gameCard()}
+<div class="cols pgame" style="margin-top:14px"><div>${dailyBox()}</div><div>${badgeBox()}</div></div>
 ${secHead("❤️ ร้านที่ถูกใจ")}${MEMBER_ON && lk.length ? `<div class="mut" style="margin-top:-6px;margin-bottom:8px">เก็บไว้ในเครื่องนี้ เมื่อเข้าสู่ระบบจะย้ายเข้าบัญชีให้อัตโนมัติ</div>` : ""}
 ${shopGrid(lk, "ยังไม่มีร้านที่ถูกใจ กด 🤍 บนการ์ดร้านเพื่อเก็บไว้ที่นี่")}
 ${rc.length ? `${secHead("🕒 ร้านที่เพิ่งดู")}<div class="hscroll">${rc.map(shopCard).join("")}</div>` : ""}`;

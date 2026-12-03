@@ -144,6 +144,7 @@ function chatToggle() {
 function chatSend(q) {
   const i = $("#ci"), t = (q ?? i.value).trim();
   if (!t) return;
+  track("chats");
   if (q == null) i.value = "";
   const m = $("#msgs");
   m.insertAdjacentHTML("beforeend", `<div class="m u">${esc(t)}</div><div class="typing"><span class="dots"><i></i><i></i><i></i></span>น้องกินดีกำลังพิมพ์</div>`);
