@@ -24,14 +24,34 @@ function playPage() {
 <div class="mut" style="margin-top:6px">ยิ่งกินพุงยิ่งป่อง 🤰 คะแนนทุก 20 แต้ม = 1 XP บนบัตรนักชิม (สูงสุด 50 XP ต่อเกม)</div></div></div>`;
 }
 
-const gmIntro = () => `<div class="gm-card"><div class="gm-big">🍜🐯</div><h2>หิวแล้ว! ช่วยน้องกินดีด้วย</h2><p>รับอาหารให้เยอะ ๆ ระวังพริกกับกระดูกนะ</p><button class="btn big" onclick="gmStart()">▶ เริ่มเล่น</button></div>`;
+// หน้าเริ่ม: แอนิเมชันตัวอย่างการเล่น (นิ้วลากน้องเสือ รับก๋วยเตี๋ยว แล้วหลบพริก) + ขั้นตอนสั้น ๆ
+const gmIntro = () => `<div class="gm-card gm-intro"><h2>🍜 หิวแล้ว! ช่วยน้องกินดีด้วย</h2>
+<div class="demo" aria-hidden="true"><span class="d-food">🍜</span><span class="d-plus">+10 ง่ำ!</span><span class="d-chili">🌶️</span><span class="d-cap c1">✅ รับอาหาร</span><span class="d-cap c2">⚠️ หลบพริก!</span>
+<div class="d-tiger">${tigerBody()}</div><span class="d-hand">👆</span><div class="d-floor"></div></div>
+<ol class="gm-steps"><li><b>👆</b><span><b>ลากนิ้ว</b> หรือเลื่อนเมาส์ ซ้าย-ขวา (หรือกดปุ่ม ← →) ให้น้องเสือเดิน</span></li>
+<li><b>🍜</b><span><b>รับอาหาร</b>ให้ตกใส่ปาก ได้ 10 แต้ม รับติดกันได้คอมโบคูณแต้ม</span></li>
+<li><b>🌶️</b><span><b>หลบพริกกับกระดูก</b> 🦴 โดนครบ 3 ครั้งจบเกม</span></li>
+<li><b>✨</b><span>เก็บไอเทมช่วย: 🧋 ช้าลง · ⭐ แต้ม x2 · 💖 เพิ่มหัวใจ</span></li></ol>
+<button class="btn big" onclick="gmStart()">▶ เริ่มเล่น</button></div>`;
+
+// ครูฝึก: ข้อความแนะนำตอนเจอแต่ละอย่างครั้งแรก (2 เกมแรก)
+function gmCoach(k, txt) {
+  if (!GM.coach || GM.hints[k]) return;
+  GM.hints[k] = 1;
+  const st = $("#gmStage"); if (!st) return;
+  $$(".gm-coach", st).forEach(e => e.remove());
+  const el = document.createElement("div");
+  el.className = "gm-coach"; el.textContent = txt;
+  st.append(el); setTimeout(() => el.remove(), 2800);
+}
 
 function gmStart() {
   const st = $("#gmStage"); if (!st) return;
   cancelAnimationFrame(GM.raf);
-  Object.assign(GM, { run: true, score: 0, lives: 3, combo: 0, best: GAME.best || 0, t: 0, next: .6, items: [], slow: 0, dbl: 0, x: st.clientWidth / 2, tx: st.clientWidth / 2, keys: { "-1": 0, "1": 0 }, last: performance.now(), belly: 1 });
+  Object.assign(GM, { run: true, score: 0, lives: 3, combo: 0, best: GAME.best || 0, t: 0, next: .6, items: [], slow: 0, dbl: 0, x: st.clientWidth / 2, tx: st.clientWidth / 2, keys: { "-1": 0, "1": 0 }, last: performance.now(), belly: 1, coach: (GAME.plays || 0) < 2, hints: {} });
   $("#gmItems").innerHTML = ""; $("#gmOver").classList.remove("on"); $("#gmTiger").style.left = "0";
   gmHud(); gmBelly();
+  setTimeout(() => gmCoach("move", "👆 ลากนิ้ว / เลื่อนเมาส์ ซ้าย-ขวา ให้น้องเสือไปรับอาหาร"), 300);
   if (typeof beep == "function") [523, 659, 784].forEach((f, i) => beep(f, .1, .06, "triangle", i * .08));
   GM.raf = requestAnimationFrame(gmLoop);
 }
@@ -54,7 +74,7 @@ addEventListener("keyup", e => {
 });
 
 function gmSpawn(W) {
-  const r = Math.random();
+  const r = GM.coach && GM.t < 4 ? 0 : Math.random(); // มือใหม่: 4 วิแรกมีแต่อาหารให้ลองรับ
   let e, k;
   if (r < .70) { e = GM_FOOD[Math.floor(Math.random() * GM_FOOD.length)]; k = "food" }
   else if (r < .82) { e = "🌶️"; k = "bad" }
@@ -66,6 +86,8 @@ function gmSpawn(W) {
   const el = document.createElement("span");
   el.className = "gm-it " + k; el.textContent = e;
   $("#gmItems").append(el);
+  if (k == "bad") gmCoach("bad", `⚠️ ${e} มาแล้ว! เดินหลบ อย่ารับเข้าปาก`);
+  else if (k != "food") gmCoach("pw", `✨ ${e} ไอเทมพิเศษ! รีบไปรับ`);
   const x = 24 + Math.random() * (W - 48);
   GM.items.push({ el, e, k, x, y: -40, v: (150 + GM.t * 5) * (.85 + Math.random() * .35), r: Math.random() * 360, vr: (Math.random() - .5) * 240 });
 }
@@ -109,6 +131,8 @@ function gmCatch(it) {
     GM.combo++;
     const pts = 10 * (1 + Math.floor(GM.combo / 5)) * (GM.dbl > 0 ? 2 : 1);
     GM.score += pts;
+    if (GM.combo == 1) gmCoach("eat", "😋 เยี่ยม! รับติดกันเรื่อย ๆ จะได้คอมโบ");
+    if (GM.combo == 5) gmCoach("combo", "🔥 คอมโบ x5! แต้มต่อชิ้นเพิ่มขึ้นแล้ว");
     gmFloat(`+${pts}${GM.combo >= 5 && GM.combo % 5 == 0 ? " " + GM_LINES[Math.floor(Math.random() * GM_LINES.length)] : ""}`, "ok");
     if (typeof beep == "function") beep(600 + Math.min(GM.combo, 20) * 30, .05, .05);
     GM.belly = Math.min(1.45, GM.belly + .025);
