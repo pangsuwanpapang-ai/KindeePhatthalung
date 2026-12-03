@@ -23,6 +23,19 @@ const imgSrc = p => p ? (PREV[p] || p) : null;
 
 function changed(msg) { CHANGES.push(msg); render() }
 
+// ฟอร์มร้าน/ข่าวที่เปิดค้างอยู่ (ยังไม่กดบันทึก) คืนค่าข้อความบอกว่ากำลังแก้อะไร
+function openDraft() {
+  if (typeof SHOP_EDIT != "undefined" && SHOP_EDIT) return (SHOP_EDIT.orig ? "กำลังแก้ร้าน " : "กำลังเพิ่มร้าน ") + (SHOP_EDIT.d.name || ($("#sf_name") || {}).value || "");
+  if (typeof NEWS_EDIT != "undefined" && NEWS_EDIT) return (NEWS_EDIT.i < 0 ? "กำลังเพิ่มข่าว " : "กำลังแก้ข่าว ") + (NEWS_EDIT.d.t || "");
+  return "";
+}
+// บันทึกฟอร์มที่เปิดค้างให้อัตโนมัติ คืนค่า false ถ้าบันทึกไม่ได้ (เช่น ยังไม่ใส่ชื่อ)
+function saveDraft() {
+  if (typeof SHOP_EDIT != "undefined" && SHOP_EDIT) { shopSave(); if (SHOP_EDIT) return false }
+  if (typeof NEWS_EDIT != "undefined" && NEWS_EDIT) { newsSave(); if (NEWS_EDIT) return false }
+  return true;
+}
+
 // ===== รูปภาพ =====
 // ย่อรูปให้กว้างไม่เกิน max px คืนค่า {b64, url}
 function resizeImage(f, max) {
@@ -90,7 +103,9 @@ function mapPrev(box) {
 
 // ===== เผยแพร่ =====
 async function publish() {
-  if (BUSY || !CHANGES.length) return;
+  if (BUSY) return;
+  if (!saveDraft()) return; // ฟอร์มที่ยังไม่กดบันทึก บันทึกให้ก่อน ไม่งั้นร้าน/ข่าวที่กรอกจะไม่ขึ้นเว็บ
+  if (!CHANGES.length) return;
   BUSY = true; render(); toast("⏳ กำลังเผยแพร่...");
   try {
     if (await ghContentSha() != LOADED_SHA) {
@@ -110,4 +125,4 @@ async function publish() {
   } finally { BUSY = false; render() }
 }
 
-addEventListener("beforeunload", e => { if (CHANGES.length) { e.preventDefault(); e.returnValue = "" } });
+addEventListener("beforeunload", e => { if (CHANGES.length || openDraft()) { e.preventDefault(); e.returnValue = "" } });

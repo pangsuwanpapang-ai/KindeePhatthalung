@@ -21,7 +21,7 @@ ${imgField(d.u, "newsPickImg", "newsRemoveImg()", "รูปข่าว")}
 ${d.sid ? `<div class="mut">ใช้ที่ตั้งของร้านนี้ และหน้าข่าวจะมีปุ่ม "ดูร้าน"</div>` : `<label class="lb">ชื่อสถานที่ / ชื่อร้าน<input id="nf_where" value="${esc(d.where)}" placeholder="เช่น ระดา RADA (Rada Camp & Chill)"></label>
 <label class="lb">ที่อยู่<input id="nf_addr" value="${esc(d.addr)}" placeholder="เช่น 404 ตำบลลำปำ อำเภอเมืองพัทลุง"></label>
 <label class="lb">ลิงก์ Google Maps หรือพิกัด<input id="nf_loc" value="${esc(d.loc)}" placeholder="วางลิงก์จาก Google Maps หรือพิกัด เช่น 7.6166, 100.0740" onchange="mapPrev(this.closest('.box'))"></label>${mapHelp()}`}
-<div class="row"><button class="btn" onclick="newsSave()">💾 ตกลง</button><button class="btn alt" onclick="newsCancel()">ยกเลิก</button></div></div>`;
+<div class="row"><button class="btn" onclick="newsSave()">💾 บันทึกข่าวนี้</button><button class="btn alt" onclick="newsCancel()">ยกเลิก</button></div></div>`;
 }
 
 function newsRead() {

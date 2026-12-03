@@ -28,7 +28,7 @@ ${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="
 <label class="lb">หมวดหมู่<select id="sf_cat"><option value="">ยังไม่จัดหมวด</option>${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${d.cat == k ? "selected" : ""}>${c[0]} ${c[1]}</option>`).join("")}</select></label>
 <label class="lb">ราคาสูงสุดต่อคน (ตัวเลข ใช้กับตัวกรองงบ)<input id="sf_pmax" type="number" min="0" value="${d.pmax || ""}"></label>
 <label class="lb">จุดเด่นของร้าน<textarea id="sf_desc" rows="3">${esc(d.desc)}</textarea></label>
-<div class="row"><button class="btn" onclick="shopSave()">💾 ตกลง</button><button class="btn alt" onclick="shopCancel()">ยกเลิก</button></div></div>`;
+<div class="row"><button class="btn" onclick="shopSave()">💾 บันทึกร้านนี้</button><button class="btn alt" onclick="shopCancel()">ยกเลิก</button></div></div>`;
 }
 
 // อ่านค่าจากฟอร์มเข้าฉบับร่าง

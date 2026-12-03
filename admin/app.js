@@ -66,13 +66,16 @@ async function loadSite() {
 }
 
 function reloadSite() {
-  if (CHANGES.length && !confirm("ทิ้งการแก้ไขที่ยังไม่เผยแพร่ แล้วโหลดข้อมูลล่าสุดใหม่?")) return;
+  const dr = openDraft();
+  if ((CHANGES.length || dr) && !confirm(`ทิ้งการแก้ไขที่ยังไม่เผยแพร่${dr ? ` (รวมถึง "${dr.trim()}" ที่ยังไม่ได้กดบันทึก)` : ""} แล้วโหลดข้อมูลล่าสุดใหม่?
+
+ถ้าอยากเก็บไว้ ให้กด "ยกเลิก" แล้วกด "🚀 เผยแพร่ขึ้นเว็บ" ก่อน`)) return;
   CHANGES = [];
   loadSite().catch(e => toast("โหลดไม่สำเร็จ: " + e.message));
 }
 
 function adminLogout() {
-  if (CHANGES.length && !confirm("ยังมีการแก้ไขที่ไม่ได้เผยแพร่ ออกจากระบบเลยไหม?")) return;
+  if ((CHANGES.length || openDraft()) && !confirm("ยังมีการแก้ไขที่ไม่ได้เผยแพร่ ออกจากระบบเลยไหม?")) return;
   CHANGES = []; SITE = null; TOKEN_MODE = false;
   clearSession();
   loginView();
@@ -87,9 +90,9 @@ function goTab(t) {
 
 function render() {
   if (!SITE) return;
-  const n = CHANGES.length;
+  const dr = openDraft(), n = CHANGES.length + (dr ? 1 : 0);
   $("#app").innerHTML = `<header><span class="logo">🔐 หลังบ้าน กินไหนดี พัทลุง</span><nav>${Object.entries(TABS).map(([k, t]) => `<button class="${TAB == k ? "on" : ""}" onclick="goTab('${k}')">${t[0]}</button>`).join("")}<a href="./" target="_blank" rel="noopener"><button>🌐 ดูหน้าเว็บ</button></a><button onclick="adminLogout()">ออกจากระบบ</button></nav></header>
-<div class="pubbar ${n ? "on" : ""}"><div class="grow">${n ? `📝 มีการแก้ไข ${n} รายการที่ยังไม่ขึ้นเว็บ<div class="mut">${esc(CHANGES.slice(-3).join(" · "))}</div>` : "✅ ข้อมูลตรงกับหน้าเว็บแล้ว"}</div>
+<div class="pubbar ${n ? "on" : ""}"><div class="grow">${n ? `📝 มีการแก้ไข ${n} รายการที่ยังไม่ขึ้นเว็บ<div class="mut">${esc([...CHANGES.slice(-3), ...(dr ? [dr.trim() + " (ยังไม่กดบันทึก: กดเผยแพร่แล้วจะบันทึกให้)"] : [])].join(" · "))}</div>` : "✅ ข้อมูลตรงกับหน้าเว็บแล้ว"}</div>
 <button class="btn alt sm" onclick="reloadSite()">🔄 โหลดใหม่</button><button class="btn" ${n && !BUSY ? "" : "disabled"} onclick="publish()">${BUSY ? "⏳ กำลังเผยแพร่..." : "🚀 เผยแพร่ขึ้นเว็บ"}</button></div>
 <main>${TABS[TAB][1]()}</main>`;
 }

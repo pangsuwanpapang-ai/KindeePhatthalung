@@ -45,8 +45,10 @@ async function ghCheckToken() {
 }
 
 // ===== อ่าน data/content.js คืนค่า {site, sha} =====
+// อ่านจาก sha ของ commit ล่าสุดตรง ๆ (ถ้าอ้างชื่อ branch GitHub อาจส่งข้อมูลเก่าที่แคชไว้มาให้ช่วงสั้น ๆ หลังเผยแพร่)
+async function ghHeadSha() { return (await gh(`/git/ref/heads/${GH.branch}`)).object.sha }
 async function ghLoadContent() {
-  const f = await gh(`/contents/${GH.contentPath}?ref=${GH.branch}`);
+  const f = await gh(`/contents/${GH.contentPath}?ref=${await ghHeadSha()}`);
   const text = textFromB64(f.content);
   const m = text.match(/window\.SITE\s*=\s*([\s\S]*);\s*$/);
   if (!m) throw new Error("อ่านไฟล์ข้อมูลไม่ได้ (รูปแบบไม่ถูกต้อง)");
@@ -55,7 +57,7 @@ async function ghLoadContent() {
 
 // sha ปัจจุบันของไฟล์ข้อมูลบน GitHub (ใช้เช็กว่ามีคนแก้ซ้อนไหม)
 async function ghContentSha() {
-  return (await gh(`/contents/${GH.contentPath}?ref=${GH.branch}`)).sha;
+  return (await gh(`/contents/${GH.contentPath}?ref=${await ghHeadSha()}`)).sha;
 }
 
 function serializeSite(site) {
