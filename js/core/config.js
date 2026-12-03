@@ -53,11 +53,17 @@ function geo(p) {
 }
 // ลิงก์ Google Maps ที่เปิดได้ตรง ๆ (รวมลิงก์สั้น maps.app.goo.gl ที่อ่านพิกัดไม่ได้)
 const mapLink = p => { const t = String(p && p.loc || "").trim(); return /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.[a-z.]+\/maps)\//.test(t) ? t : null };
+// Plus Code จาก Google Maps ที่ขึ้นต้นที่อยู่ เช่น "J36V+X4J ..." (ระบุจุดได้แม่น)
+const plusCode = p => (String(p && p.addr || "").match(/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}/) || [])[0] || "";
 function mapQuery(p) {
   const g = geo(p); if (g) return g.lat + "," + g.lng;
-  const pc = String(p.addr || "").match(/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}/); // Plus Code จาก Google Maps
-  return pc ? pc[0] + " Phatthalung" : [p.name, p.addr || "พัทลุง"].filter(Boolean).join(" ");
+  const pc = plusCode(p);
+  return pc ? pc + " Phatthalung" : [p.name, p.addr || "พัทลุง"].filter(Boolean).join(" ");
 }
+// ตำแหน่งแม่นพอจะฝังแผนที่ในหน้าเว็บ (มีพิกัด หรือ Plus Code)
+const canEmbed = p => !!(geo(p) || plusCode(p));
+// ปักหมุดแล้ว: ฝังแผนที่ได้ หรือมีลิงก์หมุดจาก Google Maps (ปุ่มนำทางพาไปถูกจุด)
+const pinned = p => !!(canEmbed(p) || mapLink(p));
 const hasPlace = p => !!(p && (p.loc || p.addr || p.name));
 const maps = p => mapLink(p) || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery(p));
 const mapEmbed = p => "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery(p)) + "&z=" + (geo(p) ? 17 : 15) + "&output=embed";

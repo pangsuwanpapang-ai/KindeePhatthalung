@@ -452,3 +452,12 @@
 .gal-head h2{font-size:1.35rem;line-height:1.1}
 .gal-head small{display:block;color:var(--acc);font:600 .95rem Prompt,sans-serif;letter-spacing:.3px}
 @media(max-width:620px){.gal-head .ic{width:42px;height:42px;font-size:1.3rem}}
+
+/* ร้านที่ยังไม่ปักหมุด: กล่องแทนแผนที่ */
+.nomap{margin-top:12px;padding:20px 16px;border-radius:16px;border:2px dashed var(--line);background:repeating-linear-gradient(45deg,var(--bg2) 0 12px,transparent 12px 24px);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.nomap .nm-ic{font-size:2.2rem;animation:nmBob 2.4s ease-in-out infinite}
+.nomap b{font:700 1.02rem Prompt,sans-serif}
+.nomap .mut{font-size:.86rem;max-width:380px}
+.nomap .row{margin-top:6px;gap:8px;flex-wrap:wrap}
+.nomap.ok{border-style:solid;border-color:#3cbfa055;background:#3cbfa012}
+@keyframes nmBob{50%{transform:translateY(-4px) rotate(-6deg)}}

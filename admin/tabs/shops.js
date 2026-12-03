@@ -15,7 +15,8 @@ function shopsTab() {
   if (SHOP_EDIT) return shopForm();
   const list = SITE.shops;
   return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">ร้านอาหาร (${list.length})</h2><button class="btn" onclick="shopNew()">➕ เพิ่มร้านใหม่</button></div>
-<div class="alist">${list.map(s => `<div class="aitem">${s.img ? `<img src="${esc(imgSrc(s.img))}" alt="">` : `<div class="noimg">${CATS[s.cat] ? CATS[s.cat][0] : "🍽️"}</div>`}<div class="grow"><b>${esc(s.name)}</b><div class="mut">${CATS[s.cat] ? CATS[s.cat][1] : "ยังไม่จัดหมวด"}${s.img ? "" : " · ยังไม่มีรูปปก"}${(s.gallery || []).length ? ` · 📸 ${s.gallery.length} รูปในแกลเลอรี` : ""}</div></div><button class="btn alt sm" onclick="shopEdit(${s.id})">✏️ แก้ไข</button><button class="btn alt sm" onclick="shopDel(${s.id})">🗑️</button></div>`).join("") || "<div class=mut>ยังไม่มีร้าน</div>"}</div>`;
+${list.some(s => !pinned(s)) ? `<div class="box warnbox">📍 มี <b>${list.filter(s => !pinned(s)).length} ร้าน</b>ที่ยังไม่ปักหมุด หน้าเว็บจะแสดง "ยังไม่ได้ปักหมุด" แทนแผนที่ · กด ✏️ แก้ไข แล้ววางลิงก์ Google Maps ของร้านในช่อง "ลิงก์ Google Maps หรือพิกัด" แผนที่จะกลับมาเอง</div>` : ""}
+<div class="alist">${list.map(s => `<div class="aitem">${s.img ? `<img src="${esc(imgSrc(s.img))}" alt="">` : `<div class="noimg">${CATS[s.cat] ? CATS[s.cat][0] : "🍽️"}</div>`}<div class="grow"><b>${esc(s.name)}</b><div class="mut">${CATS[s.cat] ? CATS[s.cat][1] : "ยังไม่จัดหมวด"}${s.img ? "" : " · ยังไม่มีรูปปก"}${(s.gallery || []).length ? ` · 📸 ${s.gallery.length} รูปในแกลเลอรี` : ""}${pinned(s) ? " · ✅ ปักหมุดแล้ว" : ` · <span class="warn">⚠️ ยังไม่ปักหมุด (หน้าเว็บไม่แสดงแผนที่)</span>`}</div></div><button class="btn alt sm" onclick="shopEdit(${s.id})">✏️ แก้ไข</button><button class="btn alt sm" onclick="shopDel(${s.id})">🗑️</button></div>`).join("") || "<div class=mut>ยังไม่มีร้าน</div>"}</div>`;
 }
 
 function shopForm() {

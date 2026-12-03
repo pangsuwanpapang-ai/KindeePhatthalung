@@ -12,7 +12,7 @@ function newsCard(n, i) {
   return `<article class="news" role="link" tabindex="0" onclick="${go_}" onkeydown="if(event.key=='Enter')${go_}"><div class="pic" ${n.u ? `style="background-image:url('${esc(n.u)}')"` : ""}>${n.u ? "" : "📰"}</div>
 <div class="bd">${n.k ? `<span class="chip acc">${esc(n.k)}</span>` : ""}<h3>${esc(n.t)}</h3>${n.b ? `<div class="mut clamp">${esc(n.b)}</div>` : ""}
 ${hasPlace(p) ? `<div class="nwhere">📍 <span>${esc(p.name || p.addr || "ดูตำแหน่งบนแผนที่")}</span></div>` : ""}
-<div class="row between nfoot"><span class="more">อ่านต่อ →</span>${hasPlace(p) ? `<a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 นำทาง</a>` : ""}</div></div></article>`;
+<div class="row between nfoot"><span class="more">อ่านต่อ →</span>${hasPlace(p) ? `<a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${navAct(p).join(" ")}</a>` : ""}</div></div></article>`;
 }
 
 function newsPage() {
@@ -30,7 +30,7 @@ function newsDetail(k) {
   const back = `history.length>1?history.back():go('news')`;
   return `<div class="cover ncover" ${n.u ? `style="background-image:url('${esc(n.u)}')"` : ""}>${n.u ? "" : "📰"}<button class="icon-btn back" onclick="${back}" aria-label="ย้อนกลับ">←</button>${n.u ? `<button class="zoom" onclick="openLightbox([{src:'${esc(n.u)}',cap:${esc(JSON.stringify(n.t))}}])" aria-label="ดูรูปเต็ม">🔍</button>` : ""}</div>
 <div class="shop-head">${n.k ? `<span class="chip acc">${esc(n.k)}</span>` : ""}<h1 style="margin-top:6px">${esc(n.t)}</h1>
-<div class="actions">${has ? `<a class="act" href="${esc(maps(p))}" target="_blank" rel="noopener"><span class="i">🧭</span>นำทาง</a>` : ""}
+<div class="actions">${has ? `<a class="act" href="${esc(maps(p))}" target="_blank" rel="noopener"><span class="i">${navAct(p)[0]}</span>${navAct(p)[1]}</a>` : ""}
 ${s && s.tel ? `<a class="act" href="tel:${esc(s.tel)}"><span class="i">📞</span>โทร</a>` : ""}
 ${s ? `<a class="act" href="${link("shop/" + s.id)}"><span class="i">🍽️</span>ดูร้าน</a>` : ""}
 <button class="act" onclick="shareLink(${esc(JSON.stringify(n.t + " - กินไหนดี พัทลุง"))},'${esc(url)}')"><span class="i">🔗</span>แชร์</button></div></div>
@@ -43,8 +43,7 @@ ${has ? `<div class="box"><h2 style="font-size:1.1rem;margin-bottom:10px">📍 �
 ${p.name ? `<span class="i">🏠</span><span><b>${esc(p.name)}</b></span>` : ""}
 <span class="i">📍</span><span>${esc(p.addr || NA)}</span>
 ${s && s.hours ? `<span class="i">🕒</span><span>${esc(s.hours)}</span>` : ""}</div>
-<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(mapEmbed(p))}" title="แผนที่ ${esc(p.name || n.t)}"></iframe>
-<div class="row between" style="margin-top:8px"><span class="mut" style="font-size:.85rem">${geo(p) ? "📍 ปักหมุดตามพิกัด" : "ตำแหน่งค้นจากชื่อและที่อยู่ อาจคลาดเคลื่อนได้"}</span><a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 เปิดใน Google Maps</a></div></div>`
+${mapBlock(p, s && s.tel)}</div>`
     : `<div class="box mut center">ข่าวนี้ไม่ได้ระบุสถานที่</div>`}
 </div></div>
 ${others.length ? `${secHead("📰 ข่าวอื่น ๆ", "ดูทั้งหมด", link("news"))}<div class="grid">${others.map(([x, i]) => newsCard(x, i)).join("")}</div>` : ""}`;

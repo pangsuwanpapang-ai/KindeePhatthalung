@@ -4,6 +4,20 @@
 const picStyle = s => shopImg(s) ? `style="background-image:url('${esc(shopImg(s))}')"` : `style="background:${catBg(s.cat)}"`;
 const picEmoji = s => shopImg(s) ? "" : (CATS[s.cat] ? CATS[s.cat][0] : "🍽️");
 
+// ===== แผนที่ในหน้าร้าน/ข่าว: แสดงเฉพาะร้านที่ปักหมุดแม่นแล้ว ไม่งั้นบอกตรง ๆ ว่ายังไม่ปักหมุด =====
+// ป้ายปุ่มนำทาง: ปักหมุดแล้ว = นำทาง, ยังไม่ปัก = ค้นหาแผนที่ (ไม่พาไปผิดที่)
+const navAct = p => pinned(p) ? ["🧭", "นำทาง"] : ["🔎", "ค้นแผนที่"];
+function mapBlock(p, tel) {
+  const telBtn = tel ? `<a class="btn sm" href="tel:${esc(tel)}">📞 โทรถามทาง</a>` : "";
+  if (canEmbed(p)) return `<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(mapEmbed(p))}" title="แผนที่ ${esc(p.name || "")}"></iframe>
+<div class="row between" style="margin-top:8px"><span class="mut" style="font-size:.85rem">✅ ปักหมุดตำแหน่งจริงแล้ว</span><a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 นำทางไปที่นี่</a></div>`;
+  if (mapLink(p)) return `<div class="nomap ok"><span class="nm-ic">📍</span><b>มีหมุดบน Google Maps แล้ว</b><span class="mut">แตะปุ่มด้านล่างเพื่อเปิดหมุดและนำทางได้เลย</span>
+<div class="row" style="justify-content:center"><a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 เปิดหมุดใน Google Maps</a>${telBtn}</div></div>`;
+  return `<div class="nomap"><span class="nm-ic">🗺️</span><b>ยังไม่ได้ปักหมุดบนแผนที่</b>
+<span class="mut">ทีมงานกำลังตรวจตำแหน่งจริง เลยยังไม่แสดงแผนที่ กันหลงไปผิดที่ ระหว่างนี้แนะนำ${tel ? "โทรถามทางร้าน หรือ" : ""}ค้นชื่อใน Google Maps แล้วเทียบรูปหน้าร้านก่อนไปนะ</span>
+<div class="row" style="justify-content:center">${telBtn}<a class="btn sm ghost" href="${esc(maps(p))}" target="_blank" rel="noopener">🔎 ค้นชื่อใน Google Maps</a></div></div>`;
+}
+
 function heartBtn(id) {
   const on = isLiked(id);
   return `<button class="heart ${on ? "on" : ""}" aria-label="ถูกใจ" aria-pressed="${on}" onclick="event.stopPropagation();toggleLike(${id},this)">${on ? "❤️" : "🤍"}</button>`;

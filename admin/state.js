@@ -80,9 +80,11 @@ function mapPrev(box) {
   const p = { name: v("sf_name") || v("nf_where"), addr: v("sf_addr") || v("nf_addr"), loc: v("sf_loc") || v("nf_loc") };
   const note = box.querySelector(".mapnote"), out = box.querySelector(".mapprev");
   if (!hasPlace(p)) { note.textContent = "ใส่ชื่อ ที่อยู่ หรือลิงก์ก่อน"; out.innerHTML = ""; return }
-  note.textContent = geo(p) ? "✅ ใช้พิกัดจากลิงก์ หมุดจะตรงจุด"
-    : mapLink(p) ? "ℹ️ ลิงก์สั้นอ่านพิกัดไม่ได้: ปุ่มนำทางจะใช้ลิงก์นี้ แต่แผนที่ในหน้าเว็บค้นจากชื่อ/ที่อยู่ (ถ้าอยากให้ตรงเป๊ะ ใช้ลิงก์ยาวหรือพิกัด)"
-    : p.loc ? "⚠️ อ่านลิงก์/พิกัดนี้ไม่ได้ ตอนนี้ค้นจากชื่อและที่อยู่แทน" : "ℹ️ ค้นจากชื่อและที่อยู่ อาจคลาดเคลื่อน ใส่ลิงก์ Google Maps จะแม่นกว่า";
+  note.textContent = geo(p) ? "✅ ใช้พิกัดจากลิงก์ หมุดตรงจุด หน้าเว็บจะแสดงแผนที่นี้"
+    : plusCode(p) ? "✅ ที่อยู่มี Plus Code หมุดตรงจุด หน้าเว็บจะแสดงแผนที่นี้"
+    : mapLink(p) ? "📍 ลิงก์สั้นใช้นำทางได้ตรงจุด แต่ฝังแผนที่ไม่ได้: หน้าเว็บจะแสดงปุ่ม \"เปิดหมุดใน Google Maps\" แทน (อยากได้แผนที่ ให้ใช้ลิงก์ยาวหรือพิกัด)"
+    : p.loc ? "⚠️ อ่านลิงก์/พิกัดนี้ไม่ได้ หน้าเว็บจะขึ้น \"ยังไม่ได้ปักหมุด\" (ตัวอย่างด้านล่างเป็นการเดาจากชื่อ)"
+    : "⚠️ ยังไม่ปักหมุด หน้าเว็บจะไม่แสดงแผนที่ (ตัวอย่างด้านล่างเดาจากชื่อ อาจผิดที่) วางลิงก์ Google Maps เพื่อปักหมุด";
   out.innerHTML = `<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(mapEmbed(p))}" title="ตัวอย่างแผนที่"></iframe>`;
 }
 

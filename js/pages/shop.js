@@ -14,7 +14,7 @@ function shopPage(id) {
   return `<div class="cover" ${picStyle(s)}>${picEmoji(s)}<button class="icon-btn back" onclick="history.length>1?history.back():go('explore')" aria-label="ย้อนกลับ">←</button></div>
 <div class="shop-head"><div class="row" style="margin-bottom:6px">${c ? `<a class="chip" href="${link("explore?cat=" + s.cat)}" style="text-decoration:none">${c[0]} ${c[1]}</a>` : ""}${s.sub ? `<span class="chip">${esc(s.sub)}</span>` : ""}${o ? `<span class="chip ${o.open ? "ok" : "no"}">${o.text}</span>` : ""}</div>
 <h1>${esc(s.name)}</h1><div class="row" style="margin-top:6px">${ratingHTML(s.id)}${s.price ? `<span class="mut">· 💰 ${esc(s.price)}</span>` : ""}</div>
-<div class="actions"><a class="act" href="${esc(maps(s))}" target="_blank" rel="noopener"><span class="i">🧭</span>นำทาง</a>
+<div class="actions"><a class="act" href="${esc(maps(s))}" target="_blank" rel="noopener"><span class="i">${navAct(s)[0]}</span>${navAct(s)[1]}</a>
 <a class="act ${s.tel ? "" : "off"}" href="${s.tel ? "tel:" + esc(s.tel) : "#"}"><span class="i">📞</span>โทร</a>
 <button class="act" onclick="toggleLike(${s.id})"><span class="i">${liked ? "❤️" : "🤍"}</span>${liked ? "ถูกใจแล้ว" : "ถูกใจ"}</button>
 <button class="act" onclick="shareLink(${esc(JSON.stringify(s.name + " - กินไหนดี พัทลุง"))},'${esc(url)}')"><span class="i">🔗</span>แชร์</button></div></div>
@@ -27,8 +27,7 @@ ${s.desc ? `<div class="box"><h2 style="font-size:1.1rem;margin-bottom:6px">จ�
 <span class="i">🕒</span><span>${esc(s.hours || NA)}</span>
 <span class="i">💰</span><span>${esc(s.price || NA)}</span>
 <span class="i">📞</span><span>${s.tel ? `<a href="tel:${esc(s.tel)}">${esc(s.tel.replace(/^(\d{3})(\d{3})(\d+)$/, "$1-$2-$3"))}</a>` : NA}</span></div>
-<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapEmbed(s)}" title="แผนที่ ${esc(s.name)}"></iframe>
-<div class="row between" style="margin-top:8px"><span class="mut" style="font-size:.85rem">${geo(s) ? "📍 ปักหมุดตามพิกัดของร้าน" : "ตำแหน่งค้นจากชื่อและที่อยู่ร้าน อาจคลาดเคลื่อนได้"}</span><a class="btn sm" href="${esc(maps(s))}" target="_blank" rel="noopener">🧭 นำทางไปร้าน</a></div></div>
+${mapBlock(s, s.tel)}</div>
 </div><div>${reviewsBlock(s)}</div></div>
 ${similar.length ? `${secHead("ร้านอื่นในหมวดนี้", "ดูทั้งหมด", link("explore?cat=" + s.cat))}<div class="grid">${similar.map(shopCard).join("")}</div>` : ""}`;
 }
