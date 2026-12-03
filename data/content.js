@@ -248,6 +248,97 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 11,
+      "name": "ภูมิใจ คาเฟ่ ริมทะเลสาบลำปำ (Bhumjai Kitchen and Garden) พัทลุง",
+      "cat": "cafe",
+      "sub": "ของคาว และ หวานจบในที่เดียว",
+      "addr": "H5W6+65 ตำบล ลำปำ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0988697990",
+      "hours": "ทุกวัน 10:00–18:00",
+      "price": "100",
+      "pmax": 198,
+      "desc": "อาหารคาวจานเดียว อาหารใต้ ของทานเล่น เบเกอรี/ของหวาน และเครื่องดื่ม อาหารอร่อย",
+      "img": "images/shops/shop11-1796306589297.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop11g-1796306597614.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306602418.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306607960.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306622549.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306627715.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306632690.jpg",
+          "kind": "vibe",
+          "cap": "ร่มรื่น"
+        },
+        {
+          "src": "images/shops/shop11g-1796306638672.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306642931.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306646900.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306656883.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306660386.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306663456.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306666910.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306670734.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop11g-1796306673429.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
