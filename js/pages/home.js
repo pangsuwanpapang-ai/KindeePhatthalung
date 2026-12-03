@@ -19,6 +19,7 @@ function homePage() {
 <span class="cw-btn">หมุนเลย! <i>→</i></span></div></div>
 ${fortuneBox()}
 </div>
+<a class="gm-promo" href="${link("play")}"><span class="gp-pet">${tigerBody()}</span><span class="gp-txt"><span class="gp-tag">🎮 เกมใหม่!</span><b>น้องกินดีหิวมาก!</b><span>ช่วยน้องเสือรับอาหาร ยิ่งกินพุงยิ่งป่อง ได้ XP เข้าบัตรนักชิมด้วย${GAME.best ? ` · สถิติคุณ ${GAME.best}` : ""}</span></span><span class="gp-rain" aria-hidden="true"><i>🍜</i><i>🍰</i><i>🍗</i><i>🌶️</i><i>🍩</i></span><span class="gp-btn">เล่นเลย ▶</span></a>
 
 ${secHead("หมวดหมู่")}
 <div class="cats">${Object.entries(CATS).map(([k, c]) => {

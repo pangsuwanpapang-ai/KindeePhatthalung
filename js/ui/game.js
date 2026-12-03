@@ -20,7 +20,9 @@ const BADGES = [
   ["chat5", "🐯", "เพื่อนซี้น้องกินดี", "คุยกับน้องกินดี 5 ข้อความ", s => s.chats >= 5],
   ["night", "🦉", "นกฮูกหิวดึก", "แวะเข้าเว็บหลัง 4 ทุ่ม", s => s.night >= 1],
   ["early", "🌅", "ตื่นมากินแต่เช้า", "แวะเข้าเว็บก่อน 7 โมงเช้า", s => s.early >= 1],
-  ["egg", "🍰", "นักล่าความลับ", "มีความลับซ่อนอยู่ในโลโก้... ลองแตะดูสิ", s => s.egg >= 1]
+  ["egg", "🍰", "นักล่าความลับ", "มีความลับซ่อนอยู่ในโลโก้... ลองแตะดูสิ", s => s.egg >= 1],
+  ["play1", "🎮", "เกมเมอร์หิวโหย", "เล่นเกมน้องกินดีหิวมาก", s => s.plays >= 1],
+  ["play500", "🤰", "จอมตะกละ", "ทำคะแนนเกมได้ 500 ขึ้นไป", s => s.best >= 500]
 ];
 
 // ภารกิจรายวัน [คีย์, อีโมจิ, ข้อความ, จำนวน, ไปทำที่]
@@ -35,7 +37,7 @@ function gameStats() {
   const got = GAME.got.filter(id => BADGES.some(b => b[0] == id)).length;
   const s = {
     likes, revs: rv, seen: seenShops.length, spins: GAME.spins, fortunes: GAME.fortunes, chats: GAME.chats,
-    egg: GAME.egg, night: GAME.night, early: GAME.early, got,
+    egg: GAME.egg, night: GAME.night, early: GAME.early, plays: GAME.plays || 0, best: GAME.best || 0, got,
     cats: new Set(seenShops.map(x => x.cat)).size, catsAll: new Set(SHOPS.map(x => x.cat).filter(k => CATS[k])).size
   };
   s.xp = likes * 10 + rv * 40 + s.seen * 4 + s.spins * 3 + s.fortunes * 5 + s.chats * 2 + got * 30 + (GAME.bonus || 0);

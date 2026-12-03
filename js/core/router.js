@@ -3,6 +3,7 @@
 //   #/explore?cat=..  ค้นหาร้าน
 //   #/shop/3          หน้าร้าน
 //   #/random          สุ่มร้าน
+//   #/play            เกมน้องกินดีหิวมาก
 //   #/news  #/videos  ข่าว / คลิป
 //   #/me  #/login     โปรไฟล์ / เข้าสู่ระบบ
 
@@ -15,6 +16,7 @@ const ROUTES = {
   explore: [() => explorePage(), "ค้นหาร้าน"],
   shop: [() => shopPage(ROUTE.id), "ร้าน"],
   random: [() => randomPage(), "สุ่มร้าน"],
+  play: [() => playPage(), "เกมน้องกินดีหิวมาก"],
   news: [() => ROUTE.id != null ? newsDetail(ROUTE.id) : newsPage(), "ข่าวสาร"],
   videos: [() => videosPage(), "พาไปกิน"],
   me: [() => mePage(), "โปรไฟล์"],
@@ -62,6 +64,7 @@ function renderView() {
 function refresh() {
   if (!$("#view")) return;
   if (ROUTE.name == "random" && RD.spinning) return; // อย่าวาดทับตอนกำลังหมุน
+  if (ROUTE.name == "play") return; // หน้าเกมจัดการหน้าจอเอง
   const keep = {}, a = document.activeElement, y = scrollY;
   $$("#view input[id], #view textarea[id], #view select[id]").forEach(e => { if (e.type != "file") keep[e.id] = e.type == "checkbox" ? e.checked : e.value });
   const focus = a && a.id && keep[a.id] !== undefined ? [a.id, a.selectionStart, a.selectionEnd] : null;

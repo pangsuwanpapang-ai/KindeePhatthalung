@@ -71,3 +71,12 @@ footer#foot .fcontact .btn{color:#fff}
 @media(max-width:420px){.theme-sw{padding-right:9px;gap:6px}.theme-sw .lbl .w{display:none}.theme-sw .track{width:46px;height:28px}.theme-sw .knob{width:22px;height:22px}.theme-sw.dark .knob{transform:translateX(18px)}}
 html.theming body,html.theming body *{transition:background-color .45s,color .45s,border-color .45s,fill .45s!important}
 html.theming .theme-sw *{transition:transform .45s cubic-bezier(.4,1.6,.5,1),background .4s,left .4s,right .4s,color .4s!important}
+
+/* ไฟวิ่งรอบขอบปุ่มเปลี่ยนธีมและปุ่มโปรไฟล์ (สีรุ้งหมุน + เรืองแสง) */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes edgeSpin{to{--ang:360deg}}
+.theme-sw,.topbar .me-btn{position:relative;border:2px solid #0000;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),#ff5d8f,#ffb546,#ffe27a,#7ed3b2,#5cc8e8,#b28dff,#ff5d8f) border-box;animation:edgeSpin 3.5s linear infinite}
+.theme-sw::after,.topbar .me-btn::after{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:inherit;background:conic-gradient(from var(--ang),#ff5d8f,#ffb546,#ffe27a,#7ed3b2,#5cc8e8,#b28dff,#ff5d8f);filter:blur(9px);opacity:.55;animation:edgeSpin 3.5s linear infinite,edgePulse 2.4s ease-in-out infinite;pointer-events:none}
+.topbar .me-btn::after{animation-delay:-1.7s,-1.2s}
+.theme-sw:hover::after,.topbar .me-btn:hover::after{opacity:.9;inset:-6px}
+@keyframes edgePulse{50%{opacity:.25}}

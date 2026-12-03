@@ -43,7 +43,7 @@ const emptyState = (em, t, extra = "") => `<div class="empty"><span class="em">$
 const secHead = (title, more, moreLink) => `<div class="sec"><h2>${title}</h2>${more ? `<a href="${moreLink}">${more} →</a>` : ""}</div>`;
 
 // ===== แถบบน / แถบล่าง / ท้ายเว็บ =====
-const NAV = [["", "หน้าแรก", "🏠"], ["explore", "ค้นหาร้าน", "🔍"], ["random", "สุ่มร้าน", "🎲"], ["news", "ข่าวสาร", "📰"], ["videos", "พาไปกิน", "🎬"]];
+const NAV = [["", "หน้าแรก", "🏠"], ["explore", "ค้นหาร้าน", "🔍"], ["random", "สุ่มร้าน", "🎲"], ["play", "เกม", "🎮"], ["news", "ข่าวสาร", "📰"], ["videos", "พาไปกิน", "🎬"]];
 
 function meButton() {
   if (MEMBER_ON && !AUTH_READY) return `<span class="skel" style="width:36px;height:36px;border-radius:50%"></span>`;
