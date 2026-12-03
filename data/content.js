@@ -186,7 +186,7 @@ window.SITE = {
     {
       "id": 10,
       "name": "XOXO",
-      "cat": null,
+      "cat": "cafe",
       "sub": "ร้านสเต็ก บิงซู",
       "addr": "J39J+J6 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
       "loc": null,
@@ -336,6 +336,77 @@ window.SITE = {
         {
           "src": "images/shops/shop11g-1796306673429.jpg",
           "kind": "vibe",
+          "cap": ""
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "อาชา Asha คาเฟ่ พัทลุง",
+      "cat": "cafe",
+      "sub": "ของคาว และ หวานจบในที่เดียว",
+      "addr": "J39J+J6 เทศบาลเมืองพัทลุง ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง 93000",
+      "loc": null,
+      "tel": "วันจันทร์–เสาร์ เวลา 07:30–17:00 น. (ปิดวันอาทิตย์",
+      "hours": "วันจันทร์–เสาร์ เวลา 07:30–17:00 น. (ปิดวันอาทิตย์)",
+      "price": "ตำ่กว่า 100 บาท",
+      "pmax": 200,
+      "desc": "ร้านนั่งสบาย บรรยากาศดี เจ้าของร้านเป็นกันเอง ราคาสบายกระเป๋า",
+      "img": "images/shops/shop12-1796307302399.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop12g-1796307347263.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop12g-1796307387388.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop12g-1796307403202.jpg",
+          "kind": "food",
+          "cap": "ราคา 50 บาท"
+        },
+        {
+          "src": "images/shops/shop12g-1796307412218.jpg",
+          "kind": "food",
+          "cap": "ราคา 45 บาท"
+        },
+        {
+          "src": "images/shops/shop12g-1796307419927.jpg",
+          "kind": "food",
+          "cap": "ราคาตามป้าย"
+        },
+        {
+          "src": "images/shops/shop12g-1796307428388.jpg",
+          "kind": "vibe",
+          "cap": "น่านั่ง"
+        },
+        {
+          "src": "images/shops/shop12g-1796307433630.jpg",
+          "kind": "vibe",
+          "cap": "มุมถ่ายรูปเยอะ"
+        },
+        {
+          "src": "images/shops/shop12g-1796307441559.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop12g-1796307447969.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop12g-1796307470509.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop12g-1796307501030.jpg",
+          "kind": "food",
           "cap": ""
         }
       ]
