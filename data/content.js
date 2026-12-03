@@ -410,6 +410,82 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 13,
+      "name": "Hometown.plg (โฮมทาวน์พัทลุง)",
+      "cat": "cafe",
+      "sub": "เมนูอาหารและของกินเล่น • ปิ้งย่างหมาล่า และบาร์บีคิว • เบอร์เกอร์ และพิซซ่า • ของทานเล่น / จานเล็ก เช่น เฟรนช์ฟรายส์ และเมนูยำ เครื่องดื่มและขนม • กาแฟและเครื่องดื่มต่าง ๆ เช่น อเมริกาโน คาปูชิโน Dark Brewcamp โกโก้มินท์ โฮจิฉะลาเต้ ชา มัทฉะ น้ำผลไม้สด และ Butter beer • เบียร์และเครื่องดื่มแอลกอฮอล์ (สำหรับสายนั่งชิลช่วงเย็น–ค่ำ) • ของหวาน / เบเกอรี่",
+      "addr": "J3FH+FG ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0928736546",
+      "hours": "ทุกวัน13:00–22:00 น.",
+      "price": "(ช่วงราคาเครื่องดื่มทั่วไปราว 60–150 บาท)",
+      "pmax": 189,
+      "desc": "ฟีลเหมือนมานั่งชิลกลางธรรมชาติ เหมาะกับการมานั่งพักผ่อน พูดคุยกับเพื่อน หรือถ่ายรูปสวย ๆ 📸 เหมือนแคมป์เอาท์แต่มีเครื่องดื่มและอาหาร",
+      "img": "images/shops/shop13-1796309106496.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop13g-1796309111947.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309116459.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309119832.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309123122.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309126744.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309130251.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309133350.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309136189.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309139431.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309335054.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309339380.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop13g-1796309342139.jpg",
+          "kind": "other",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
