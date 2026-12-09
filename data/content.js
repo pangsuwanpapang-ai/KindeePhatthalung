@@ -1053,6 +1053,77 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 21,
+      "name": "ร้านครัวแม่",
+      "cat": "general",
+      "sub": "• อาหารใต้และกับข้าว : อาหารจานเดียวและของว่าง:",
+      "addr": "J39J+F8 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "074611560",
+      "hours": "• วันจันทร์–เสาร์ 09:30–21:00 น. (ปิดวันอาทิตย์) • โทรศัพท์: 074-611-560",
+      "price": "เริ่มต้น 50 บาท",
+      "pmax": 200,
+      "desc": "เป็นร้านอาหารเก่าแก่สไตล์ไทย-ใต้-จีน บรรยากาศสบายๆ เหมาะทั้งมื้อกลางวัน มื้อเย็น และครอบครัว.\n*อาจหาที่จอดยาก",
+      "img": "images/shops/shop21-1796795442606.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop21g-1796795396998.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795401062.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795405240.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795409205.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795412229.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795415369.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795418240.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795421469.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795424004.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795428998.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop21g-1796795434571.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
