@@ -80,15 +80,82 @@ window.SITE = {
     {
       "id": 4,
       "name": "ลานนา วอเตอร์ไซด์ พัทลุง",
-      "cat": null,
-      "sub": " Wi-Fi ฟรี  ที่จอดรถฟรี  สระว่ายน้ำกลางแจ้ง  ร้านอาหาร",
+      "cat": "cafe",
+      "sub": "Wi-Fi ฟรี · ที่จอดรถฟรี · สระว่ายน้ำกลางแจ้ง · ร้านอาหาร",
       "addr": "J36V+X4J Unnamed Road ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง 93000",
       "tel": "0840623334",
-      "hours": "วันพุธ 10:00–0:00  วันพฤหัสบดี 10:00–0:00  วันศุกร์ 10:00–0:00",
-      "price": null,
-      "pmax": null,
-      "desc": null,
-      "img": "images/shops/shop4-1796198337113.jpg"
+      "hours": "วันพุธ 10:00–0:00 · วันพฤหัสบดี 10:00–0:00 · วันศุกร์ 10:00–0:00",
+      "price": "ขั้นตำ่ 75 บาท",
+      "pmax": 450,
+      "desc": "1. บริการห้องจัดเลี้ยงและห้อง VIP คาราโอเกะ\n2. ดนตรีสดและกิจกรรมยามค่ำคืน\n3. ที่พักและกิจกรรมออกกำลังกาย/บริการสระว่ายนำ้",
+      "img": "images/shops/shop4-1796198337113.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop4g-1796796565997.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796570408.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796574432.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796579038.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796584490.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796589348.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796592647.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796595507.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796598651.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796602036.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796606029.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796608581.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop4g-1796796611351.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     },
     {
       "id": 5,
