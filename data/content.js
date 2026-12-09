@@ -537,6 +537,143 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 15,
+      "name": "ฉีเชี้ยว",
+      "cat": "general",
+      "sub": "อาหารจีนอาหารไทย",
+      "addr": "J338+H8 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "074880799",
+      "hours": "ทุกวัน11:00 - 20:00",
+      "price": "251",
+      "pmax": 500,
+      "desc": "ภัตตาคารจีนในโรงแรมดุสิตพัทลุง อาหารอร่อย เบเกอรี่เลิศ บรรยากาศดี\nเหมาะกับ\n12% ของรีวิวบอกว่าร้านนี้เหมาะกับ คุยธุรกิจ\n12% ของรีวิวบอกว่าร้านนี้เหมาะกับ ครอบครัวหรือเด็ก\n6% ของรีวิวบอกว่าร้านนี้เหมาะกับ เพื่อนฝูง",
+      "img": "images/shops/shop15-1796788154653.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop15g-1796788700890.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788704784.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788709859.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788734361.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788738870.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788742579.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788746216.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788755406.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788759501.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788763525.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop15g-1796788767269.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "ซูโม่ชาบู",
+      "cat": null,
+      "sub": "บุฟเฟต์ ปิ้งย่าง เตาถ่านและชาบู",
+      "addr": "J3C9+P4 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0972978508",
+      "hours": ":ทุกวัน 10:30–21:30",
+      "price": "บุฟเฟต์หลายระดับราคา (เช่น 199 บาท และ 299 บาท ตามช่วงโปรโมชัน/แพ็กเกจ)",
+      "pmax": 299,
+      "desc": "ร้านบุฟเฟต์ชาบูในเขตเทศบาลเมืองพัทลุงชาบู\nสไตล์ญี่ปุ่นที่ตกแต่งร้านได้บรรยากาศเหมือนไปนั่งกินชาบูที่ประเทศญี่ปุ่น",
+      "img": "images/shops/shop16-1796790146283.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop16g-1796790151300.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790158771.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790162446.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790165485.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790168340.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790174506.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790177489.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790326595.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop16g-1796790424369.jpg",
+          "kind": "other",
+          "cap": "ไอศกรีม ตักฟรีไม่อั้น"
+        },
+        {
+          "src": "images/shops/shop16g-1796790427115.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
