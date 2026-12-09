@@ -1255,6 +1255,183 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 24,
+      "name": "ก๋วยเตี๋ยวท่าเรือ ใต้ต้นหูกวาง",
+      "cat": "noodle",
+      "sub": "ก๋วยเตี๋ยวและอาหารจานเดียวสไตล์ท้องถิ่น",
+      "addr": "J3CP+2M ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0842521239",
+      "hours": "เปิดทุกวัน เวลา 08:00 – 16:00 น.",
+      "price": "50 บาท",
+      "pmax": 70,
+      "desc": "รสชาติก๋วยเตี๋ยวต้มยำสูตรโบราณที่เปิดขายมานานกว่า 60 ปี (รุ่นที่ 3) เสิร์ฟคู่กับมะนาวสดผ่าซีกให้บีบปรุงเอง และบรรยากาศร่มรื่นใต้ต้นหูกวางใหญ่ริมทางรถไฟ",
+      "img": "images/shops/shop24-1796802070807.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop24g-1796801492236.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801497632.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801502585.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801506442.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801511502.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801516835.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801521976.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801527883.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801534047.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801537921.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801542453.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801545813.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801551478.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801554771.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop24g-1796801557987.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "ก๋วยเตี๋ยวเรือโกสองหน้าวัดนางลาด",
+      "cat": "noodle",
+      "sub": "ก๋วยเตี๋ยวเรือ ของทานเล่นและเครื่องเคียงและเครื่องดื่ม",
+      "addr": "J385+VG ตำบล เขาเจียก อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0640401540",
+      "hours": "จันทร์–เสาร์ เวลา 09:00–16:00 น. (หยุดทุกวันอาทิตย์)",
+      "price": "ตำ่กว่า100บาท",
+      "pmax": 70,
+      "desc": "ปริมาณที่ให้เยอะเกินราคาและการแยกหม้อหมู-เนื้ออย่างชัดเจน\nการบริการช่วงคนเยอะ. ในช่วงพักเที่ยงหรือวันที่ลูกค้าแน่น อาจมีการเก็บโต๊ะช้าหรือผักสดเติมไม่ทันบ้างตามจังหวะเวลาที่ร้านยุ่ง",
+      "img": "images/shops/shop25-1796801030122.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop25g-1796800974313.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796800978349.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796800982279.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796800986151.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796800989642.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796800993598.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796800997956.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796801002012.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796801005539.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796801009402.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796801014244.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796801017050.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796801019801.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop25g-1796801022264.jpg",
+          "kind": "other",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
