@@ -1191,6 +1191,72 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 22,
+      "name": "ก๋วยเตี๋ยวไม้ฟืนเจ๊วรรณ เขาแดง",
+      "cat": "noodle",
+      "sub": "ก๋วยเตี๋ยว ของทานเล่นและเครื่องเคียง ของหวานและเครื่องดื่ม",
+      "addr": "J3RR+F5 ตำบล พญาขัน อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0822518492",
+      "hours": "ทุกวัน 09:30 – 15:00 น.",
+      "price": "เริ่มต้น 10 บาท",
+      "pmax": 50,
+      "desc": "การปรุงอาหารด้วยเตาไม้ฟืนแบบดั้งเดิม ที่ให้กลิ่นหอมเป็นเอกลักษณ์ รสชาติคลาสสิก และให้ปริมาณเยอะคุ้มค่า",
+      "img": "images/shops/shop22-1796796998749.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop22g-1796796955745.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796960525.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796965689.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796968671.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796972647.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796976694.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796980949.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796983691.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796986372.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop22g-1796796989349.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
