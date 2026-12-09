@@ -612,7 +612,7 @@ window.SITE = {
     {
       "id": 16,
       "name": "ซูโม่ชาบู",
-      "cat": null,
+      "cat": "shabu",
       "sub": "บุฟเฟต์ ปิ้งย่าง เตาถ่านและชาบู",
       "addr": "J3C9+P4 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
       "loc": null,
@@ -955,6 +955,102 @@ window.SITE = {
           "src": "images/shops/shop19g-1796793409099.jpg",
           "kind": "vibe",
           "cap": "วิวหน้าเขาอกทะลุ"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "พุงปลิ้นบุฟเฟ่ต์&หมูกระทะ ทะเลเผา",
+      "cat": "shabu",
+      "sub": "ร้านบุฟเฟ่ต์ / ร้านหมูกระทะ / ร้านอาหารทะเล (ทะเลเผา)",
+      "addr": "J345+VR ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0872938878",
+      "hours": "เปิดทุกวัน 12:00 – 22:00 น.",
+      "price": "ขั้นตำ่199",
+      "pmax": 400,
+      "desc": "• ซีฟู้ดสด. เด่นเรื่องกุ้งเผาและอาหารทะเลสดใหม่\n• หมูและน้ำจิ้ม. หมูหมักหลากหลาย น้ำจิ้มรสเด็ด\n• ของหวานและเครื่องดื่ม. มีขนมหวานและเมนูชาให้เลือกเยอะ\n• คุ้มราคา. มีหลายแพ็กเกจให้เลือกตามงบ (ประมาณ 200–400 บาท) และมีลานจอดรถฟรีสะดวกสบาย",
+      "img": "images/shops/shop20-1796795088899.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop20g-1796794996372.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796794998825.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795001832.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795004904.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795008304.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795012461.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795014906.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795018527.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795162680.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795263666.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795268350.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795275652.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795278191.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795280891.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795284452.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop20g-1796795288478.jpg",
+          "kind": "other",
+          "cap": ""
         }
       ]
     }
