@@ -36,11 +36,19 @@ function reviewsBlock(s) {
   if (!MEMBER_ON) return `<div class="box center"><div style="font-size:2rem">⭐</div><b>ระบบรีวิวกำลังจะเปิด</b><div class="mut">เร็ว ๆ นี้สมาชิกจะรีวิวและให้คะแนนร้านได้</div></div>`;
   const rv = shopRevs(s.id), n = rv.length, a = avg(s.id);
   const dist = [5, 4, 3, 2, 1].map(k => [k, rv.filter(r => r.s == k).length]);
-  return `<div class="box"><h2 style="font-size:1.1rem;margin-bottom:10px">รีวิว (${n})</h2>
+  return `<div class="box" id="reviews"><h2 style="font-size:1.1rem;margin-bottom:10px">รีวิว (${n})</h2>
 ${!REVS_READY ? `<div class="skel" style="height:80px"></div>` : n ? `<div class="rsum"><div class="center"><div class="big">${a.toFixed(1)}</div><div class="stars">${"★".repeat(Math.round(a))}${"☆".repeat(5 - Math.round(a))}</div><div class="mut">${n} รีวิว</div></div>
 <div class="bars">${dist.map(([k, c]) => `<div class="bar"><span>${k}</span><i><b style="width:${n ? c / n * 100 : 0}%"></b></i><span>${c}</span></div>`).join("")}</div></div>` : ""}
 ${reviewForm(s)}
 <div style="margin-top:8px">${rv.map(r => `<div class="rv">${avatar(r.av, 38)}<div class="grow"><div class="row between"><b>${esc(r.u)}</b><span class="mut" style="font-size:.8rem">${ago(r.d)}</span></div><div class="stars" style="font-size:.85rem">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><div class="t">${esc(r.t)}</div>${revPhotosHTML(s.id, r.uid)}${user && r.uid == user.uid ? `<div class="row" style="margin-top:6px"><label class="btn alt sm">📷 ${myPhotos(s.id).length ? "เปลี่ยนรูป" : "เพิ่มรูป"}<input type="file" accept="image/*" multiple hidden onchange="addPhotosToMyReview(${s.id},this.files);this.value=''"></label><button class="btn alt sm" onclick="removeReview(${s.id})">🗑️ ลบรีวิวของฉัน</button></div>` : ""}</div></div>`).join("") || (REVS_READY ? `<div class="mut center" style="padding:10px">ยังไม่มีรีวิว มาเป็นคนแรกกัน!</div>` : "")}</div></div>`;
+}
+
+// ปุ่มชวนแนบรูป: ยังไม่ล็อกอิน = ไปล็อกอิน, มีฟอร์มรีวิว = เลื่อนไปพิมพ์, รีวิวแล้ว = เลื่อนไปที่รีวิว (มีปุ่มเพิ่มรูป)
+function gotoReview(sid) {
+  if (AUTH_READY && !user) return needLogin("shop/" + sid);
+  const t = $("#rvt"), box = $("#reviews");
+  (t || box)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (t) setTimeout(() => t.focus({ preventScroll: true }), 450);
 }
 
 function reviewForm(s) {
@@ -96,7 +104,7 @@ function galleryBlock(s) {
   const max = 8, more = GAL.list.length - max;
 
   const menu = GAL.food.length ? `${secHead("🍽️ เมนูแนะนำ")}<div class="hscroll dishes">${GAL.food.map((p, i) => `<button class="dish" onclick="openLightbox(GAL.food,${i})"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap)}"><span>${esc(p.cap)}</span></button>`).join("")}</div>` : "";
-  if (!all.length) return menu + (PHOTOS[s.id] === null ? `<div class="skel" style="height:120px;margin-top:16px"></div>` : MEMBER_ON ? `<div class="gal-empty">📸 ยังไม่มีรูปของร้านนี้ <span class="mut">ไปกินมาแล้ว? รีวิวพร้อมแนบรูปได้เลย</span></div>` : "");
+  if (!all.length) return menu + (PHOTOS[s.id] === null ? `<div class="skel" style="height:120px;margin-top:16px"></div>` : MEMBER_ON ? `<div class="gal-empty"><span class="ge-fr" aria-hidden="true"><i>🍜</i><i>🌿</i><i>✨</i></span><div class="grow"><b>เป็นคนแรกที่แชร์รูปร้านนี้!</b><span class="mut">ถ่ายเมนูเด็ดหรือมุมโปรด แนบมากับรีวิว ช่วยเพื่อนนักชิมตัดสินใจง่ายขึ้น</span></div><button class="btn sm" onclick="gotoReview(${s.id})">📷 รีวิว + แนบรูป</button></div>` : "");
 
   return menu + `<div class="gal-head"><span class="stk n${Math.min(3, all.length)}" aria-hidden="true">${all.slice(0, 3).reverse().map(p => `<img src="${esc(p.src)}" alt="">`).join("")}</span><div><h2>รูปภาพเพิ่มเติม <span class="mut" style="font-size:.9rem">(${all.length})</span></h2><small>Photo gallery</small></div></div>
 ${tabs.length > 1 ? `<div class="tabs gal-tabs">${tabs.map(([k, l, n]) => `<button class="${GAL.tab == k ? "on" : ""}" onclick="GAL.tab='${k}';refresh()">${l} <small>${n}</small></button>`).join("")}</div>` : ""}
