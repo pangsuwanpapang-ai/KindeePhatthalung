@@ -1257,6 +1257,72 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 23,
+      "name": "มีวัว by ก้านยาว",
+      "cat": "noodle",
+      "sub": "อาหารจานเดียวและก๋วยเตี๋ยว (เน้นมื้อเช้าและมื้อกลางวัน)",
+      "addr": "J34G+FJ ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0807762962",
+      "hours": "ทุกวัน 06.00 – 14.30 น.",
+      "price": "ขั้นตำ่ 50 บาท",
+      "pmax": 395,
+      "desc": "หลากหลายของเมนูเนื้อตุ๋นสูตรเข้มข้นที่หาทานยากอย่าง \"ข้าวขาวัว\" ควบคู่ไปกับเมนูหมูและไก่ที่ครบครันในร้านเดียว ทำให้ตอบโจทย์ทั้งสายเนื้อและคนที่ไม่ทานเนื้อวัว",
+      "img": "images/shops/shop23-1796797759278.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop23g-1796797620641.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797625289.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797631066.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797637100.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797643617.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797650538.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797659373.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797668869.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797673802.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797689725.jpg",
+          "kind": "other",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
