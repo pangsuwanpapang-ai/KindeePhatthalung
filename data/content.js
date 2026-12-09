@@ -52,32 +52,6 @@ window.SITE = {
       ]
     },
     {
-      "id": 2,
-      "name": "ARIN VEGAN อาหารเจ วีแกน อฤณ",
-      "cat": "general",
-      "sub": "อาหารเจ/วีแกน",
-      "addr": null,
-      "tel": null,
-      "hours": null,
-      "price": null,
-      "pmax": null,
-      "desc": null,
-      "img": null
-    },
-    {
-      "id": 3,
-      "name": "ไข่หมึกผัดกระเพรา",
-      "cat": "order",
-      "sub": "อาหารตามสั่ง",
-      "addr": null,
-      "tel": null,
-      "hours": null,
-      "price": null,
-      "pmax": null,
-      "desc": null,
-      "img": null
-    },
-    {
       "id": 4,
       "name": "ลานนา วอเตอร์ไซด์ พัทลุง",
       "cat": "cafe",
@@ -156,58 +130,6 @@ window.SITE = {
           "cap": ""
         }
       ]
-    },
-    {
-      "id": 5,
-      "name": "ก๋วยเตี๋ยวเรือพัทลุง",
-      "cat": "noodle",
-      "sub": "ก๋วยเตี๋ยวเรือ",
-      "addr": null,
-      "tel": null,
-      "hours": null,
-      "price": "ต่ำกว่า 100 บาท",
-      "pmax": 100,
-      "desc": "ก๋วยเตี๋ยวเรือสไตล์พัทลุง น้ำตกเข้มข้น เส้นเล็กเนื้อและเส้นหมี่หมู ชามเล็ก 20 บาท ชามใหญ่ 30 บาท (ราคาจากรีวิวปี 2021 อาจเปลี่ยนแล้ว)",
-      "img": null
-    },
-    {
-      "id": 6,
-      "name": "ก๋วยเตี๋ยว ไม่รู้จบ (Mai Roo Job)",
-      "cat": "noodle",
-      "sub": "ก๋วยเตี๋ยว/อาหารตามสั่ง",
-      "addr": "188 ม.8 เขาเจียก เมืองพัทลุง พัทลุง",
-      "tel": "0828854551",
-      "hours": null,
-      "price": null,
-      "pmax": null,
-      "desc": "ก๋วยเตี๋ยว อาหารตามสั่ง และเครื่องดื่ม/น้ำผลไม้",
-      "img": null
-    },
-    {
-      "id": 7,
-      "name": "ขวัญ ก๋วยเตี๋ยวน้ำ",
-      "cat": "noodle",
-      "sub": "ก๋วยเตี๋ยวน้ำ",
-      "addr": null,
-      "tel": null,
-      "hours": null,
-      "price": null,
-      "pmax": null,
-      "desc": null,
-      "img": null
-    },
-    {
-      "id": 8,
-      "name": "กระเพราไร้น้ำมัน",
-      "cat": "order",
-      "sub": "อาหารตามสั่ง",
-      "addr": null,
-      "tel": null,
-      "hours": null,
-      "price": null,
-      "pmax": null,
-      "desc": null,
-      "img": null
     },
     {
       "id": 9,
@@ -1320,6 +1242,16 @@ window.SITE = {
         {
           "src": "images/shops/shop23g-1796797689725.jpg",
           "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797910819.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop23g-1796797913035.jpg",
+          "kind": "food",
           "cap": ""
         }
       ]
