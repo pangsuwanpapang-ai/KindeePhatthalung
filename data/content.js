@@ -871,6 +871,92 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 19,
+      "name": "ฮีลใจหมูกระทะ & บุฟเฟ่ต์ พัทลุง",
+      "cat": "shabu",
+      "sub": "บุฟเฟ่ต์หมูกระทะและทะเลเผา",
+      "addr": "J3CR+88 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0823265394",
+      "hours": "วันอังคาร – วันอาทิตย์ เวลา 14.00 – 22.00 น. (ปิดทุกวันจันทร์)",
+      "price": "เริ่มต้น 199",
+      "pmax": 259,
+      "desc": "• ความคุ้มค่าและวัตถุดิบ. ไลน์อาหารสดมีให้เลือกหลากหลาย ทั้งหมู เนื้อ และซีฟู้ด เช่น กุ้งแม่น้ำ ปลาหมึก รวมถึงของทานเล่นและน้ำจิ้มหลายรสชาติ\n• ที่จอดรถและที่นั่ง. ร้านมีพื้นที่กว้างขวาง รองรับลูกค้าเป็นกลุ่มและครอบครัวได้ดี มีที่จอดรถฟรี",
+      "img": "images/shops/shop19-1796793419282.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop19g-1796793273574.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793276532.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793280057.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793283782.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793287233.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793290662.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793293273.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793301519.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793305202.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793310938.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793401514.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793404066.jpg",
+          "kind": "other",
+          "cap": "นำ้จิ้มเด็ด"
+        },
+        {
+          "src": "images/shops/shop19g-1796793406603.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop19g-1796793409099.jpg",
+          "kind": "vibe",
+          "cap": "วิวหน้าเขาอกทะลุ"
+        }
+      ]
     }
   ],
   "catImg": {
