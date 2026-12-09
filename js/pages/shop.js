@@ -98,7 +98,7 @@ function galleryBlock(s) {
   const menu = GAL.food.length ? `${secHead("🍽️ เมนูแนะนำ")}<div class="hscroll dishes">${GAL.food.map((p, i) => `<button class="dish" onclick="openLightbox(GAL.food,${i})"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap)}"><span>${esc(p.cap)}</span></button>`).join("")}</div>` : "";
   if (!all.length) return menu + (PHOTOS[s.id] === null ? `<div class="skel" style="height:120px;margin-top:16px"></div>` : MEMBER_ON ? `<div class="gal-empty">📸 ยังไม่มีรูปของร้านนี้ <span class="mut">ไปกินมาแล้ว? รีวิวพร้อมแนบรูปได้เลย</span></div>` : "");
 
-  return menu + `<div class="gal-head"><span class="ic">🖼️</span><div><h2>รูปภาพเพิ่มเติม <span class="mut" style="font-size:.9rem">(${all.length})</span></h2><small>Photo gallery</small></div></div>
+  return menu + `<div class="gal-head"><span class="stk n${Math.min(3, all.length)}" aria-hidden="true">${all.slice(0, 3).reverse().map(p => `<img src="${esc(p.src)}" alt="">`).join("")}</span><div><h2>รูปภาพเพิ่มเติม <span class="mut" style="font-size:.9rem">(${all.length})</span></h2><small>Photo gallery</small></div></div>
 ${tabs.length > 1 ? `<div class="tabs gal-tabs">${tabs.map(([k, l, n]) => `<button class="${GAL.tab == k ? "on" : ""}" onclick="GAL.tab='${k}';refresh()">${l} <small>${n}</small></button>`).join("")}</div>` : ""}
 <div class="gal">${GAL.list.slice(0, max).map((p, i) => `<button class="g" onclick="openLightbox(GAL.list,${i})" aria-label="ดูรูป ${esc(p.cap)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.cap)}">${p.named || p.kind == "rev" ? `<span class="cap">${esc(p.kind == "rev" ? "💬 รีวิว" : p.cap)}</span>` : ""}${i == max - 1 && more > 0 ? `<span class="more">+${more + 1}</span>` : ""}</button>`).join("")}</div>`;
 }
