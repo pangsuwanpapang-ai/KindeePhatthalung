@@ -674,6 +674,203 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 17,
+      "name": "Super Grill&Shabu",
+      "cat": "shabu",
+      "sub": "บุฟเฟต์ ปิ้งย่าง เตาถ่านและชาบู",
+      "addr": "J399+85 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0992419145",
+      "hours": "วันจันทร์ – วันอาทิตย์\t11:00 – 22:00 น.",
+      "price": "ขั้นตำ่ต่อคน 279. บาท",
+      "pmax": 599,
+      "desc": "บุฟเฟ่ต์ปิ้งย่างสไตล์เกาหลีและชาบู",
+      "img": "images/shops/shop17-1796790859005.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop17g-1796790865276.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790876327.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790880056.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790883943.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790887045.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790889822.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790894362.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790898018.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790903370.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790956512.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790961868.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790966860.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790972170.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790975528.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790980926.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790985843.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790990059.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790993188.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop17g-1796790996670.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Kenshin Shabu & Japanese Buffet",
+      "cat": "shabu",
+      "sub": "ร้านอาหารบุฟเฟต์แบบผสมผสาน",
+      "addr": "J3C9+57 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "0891300184",
+      "hours": "จันทร์–อาทิตย์ เวลา 11:00 – 21:00 น.",
+      "price": "เริ่มต้น289",
+      "pmax": 499,
+      "desc": "โดดเด่นด้วยแซลมอนซาชิมิ ซูชิหน้าต่าง ๆ เนื้อวัวออสเตรเลีย เนื้อหมูสไลซ์ กุ้งแม่น้ำ กุ้งดองซีอิ๊ว รวมถึงของทานเล่น เครื่องดื่มรีฟิล และไอศกรีม",
+      "img": "images/shops/shop18-1796792127172.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop18g-1796792130684.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792132991.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792135645.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792138022.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792141167.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792145873.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792148833.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792152677.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792158281.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792162241.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792313135.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792315534.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792317823.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop18g-1796792320290.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
