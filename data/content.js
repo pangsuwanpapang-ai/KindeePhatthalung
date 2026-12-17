@@ -136,7 +136,7 @@ window.SITE = {
       "name": "ระดา RADA",
       "cat": "general",
       "sub": null,
-      "addr": "ขณะนี้ ยังไม่มีหมุดพิกัดที่ตั้งของร้าน ระดา RADA (Rada Camp&Chill) ที่ระบุชัดเจนบน Google Maps ครับ ตามข้อมูลจาก TrueID Food และ เพจแนะนำร้านในพัทลุง ร้านตั้งอยู่ใน ย่านถนนบายพาส (ทางเลี่ยงเมืองพัทลุง) อำเภอเมืองพัทลุง จังหวัดพัทลุง แนะนำให้ตรวจสอบพิกัดปักหมุดล่าสุดหรือทักสอบถามเส้นทางจากทางร้านโดยตรงผ่านเพจ Facebook ของร้านก่อน404 ตำนาน ตำบล คูหาสวรรค์ เมือง พัทลุง 93000",
+      "addr": "ขณะนี้ ยังไม่มีหมุดพิกัดที่ตั้งของร้าน ระดา RADA",
       "loc": null,
       "tel": "-",
       "hours": "🌙 เปิด : ทุกวัน 16.00 - 00.00 น.",
@@ -1515,6 +1515,102 @@ window.SITE = {
         {
           "src": "images/shops/shop26g-1797481781285.jpg",
           "kind": "vibe",
+          "cap": ""
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "ร้านกล่องข้าว บ้านเฉาก๊วยพัทลุง",
+      "cat": "general",
+      "sub": "• อาหารจานเดียวและตามสั่ง • ของหวานและเครื่องดื่ม",
+      "addr": "J368+GG ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "083-655-0910",
+      "hours": "จันทร์ และพุธ–อาทิตย์ 10:30–19:30 น., อังคาร 10:30–20:00 น.",
+      "price": "เริ่มต้น 30 บาท",
+      "pmax": 89,
+      "desc": "ร้านอาหารตามสั่งห้องแอร์ราคาหลักสิบที่มีเมนูหลากหลายกว่า 100 รายการ และจบครบทั้งอาหารคาว ขนมหวาน และเครื่องดื่มในที่เดียว",
+      "img": "images/shops/shop27-1797483642861.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop27g-1797483536063.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483540702.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483544541.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483549183.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483554370.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483559887.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483563840.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483570711.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483575314.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483579113.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483583476.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483586925.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483590127.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483599070.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483603225.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop27g-1797483606880.jpg",
+          "kind": "other",
           "cap": ""
         }
       ]
