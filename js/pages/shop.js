@@ -24,6 +24,7 @@ ${galleryBlock(s)}
 ${s.desc ? `<div class="box"><h2 style="font-size:1.1rem;margin-bottom:6px">จุดเด่นของร้าน</h2>${esc(s.desc)}</div>` : ""}
 <div class="box"><h2 style="font-size:1.1rem;margin-bottom:10px">ข้อมูลร้าน</h2><div class="info">
 <span class="i">📍</span><span>${esc(s.addr || NA)}</span>
+${s.near && pinned(s) ? `<span class="i">🚩</span><span>${esc(s.near)}</span>` : ""}
 <span class="i">🕒</span><span>${esc(s.hours || NA)}</span>
 <span class="i">💰</span><span>${esc(s.price || NA)}</span>
 <span class="i">📞</span><span>${s.tel ? `<a href="tel:${esc(s.tel)}">${esc(s.tel.replace(/^(\d{3})(\d{3})(\d+)$/, "$1-$2-$3"))}</a>` : NA}</span></div>

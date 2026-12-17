@@ -13,9 +13,17 @@ function mapBlock(p, tel) {
 <div class="row between" style="margin-top:8px"><span class="mut" style="font-size:.85rem">✅ ปักหมุดตำแหน่งจริงแล้ว</span><a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 นำทางไปที่นี่</a></div>`;
   if (mapLink(p)) return `<div class="nomap ok"><span class="nm-ic">📍</span><b>มีหมุดบน Google Maps แล้ว</b><span class="mut">แตะปุ่มด้านล่างเพื่อเปิดหมุดและนำทางได้เลย</span>
 <div class="row" style="justify-content:center"><a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 เปิดหมุดใน Google Maps</a>${telBtn}</div></div>`;
-  return `<div class="nomap"><span class="nm-ic">🗺️</span><b>ยังไม่ได้ปักหมุดบนแผนที่</b>
-<span class="mut">ทีมงานกำลังตรวจตำแหน่งจริง เลยยังไม่แสดงแผนที่ กันหลงไปผิดที่ ระหว่างนี้แนะนำ${tel ? "โทรถามทางร้าน หรือ" : ""}ค้นชื่อใน Google Maps แล้วเทียบรูปหน้าร้านก่อนไปนะ</span>
+  // ยังไม่ปักหมุด: แสดง "การ์ดที่ตั้ง" (ที่อยู่ + จุดสังเกต) แทนแผนที่
+  if (p.addr || p.near) return `<div class="loccard"><div class="lc-row"><span class="lc-ic pin">📍</span><div class="grow"><small>ที่ตั้งร้าน</small><b>${esc(p.addr || (p.name || "") + " อ.เมืองพัทลุง")}</b></div></div>
+${p.near ? `<div class="lc-row near"><span class="lc-ic">🚩</span><div class="grow"><small>จุดสังเกต / วิธีไป</small><span>${esc(p.near)}</span></div></div>` : ""}
+<div class="row lc-btns"><button class="btn sm alt" onclick="copyAddr(this)" data-t="${esc([p.name, p.addr].filter(Boolean).join(" "))}">📋 คัดลอกที่อยู่</button><a class="btn sm alt" href="${esc(maps(p))}" target="_blank" rel="noopener">🔎 ค้นใน Google Maps</a>${telBtn}</div>
+<small class="lc-note">ยังไม่ได้ปักหมุดบนแผนที่ ใช้ที่อยู่${p.near ? "และจุดสังเกต" : ""}ด้านบนช่วยหาร้าน${tel ? " หรือโทรถามทางร้านได้เลย" : ""}</small></div>`;
+  return `<div class="nomap"><span class="nm-ic">🗺️</span><b>ยังไม่มีข้อมูลที่ตั้ง</b>
+<span class="mut">${tel ? "โทรถามทางร้านได้เลย หรือ" : ""}ค้นชื่อร้านใน Google Maps แล้วเทียบรูปหน้าร้านก่อนไปนะ</span>
 <div class="row" style="justify-content:center">${telBtn}<a class="btn sm ghost" href="${esc(maps(p))}" target="_blank" rel="noopener">🔎 ค้นชื่อใน Google Maps</a></div></div>`;
+}
+function copyAddr(b) {
+  navigator.clipboard.writeText(b.dataset.t).then(() => toast("📋 คัดลอกที่อยู่แล้ว เอาไปวางในแอปแผนที่หรือส่งให้เพื่อนได้เลย"), () => toast(b.dataset.t));
 }
 
 function heartBtn(id) {

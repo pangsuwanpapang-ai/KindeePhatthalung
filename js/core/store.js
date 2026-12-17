@@ -12,7 +12,7 @@ const PLAY    = { wheel: "", fortune: "", tint: "mid", ...(CONTENT.play || {}) }
 const playBg = k => PLAY[k] ? [` has-img tint-${esc(PLAY.tint)}`, `<div class="pbg" style="background-image:url('${esc(PLAY[k])}')"></div>`] : ["", ""];
 
 // ทำความสะอาดข้อความของร้าน และเตรียมแกลเลอรี
-SHOPS.forEach(s => { ["name", "sub", "addr", "hours", "price", "desc"].forEach(k => s[k] = cleanTxt(s[k])); s.gallery = (s.gallery || []).filter(g => g && g.src) });
+SHOPS.forEach(s => { ["name", "sub", "addr", "near", "hours", "price", "desc"].forEach(k => s[k] = cleanTxt(s[k])); if (!/\d{3}/.test(s.tel || "")) s.tel = null; /* เบอร์ "-" หรือไม่มีตัวเลข = ไม่มีเบอร์ */ s.gallery = (s.gallery || []).filter(g => g && g.src) });
 
 const shopById = id => SHOPS.find(s => s.id == id);
 const shopImg = s => s && s.img || null;

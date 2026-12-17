@@ -483,6 +483,19 @@
 .nomap .mut{font-size:.86rem;max-width:380px}
 .nomap .row{margin-top:6px;gap:8px;flex-wrap:wrap}
 .nomap.ok{border-style:solid;border-color:#3cbfa055;background:#3cbfa012}
+/* การ์ดที่ตั้ง (ร้านที่ยังไม่ปักหมุด): ที่อยู่ตัวใหญ่ + จุดสังเกต */
+.loccard{margin-top:12px;padding:14px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 60%);display:flex;flex-direction:column;gap:10px}
+.lc-row{display:flex;gap:12px;align-items:flex-start}
+.lc-row small{display:block;color:var(--mut);font:600 .78rem Prompt,sans-serif;letter-spacing:.2px}
+.lc-row b{display:block;font:700 1.05rem/1.45 Prompt,sans-serif;word-break:break-word}
+.lc-row.near{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#ffb546 12%,var(--card));border:1px dashed #ffb54677}
+.lc-row.near span:not(.lc-ic){line-height:1.5}
+.lc-ic{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:1.25rem;background:var(--bg2)}
+.lc-ic.pin{background:linear-gradient(135deg,#ff5d8f,#ffb546);box-shadow:0 4px 12px #ff5d8f44;animation:nmBob 2.4s ease-in-out infinite}
+.lc-row.near .lc-ic{width:30px;height:30px;background:none;font-size:1.15rem}
+.lc-btns{gap:8px;flex-wrap:wrap}
+.lc-note{color:var(--mut);font-size:.8rem}
+@media(prefers-reduced-motion:reduce){.lc-ic.pin{animation:none}}
 @keyframes nmBob{50%{transform:translateY(-4px) rotate(-6deg)}}
 
 /* ===== บัตรนักชิม ===== */

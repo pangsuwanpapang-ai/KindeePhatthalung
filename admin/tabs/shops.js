@@ -5,7 +5,9 @@ let SHOP_EDIT = null; // {orig: ร้านเดิม หรือ null ถ�
 const SHOP_FIELDS = [
   ["name", "ชื่อร้าน *"],
   ["sub", "ประเภทย่อย เช่น ก๋วยเตี๋ยวเรือ"],
-  ["addr", "ที่อยู่"],
+  ["addr", "ที่อยู่ (ใส่ที่อยู่จริงเท่านั้น ถ้ามี Plus Code เช่น J39J+J6 ใส่ไว้หน้าที่อยู่ = ปักหมุดตรงจุด)"],
+  ["loc", "📍 ลิงก์ Google Maps หรือพิกัด (ไม่บังคับ: ใส่แล้วหน้าเว็บแสดงแผนที่)"],
+  ["near", "🚩 จุดสังเกต / วิธีไป (สำคัญมากถ้ายังไม่ปักหมุด) เช่น ติดถนนบายพาส ขาเข้าเมือง ตรงข้ามปั๊ม ปตท."],
   ["tel", "เบอร์โทร"],
   ["hours", "เวลาเปิด-ปิด เช่น 08:00-16:00 (หยุดวันจันทร์)"],
   ["price", "ช่วงราคา เช่น ต่ำกว่า 100 บาท"]
@@ -24,7 +26,7 @@ function shopForm() {
   return `<h2>${SHOP_EDIT.orig ? "แก้ไขร้าน" : "เพิ่มร้านใหม่"}</h2><div class="box">
 ${imgField(d.img, "shopPickImg", "shopRemoveImg()", "รูปปก")}
 ${galleryEditor(d)}
-${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="${esc(d[k])}" ${k == "loc" ? `placeholder="วางลิงก์จาก Google Maps หรือพิกัด เช่น 7.6166, 100.0740" onchange="mapPrev(this.closest('.box'))"` : ""}></label>${k == "loc" ? mapHelp() : ""}`).join("")}
+${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="${esc(d[k])}" ${k == "loc" ? `placeholder="วางลิงก์จาก Google Maps หรือพิกัด เช่น 7.6166, 100.0740" onchange="mapPrev(this.closest('.box'))"` : k == "addr" ? `oninput="addrWarn(this)"` : ""}></label>${k == "addr" ? `<div class="warn addrwarn" ${addrOdd(d.addr) ? "" : "hidden"}>⚠️ ช่องนี้ดูเหมือนข้อความอธิบาย ไม่ใช่ที่อยู่ หน้าเว็บจะแสดงข้อความนี้ทั้งหมดให้ลูกค้าเห็น ใส่แค่ที่อยู่ (เช่น 404 ถ.... ต.คูหาสวรรค์ อ.เมืองพัทลุง) แล้วย้ายคำอธิบายทางไปไว้ช่อง "จุดสังเกต"</div>` : ""}${k == "loc" ? mapHelp() : ""}`).join("")}
 <label class="lb">หมวดหมู่<select id="sf_cat"><option value="">ยังไม่จัดหมวด</option>${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${d.cat == k ? "selected" : ""}>${c[0]} ${c[1]}</option>`).join("")}</select></label>
 <label class="lb">ราคาสูงสุดต่อคน (ตัวเลข ใช้กับตัวกรองงบ)<input id="sf_pmax" type="number" min="0" value="${d.pmax || ""}"></label>
 <label class="lb">จุดเด่นของร้าน<textarea id="sf_desc" rows="3">${esc(d.desc)}</textarea></label>
@@ -40,9 +42,13 @@ function shopRead() {
   const pm = +($("#sf_pmax") || {}).value; d.pmax = pm > 0 ? pm : null;
 }
 
+// ที่อยู่ที่ดูเป็นประโยคอธิบาย (เช่น ก๊อปคำตอบมาจากแชตบอท) ไม่ใช่ที่อยู่จริง
+const addrOdd = a => !!a && (a.length > 140 || /ยังไม่มี|ไม่พบ|ครับ|ค่ะ|แนะนำให้|ตรวจสอบ|ข้อมูลจาก/.test(a));
+function addrWarn(el) { const w = el.closest(".box").querySelector(".addrwarn"); if (w) w.hidden = !addrOdd(el.value.trim()) }
+
 function shopNew() {
   const id = Math.max(0, ...SITE.shops.map(s => s.id)) + 1;
-  SHOP_EDIT = { orig: null, d: { id, name: "", cat: null, sub: null, addr: null, loc: null, tel: null, hours: null, price: null, pmax: null, desc: null, img: null, gallery: [] } };
+  SHOP_EDIT = { orig: null, d: { id, name: "", cat: null, sub: null, addr: null, loc: null, near: null, tel: null, hours: null, price: null, pmax: null, desc: null, img: null, gallery: [] } };
   render();
 }
 
