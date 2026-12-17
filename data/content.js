@@ -1432,6 +1432,92 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 26,
+      "name": "ร้านยายกะตา พัทลุง",
+      "cat": "general",
+      "sub": "ร้านอาหารตามสั่ง ก๋วยเตี๋ยว และอาหารอีสาน",
+      "addr": "J24X+QF ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": null,
+      "tel": "095-438-0468",
+      "hours": "วันจันทร์ – วันเสาร์ เวลา 08:30 – 17:00 น.",
+      "price": "ขั้นต่ำ 60 บาท",
+      "pmax": 100,
+      "desc": "ความหลากหลายของเมนูที่รวมทั้งอาหารตามสั่ง ก๋วยเตี๋ยว ส้มตำ และเครื่องดื่มคาเฟ่ไว้ในที่เดียว ในราคาที่เข้าถึงง่ายและคุ้มค่า",
+      "img": "images/shops/shop26-1797482657750.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop26g-1797481648372.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481653000.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481661390.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481665486.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481669615.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481674572.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481678833.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481681884.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481684879.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481688311.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481770116.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481773414.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481777554.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop26g-1797481781285.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
