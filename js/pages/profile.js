@@ -41,7 +41,7 @@ ${gameCard()}
 <div class="cols pgame" style="margin-top:14px"><div>${dailyBox()}</div><div>${badgeBox()}</div></div>
 ${secHead("❤️ ร้านที่ถูกใจ")}${MEMBER_ON && lk.length ? `<div class="mut" style="margin-top:-6px;margin-bottom:8px">เก็บไว้ในเครื่องนี้ เมื่อเข้าสู่ระบบจะย้ายเข้าบัญชีให้อัตโนมัติ</div>` : ""}
 ${shopGrid(lk, "ยังไม่มีร้านที่ถูกใจ กด 🤍 บนการ์ดร้านเพื่อเก็บไว้ที่นี่")}
-${rc.length ? `${secHead("🕒 ร้านที่เพิ่งดู")}<div class="hscroll">${rc.map(shopCard).join("")}</div>` : ""}`;
+${rc.length ? `${secHead("🕒 ร้านที่เพิ่งดู")}<div class="sgrid">${rc.map(shopCard).join("")}</div>` : ""}`;
 }
 
 // ข้อมูลส่วนตัว (เห็นเฉพาะเจ้าของบัญชี)

@@ -667,3 +667,12 @@ body:has(.gm-stage) #fab,body:has(.gm-stage) #chat{display:none}
 @keyframes coachIn{0%{opacity:0;transform:translate(-50%,-10px) scale(.9)}10%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-6px)}}
 @media(max-width:760px){.gm-intro{padding:14px}.demo{height:120px}.gm-steps li{font-size:.82rem;padding:5px 8px}.gm-steps{gap:5px;margin:10px 0}}
 @media(max-width:760px){.gm-stage{min-height:440px}}
+
+/* ===== กริดการ์ดร้าน (เลื่อนลงแนวตั้ง แทนการเลื่อนขวา) ===== */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+@media(max-width:620px){
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sgrid .card .bd{padding:8px 10px 10px}
+  .sgrid .card .nm{font-size:.93rem}
+  .sgrid .card .meta{font-size:.78rem}
+  .sgrid .card .heart{transform:scale(.85);transform-origin:top right}}

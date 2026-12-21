@@ -33,9 +33,9 @@ ${today ? `${secHead("✨ ร้านแนะนำวันนี้")}
 ${today.desc ? `<div class="mut">${esc(today.desc.length > 110 ? today.desc.slice(0, 110) + "…" : today.desc)}</div>` : ""}<div><span class="btn sm">ดูร้านนี้ →</span></div></div></div>` : ""}
 
 ${secHead(revs.length ? "🔥 ยอดนิยม" : "🍽️ ร้านในระบบ", "ดูทั้งหมด", link("explore"))}
-<div class="hscroll">${top.map(shopCard).join("")}</div>
+<div class="sgrid">${top.map(shopCard).join("")}</div>
 
-${rec.length ? `${secHead("🕒 ร้านที่เพิ่งดู")}<div class="hscroll">${rec.map(shopCard).join("")}</div>` : ""}
+${rec.length ? `${secHead("🕒 ร้านที่เพิ่งดู")}<div class="sgrid">${rec.slice(0, 4).map(shopCard).join("")}</div>` : ""}
 ${NEWS.length ? `${secHead("📰 ข่าวล่าสุด", "ดูทั้งหมด", link("news"))}<div class="grid">${NEWS.slice(0, 3).map(newsCard).join("")}</div>` : ""}
 ${VIDEOS.length ? `${secHead("🎬 พาไปกิน", "ดูทั้งหมด", link("videos"))}<div class="grid">${VIDEOS.slice(0, 2).map(videoCard).join("")}</div>` : ""}`;
 }

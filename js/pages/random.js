@@ -39,7 +39,7 @@ function rdResult() {
   return `${secHead(`🎉 ได้หมวด ${c[0]} ${c[1]}!`)}<div class="mut" style="margin:-4px 0 10px">น้องกินดีจับร้านในหมวดนี้มาให้แล้ว 🐯</div>
 <div class="grid">${shopCard(s)}</div>
 <div class="row" style="margin-top:12px"><a class="btn" href="${link("shop/" + s.id)}">ดูรายละเอียดร้าน</a><a class="btn ghost" href="${esc(maps(s))}" target="_blank" rel="noopener">${navAct(s).join(" ")}</a>${others.length ? `<button class="btn ghost" onclick="rdRepick()">🎲 ขอร้านอื่นในหมวดนี้</button>` : ""}</div>
-${others.length ? `${secHead(`ร้าน${c[1]}อื่น ๆ (${others.length})`)}<div class="hscroll">${others.map(shopCard).join("")}</div>` : ""}`;
+${others.length ? `${secHead(`ร้าน${c[1]}อื่น ๆ (${others.length})`)}<div class="sgrid">${others.map(shopCard).join("")}</div>` : ""}`;
 }
 
 function randomPage() {
