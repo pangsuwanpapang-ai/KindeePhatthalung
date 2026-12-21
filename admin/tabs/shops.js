@@ -5,9 +5,6 @@ let SHOP_EDIT = null; // {orig: ร้านเดิม หรือ null ถ�
 const SHOP_FIELDS = [
   ["name", "ชื่อร้าน *"],
   ["sub", "ประเภทย่อย เช่น ก๋วยเตี๋ยวเรือ"],
-  ["addr", "ที่อยู่ (ใส่ที่อยู่จริงเท่านั้น ถ้ามี Plus Code เช่น J39J+J6 ใส่ไว้หน้าที่อยู่ = ปักหมุดตรงจุด)"],
-  ["loc", "📍 ลิงก์ Google Maps หรือพิกัด (ไม่บังคับ: ใส่แล้วหน้าเว็บแสดงแผนที่)"],
-  ["near", "🚩 จุดสังเกต / วิธีไป (สำคัญมากถ้ายังไม่ปักหมุด) เช่น ติดถนนบายพาส ขาเข้าเมือง ตรงข้ามปั๊ม ปตท."],
   ["tel", "เบอร์โทร"],
   ["hours", "เวลาเปิด-ปิด เช่น 08:00-16:00 (หยุดวันจันทร์)"],
   ["price", "ช่วงราคา เช่น ต่ำกว่า 100 บาท"]
@@ -17,7 +14,7 @@ function shopsTab() {
   if (SHOP_EDIT) return shopForm();
   const list = SITE.shops;
   return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">ร้านอาหาร (${list.length})</h2><button class="btn" onclick="shopNew()">➕ เพิ่มร้านใหม่</button></div>
-${list.some(s => !pinned(s)) ? `<div class="box warnbox">📍 มี <b>${list.filter(s => !pinned(s)).length} ร้าน</b>ที่ยังไม่ปักหมุด หน้าเว็บจะแสดง "ยังไม่ได้ปักหมุด" แทนแผนที่ · กด ✏️ แก้ไข แล้ววางลิงก์ Google Maps ของร้านในช่อง "ลิงก์ Google Maps หรือพิกัด" แผนที่จะกลับมาเอง</div>` : ""}
+${list.some(s => !pinned(s)) ? `<div class="box warnbox">📍 มี <b>${list.filter(s => !pinned(s)).length} ร้าน</b>ที่ยังไม่ปักหมุด หน้าเว็บจะแสดง "ยังไม่ได้ปักหมุด" แทนแผนที่ · กด ✏️ แก้ไข แล้ววางลิงก์ Google Maps ของร้านในช่อง "📍 ลิงก์แผนที่ร้าน"</div>` : ""}
 <div class="alist">${list.map(s => `<div class="aitem">${s.img ? `<img src="${esc(imgSrc(s.img))}" alt="">` : `<div class="noimg">${CATS[s.cat] ? CATS[s.cat][0] : "🍽️"}</div>`}<div class="grow"><b>${esc(s.name)}</b><div class="mut">${CATS[s.cat] ? CATS[s.cat][1] : "ยังไม่จัดหมวด"}${s.img ? "" : " · ยังไม่มีรูปปก"}${(s.gallery || []).length ? ` · 📸 ${s.gallery.length} รูปในแกลเลอรี` : ""}${pinned(s) ? " · ✅ ปักหมุดแล้ว" : ` · <span class="warn">⚠️ ยังไม่ปักหมุด (หน้าเว็บไม่แสดงแผนที่)</span>`}</div></div><button class="btn alt sm" onclick="shopEdit(${s.id})">✏️ แก้ไข</button><button class="btn alt sm" onclick="shopDel(${s.id})">🗑️</button></div>`).join("") || "<div class=mut>ยังไม่มีร้าน</div>"}</div>`;
 }
 
@@ -26,7 +23,7 @@ function shopForm() {
   return `<h2>${SHOP_EDIT.orig ? "แก้ไขร้าน" : "เพิ่มร้านใหม่"}</h2><div class="box">
 ${imgField(d.img, "shopPickImg", "shopRemoveImg()", "รูปปก")}
 ${galleryEditor(d)}
-${SHOP_FIELDS.map(([k, l]) => `<label class="lb">${l}<input id="sf_${k}" value="${esc(d[k])}" ${k == "loc" ? `placeholder="วางลิงก์จาก Google Maps หรือพิกัด เช่น 7.6166, 100.0740" onchange="mapPrev(this.closest('.box'))"` : k == "addr" ? `oninput="addrWarn(this)"` : ""}></label>${k == "addr" ? `<div class="warn addrwarn" ${addrOdd(d.addr) ? "" : "hidden"}>⚠️ ช่องนี้ดูเหมือนข้อความอธิบาย ไม่ใช่ที่อยู่ หน้าเว็บจะแสดงข้อความนี้ทั้งหมดให้ลูกค้าเห็น ใส่แค่ที่อยู่ (เช่น 404 ถ.... ต.คูหาสวรรค์ อ.เมืองพัทลุง) แล้วย้ายคำอธิบายทางไปไว้ช่อง "จุดสังเกต"</div>` : ""}${k == "loc" ? mapHelp() : ""}`).join("")}
+${SHOP_FIELDS.map(([k, l], i) => `<label class="lb">${l}<input id="sf_${k}" value="${esc(d[k])}"></label>${i == 1 ? whereField(d) : ""}`).join("")}
 <label class="lb">หมวดหมู่<select id="sf_cat"><option value="">ยังไม่จัดหมวด</option>${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${d.cat == k ? "selected" : ""}>${c[0]} ${c[1]}</option>`).join("")}</select></label>
 <label class="lb">ราคาสูงสุดต่อคน (ตัวเลข ใช้กับตัวกรองงบ)<input id="sf_pmax" type="number" min="0" value="${d.pmax || ""}"></label>
 <label class="lb">จุดเด่นของร้าน<textarea id="sf_desc" rows="3">${esc(d.desc)}</textarea></label>
@@ -38,13 +35,26 @@ function shopRead() {
   const d = SHOP_EDIT.d, v = k => { const e = $("#sf_" + k); return e ? cleanTxt(e.value) || null : d[k] };
   (d.gallery || []).forEach((g, i) => { const k = $("#gk_" + i), t = $("#gc_" + i); if (k) g.kind = k.value; if (t) g.cap = t.value.trim().slice(0, 60) });
   SHOP_FIELDS.forEach(([k]) => d[k] = v(k));
+  const w = $("#sf_where");
+  if (w) Object.assign(d, splitWhere(w.value.trim(), d));
   d.cat = v("cat"); d.desc = v("desc");
   const pm = +($("#sf_pmax") || {}).value; d.pmax = pm > 0 ? pm : null;
 }
 
-// ที่อยู่ที่ดูเป็นประโยคอธิบาย (เช่น ก๊อปคำตอบมาจากแชตบอท) ไม่ใช่ที่อยู่จริง
-const addrOdd = a => !!a && (a.length > 140 || /ยังไม่มี|ไม่พบ|ครับ|ค่ะ|แนะนำให้|ตรวจสอบ|ข้อมูลจาก/.test(a));
-function addrWarn(el) { const w = el.closest(".box").querySelector(".addrwarn"); if (w) w.hidden = !addrOdd(el.value.trim()) }
+// ===== ช่องตำแหน่งร้านช่องเดียว: วางลิงก์ Google Maps (พิกัด / Plus Code / ที่อยู่ ก็ได้ ระบบแยกให้เอง) =====
+const isUrl = t => /^https?:\/\//i.test(t || "");
+const isCoord = t => /^\s*-?\d{1,2}\.\d+\s*,\s*-?\d{1,3}\.\d+\s*$/.test(t || "");
+// ค่าที่แสดงในช่อง: ลิงก์/พิกัด ถ้ามี ไม่งั้นใช้ที่อยู่
+const whereVal = d => (isUrl(d.loc) || isCoord(d.loc)) ? d.loc : (d.addr || "");
+// แยกค่าที่กรอก: ลิงก์/พิกัด → loc (ที่อยู่ข้อความเดิมเก็บไว้แสดงบนเว็บ), ข้อความ → addr
+function splitWhere(t, d) {
+  if (!t) return { loc: null, addr: null };
+  if (isUrl(t) || isCoord(t)) return { loc: t, addr: isUrl(d.addr) ? null : d.addr };
+  return { addr: t, loc: null };
+}
+function whereField(d) {
+  return `<label class="lb">📍 ลิงก์แผนที่ร้าน<input id="sf_where" value="${esc(whereVal(d))}" placeholder="วางลิงก์จาก Google Maps เช่น https://maps.app.goo.gl/..." onchange="mapPrev(this.closest('.box'))"></label>${mapHelp()}`;
+}
 
 function shopNew() {
   const id = Math.max(0, ...SITE.shops.map(s => s.id)) + 1;

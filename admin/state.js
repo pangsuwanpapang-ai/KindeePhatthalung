@@ -91,7 +91,8 @@ function mapHelp() {
 function mapPrev(box) {
   if (!box) return;
   const v = id => { const e = box.querySelector("#" + id); return e ? e.value.trim() : "" };
-  const p = { name: v("sf_name") || v("nf_where"), addr: v("sf_addr") || v("nf_addr"), loc: v("sf_loc") || v("nf_loc") };
+  const sw = box.querySelector("#sf_where"), sp = sw ? splitWhere(sw.value.trim(), SHOP_EDIT ? SHOP_EDIT.d : {}) : {};
+  const p = { name: v("sf_name") || v("nf_where"), addr: sw ? sp.addr : v("nf_addr"), loc: sw ? sp.loc : v("nf_loc") };
   const note = box.querySelector(".mapnote"), out = box.querySelector(".mapprev");
   if (!hasPlace(p)) { note.textContent = "ใส่ชื่อ ที่อยู่ หรือลิงก์ก่อน"; out.innerHTML = ""; return }
   note.textContent = geo(p) ? "✅ ใช้พิกัดจากลิงก์ หมุดตรงจุด หน้าเว็บจะแสดงแผนที่นี้"

@@ -24,7 +24,7 @@ ${galleryBlock(s)}
 <div class="cols" style="margin-top:16px"><div>
 ${s.desc ? `<div class="box"><h2 style="font-size:1.1rem;margin-bottom:6px">จุดเด่นของร้าน</h2>${esc(s.desc)}</div>` : ""}
 <div class="box"><h2 style="font-size:1.1rem;margin-bottom:10px">ข้อมูลร้าน</h2><div class="info">
-<span class="i">📍</span><span>${esc(s.addr || NA)}</span>
+<span class="i">📍</span><span>${s.addr ? esc(s.addr) : mapLink(s) ? `<a href="${esc(s.loc)}" target="_blank" rel="noopener">ดูตำแหน่งร้านบน Google Maps</a>` : NA}</span>
 ${s.near && pinned(s) ? `<span class="i">🚩</span><span>${esc(s.near)}</span>` : ""}
 <span class="i">🕒</span><span>${esc(s.hours || NA)}</span>
 <span class="i">💰</span><span>${esc(s.price || NA)}</span>
