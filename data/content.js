@@ -1616,6 +1616,210 @@ window.SITE = {
         }
       ],
       "near": null
+    },
+    {
+      "id": 28,
+      "name": "แซ่บตามสั่ง",
+      "cat": "order",
+      "sub": "อาหารตามสั่ง อาหารไทย และอาหารอีสาน",
+      "addr": "J368+FQ ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": "ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "near": "ร้านจะตั้งอยู่เยื้องหรือตรงข้ามกับ ร้านณาราซาลอน",
+      "tel": "0956230518",
+      "hours": "ทุกวัน 11:00 – 22:00 น.",
+      "price": "ขั้นตำ่ 80 บาท",
+      "pmax": 271,
+      "desc": "โปรโมชันส่วนลด 10% สำหรับวันเกิด และ\nส่วนลด 10% เมื่อถ่ายรูปเช็คอินบน Facebook ของร้าน",
+      "img": "images/shops/shop28-1797848709288.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop28g-1797848578303.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848592394.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848600326.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848607539.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848614177.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848622621.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848629312.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848635735.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848641386.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848651106.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848659893.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848667570.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848674253.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848680902.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848715392.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop28g-1797848723127.jpg",
+          "kind": "other",
+          "cap": ""
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "กินเกลี้ยง นั่งชิลล์ กินชา",
+      "cat": null,
+      "sub": "อาหารตามสั่ง / เครื่องดื่ม",
+      "addr": "J36F+RX ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "loc": "17 ถนน พัฒนา ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง 93000",
+      "near": "ตรงข้ามร้านตัดผมเก็บทรงบาร์เบอร์ และติดกับโรงแรมเมอเดอลอง",
+      "tel": "095-438-1915",
+      "hours": "เปิดทุกวัน 10.00–22.00 น.",
+      "price": "ตำ่กว่า 100 บาท",
+      "pmax": 100,
+      "desc": "ราคาไม่แพง และเสิร์ฟมาในปริมาณที่ค่อนข้างเยอะ",
+      "img": "images/shops/shop29-1797849209883.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop29g-1797849116688.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849123661.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849129116.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849133276.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849137819.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849143569.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849147784.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849151137.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849159386.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849163686.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849167646.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849172183.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849176247.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849183047.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849187092.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849190144.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849193282.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop29g-1797849196305.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
