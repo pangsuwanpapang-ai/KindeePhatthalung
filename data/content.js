@@ -6,7 +6,7 @@ window.SITE = {
       "name": "T-ZA ชาปากยูน ถนนพัฒนา",
       "cat": "cafe",
       "sub": "ร้านกาแฟ/ชา",
-      "addr": "J36C+PQ4 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
+      "addr": "https://maps.app.goo.gl/ZesQsVYK58u4TRw28",
       "tel": "0936197273",
       "hours": "ทุกวัน: 07:00 - 17:30",
       "price": "ต่ำกว่า 100 บาท",
@@ -49,7 +49,9 @@ window.SITE = {
           "kind": "other",
           "cap": ""
         }
-      ]
+      ],
+      "loc": "https://maps.app.goo.gl/ZesQsVYK58u4TRw28",
+      "near": null
     },
     {
       "id": 4,
