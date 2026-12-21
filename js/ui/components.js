@@ -10,7 +10,7 @@ const navAct = p => pinned(p) ? ["🧭", "นำทาง"] : ["🔎", "ค้�
 function mapBlock(p, tel) {
   const telBtn = tel ? `<a class="btn sm" href="tel:${esc(tel)}">📞 โทรถามทาง</a>` : "";
   if (canEmbed(p)) return `<iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(mapEmbed(p))}" title="แผนที่ ${esc(p.name || "")}"></iframe>
-<div class="row between" style="margin-top:8px"><span class="mut" style="font-size:.85rem">✅ ปักหมุดตำแหน่งจริงแล้ว</span><a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 นำทางไปที่นี่</a></div>`;
+<div class="row between" style="margin-top:8px;gap:8px;flex-wrap:wrap"><span class="mut" style="font-size:.85rem">✅ ปักหมุดตำแหน่งจริงแล้ว</span><span class="row" style="gap:8px;flex-wrap:wrap">${mapLink(p) || !p.name ? "" : `<a class="btn sm alt" href="${esc(shopSearch(p))}" target="_blank" rel="noopener">🏪 ดูร้านใน Google Maps</a>`}<a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 นำทางไปที่นี่</a></span></div>`;
   if (mapLink(p)) return `<div class="nomap ok"><span class="nm-ic">📍</span><b>มีหมุดบน Google Maps แล้ว</b><span class="mut">แตะปุ่มด้านล่างเพื่อเปิดหมุดและนำทางได้เลย</span>
 <div class="row" style="justify-content:center"><a class="btn sm" href="${esc(maps(p))}" target="_blank" rel="noopener">🧭 เปิดหมุดใน Google Maps</a>${telBtn}</div></div>`;
   // ยังไม่ปักหมุด: แสดง "การ์ดที่ตั้ง" (ที่อยู่ + จุดสังเกต) แทนแผนที่

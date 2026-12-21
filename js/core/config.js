@@ -64,5 +64,10 @@ const canEmbed = p => !!(geo(p) || plusCode(p));
 // ปักหมุดแล้ว: ฝังแผนที่ได้ หรือมีลิงก์หมุดจาก Google Maps (ปุ่มนำทางพาไปถูกจุด)
 const pinned = p => !!(canEmbed(p) || mapLink(p));
 const hasPlace = p => !!(p && (p.loc || p.addr || p.name));
-const maps = p => mapLink(p) || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery(p));
+// ปุ่มนำทาง: ลิงก์แชร์ของร้าน > เส้นทางไปจุดพิกัด/Plus Code (เปิดโหมดนำทางเลย ไม่ค้างที่หน้ารหัส) > ค้นหา
+// หมายเหตุ: Plus Code เป็นแค่ "จุด" บนแผนที่ Google จะไม่ขึ้นชื่อร้าน ต้องใช้ลิงก์แชร์ของร้านถึงจะขึ้นหน้าร้าน
+const mapSearch = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const maps = p => mapLink(p) || (canEmbed(p) ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(mapQuery(p)) : mapSearch(mapQuery(p)));
+// ค้นหน้าร้านด้วยชื่อ (ให้เห็นรูป/รีวิวบน Google) ใช้ตอนมีแค่ Plus Code
+const shopSearch = p => mapSearch(p.name + (/พัทลุง|phatthalung/i.test(p.name) ? "" : " พัทลุง"));
 const mapEmbed = p => "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery(p)) + "&z=" + (geo(p) ? 17 : 15) + "&output=embed";
