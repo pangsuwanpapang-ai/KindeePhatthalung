@@ -62,7 +62,7 @@ window.SITE = {
       "price": "ขั้นตำ่ 75 บาท",
       "pmax": 450,
       "desc": "1. บริการห้องจัดเลี้ยงและห้อง VIP คาราโอเกะ\n2. ดนตรีสดและกิจกรรมยามค่ำคืน\n3. ที่พักและกิจกรรมออกกำลังกาย/บริการสระว่ายนำ้",
-      "img": "images/shops/shop4-1796198337113.jpg",
+      "img": "images/shops/shop4g-1796796606029.jpg",
       "gallery": [
         {
           "src": "images/shops/shop4g-1796796565997.jpg",
@@ -115,9 +115,8 @@ window.SITE = {
           "cap": ""
         },
         {
-          "src": "images/shops/shop4g-1796796606029.jpg",
-          "kind": "vibe",
-          "cap": ""
+          "src": "images/shops/shop4-1796198337113.jpg",
+          "kind": "vibe"
         },
         {
           "src": "images/shops/shop4g-1796796608581.jpg",
@@ -415,7 +414,7 @@ window.SITE = {
       "price": "(ช่วงราคาเครื่องดื่มทั่วไปราว 60–150 บาท)",
       "pmax": 189,
       "desc": "ฟีลเหมือนมานั่งชิลกลางธรรมชาติ เหมาะกับการมานั่งพักผ่อน พูดคุยกับเพื่อน หรือถ่ายรูปสวย ๆ 📸 เหมือนแคมป์เอาท์แต่มีเครื่องดื่มและอาหาร",
-      "img": "images/shops/shop13-1796309106496.jpg",
+      "img": "images/shops/shop13g-1796309119832.jpg",
       "gallery": [
         {
           "src": "images/shops/shop13g-1796309111947.jpg",
@@ -428,9 +427,8 @@ window.SITE = {
           "cap": ""
         },
         {
-          "src": "images/shops/shop13g-1796309119832.jpg",
-          "kind": "vibe",
-          "cap": ""
+          "src": "images/shops/shop13-1796309106496.jpg",
+          "kind": "vibe"
         },
         {
           "src": "images/shops/shop13g-1796309123122.jpg",
@@ -491,12 +489,11 @@ window.SITE = {
       "price": "ชามเล็ก (15 บาท) และชามใหญ่ (45–99 บาท)",
       "pmax": 100,
       "desc": "• ก๋วยเตี๋ยวเรือและเกาเหลา\n• เมนูข้าว เช่น ข้าวเนื้อโคขุนทอด พริกน้ำปลา\n• ของทานเล่นและเครื่องเคียง เช่น กากหมูเจียว กากหมูทรงเครื่อง ลูกชิ้นปิ้งน้ำจิ้มรสเด็ด หมูมะนาว และผักลวก\n• ของหวานและเครื่องดื่ม",
-      "img": "images/shops/shop14-1796310153073.jpg",
+      "img": "images/shops/shop14g-1796309843678.jpg",
       "gallery": [
         {
-          "src": "images/shops/shop14g-1796309843678.jpg",
-          "kind": "food",
-          "cap": ""
+          "src": "images/shops/shop14-1796310153073.jpg",
+          "kind": "vibe"
         },
         {
           "src": "images/shops/shop14g-1796309846811.jpg",
@@ -1448,7 +1445,7 @@ window.SITE = {
       "price": "ขั้นต่ำ 60 บาท",
       "pmax": 100,
       "desc": "ความหลากหลายของเมนูที่รวมทั้งอาหารตามสั่ง ก๋วยเตี๋ยว ส้มตำ และเครื่องดื่มคาเฟ่ไว้ในที่เดียว ในราคาที่เข้าถึงง่ายและคุ้มค่า",
-      "img": "images/shops/shop26-1797482657750.jpg",
+      "img": "images/shops/shop26g-1797481781285.jpg",
       "gallery": [
         {
           "src": "images/shops/shop26g-1797481648372.jpg",
@@ -1516,9 +1513,9 @@ window.SITE = {
           "cap": ""
         },
         {
-          "src": "images/shops/shop26g-1797481781285.jpg",
-          "kind": "vibe",
-          "cap": ""
+          "src": "images/shops/shop26-1797482657750.jpg",
+          "kind": "other",
+          "cap": "โลโก้ร้าน"
         }
       ]
     },
@@ -1534,7 +1531,7 @@ window.SITE = {
       "price": "เริ่มต้น 30 บาท",
       "pmax": 89,
       "desc": "ร้านอาหารตามสั่งห้องแอร์ราคาหลักสิบที่มีเมนูหลากหลายกว่า 100 รายการ และจบครบทั้งอาหารคาว ขนมหวาน และเครื่องดื่มในที่เดียว",
-      "img": "images/shops/shop27-1797483642861.jpg",
+      "img": "images/shops/shop27g-1797483579113.jpg",
       "gallery": [
         {
           "src": "images/shops/shop27g-1797483536063.jpg",
@@ -1582,9 +1579,8 @@ window.SITE = {
           "cap": ""
         },
         {
-          "src": "images/shops/shop27g-1797483579113.jpg",
-          "kind": "vibe",
-          "cap": ""
+          "src": "images/shops/shop27-1797483642861.jpg",
+          "kind": "vibe"
         },
         {
           "src": "images/shops/shop27g-1797483583476.jpg",
