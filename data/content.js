@@ -181,8 +181,8 @@ window.SITE = {
       "name": "XOXO",
       "cat": "cafe",
       "sub": "ร้านสเต็ก บิงซู",
-      "addr": "J39J+J6 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/hNpLYaBeciFXb6R27",
+      "loc": "https://maps.app.goo.gl/hNpLYaBeciFXb6R27",
       "tel": "0980566034",
       "hours": "ทุกวัน 10:30–19:00",
       "price": "บิงซูเริ่มต้น89 บาททาน2คนได้",
@@ -240,15 +240,16 @@ window.SITE = {
           "kind": "food",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 11,
       "name": "ภูมิใจ คาเฟ่ ริมทะเลสาบลำปำ (Bhumjai Kitchen and Garden) พัทลุง",
       "cat": "cafe",
       "sub": "ของคาว และ หวานจบในที่เดียว",
-      "addr": "H5W6+65 ตำบล ลำปำ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/3chuFBNvuETmy16R8",
+      "loc": "https://maps.app.goo.gl/3chuFBNvuETmy16R8",
       "tel": "0988697990",
       "hours": "ทุกวัน 10:00–18:00",
       "price": "100",
@@ -331,15 +332,16 @@ window.SITE = {
           "kind": "vibe",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 12,
       "name": "อาชา Asha คาเฟ่ พัทลุง",
       "cat": "cafe",
       "sub": "ของคาว และ หวานจบในที่เดียว",
-      "addr": "J39J+J6 เทศบาลเมืองพัทลุง ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง 93000",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/iASJCFbJc4BvYZfKA",
+      "loc": "https://maps.app.goo.gl/iASJCFbJc4BvYZfKA",
       "tel": "วันจันทร์–เสาร์ เวลา 07:30–17:00 น. (ปิดวันอาทิตย์",
       "hours": "วันจันทร์–เสาร์ เวลา 07:30–17:00 น. (ปิดวันอาทิตย์)",
       "price": "ตำ่กว่า 100 บาท",
@@ -402,15 +404,16 @@ window.SITE = {
           "kind": "food",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 13,
       "name": "Hometown.plg (โฮมทาวน์พัทลุง)",
       "cat": "cafe",
       "sub": "เมนูอาหารและของกินเล่น • ปิ้งย่างหมาล่า และบาร์บีคิว • เบอร์เกอร์ และพิซซ่า • ของทานเล่น / จานเล็ก เช่น เฟรนช์ฟรายส์ และเมนูยำ เครื่องดื่มและขนม • กาแฟและเครื่องดื่มต่าง ๆ เช่น อเมริกาโน คาปูชิโน Dark Brewcamp โกโก้มินท์ โฮจิฉะลาเต้ ชา มัทฉะ น้ำผลไม้สด และ Butter beer • เบียร์และเครื่องดื่มแอลกอฮอล์ (สำหรับสายนั่งชิลช่วงเย็น–ค่ำ) • ของหวาน / เบเกอรี่",
-      "addr": "J3FH+FG ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/jei2Hmx1zjsjAYzM6",
+      "loc": "https://maps.app.goo.gl/jei2Hmx1zjsjAYzM6",
       "tel": "0928736546",
       "hours": "ทุกวัน13:00–22:00 น.",
       "price": "(ช่วงราคาเครื่องดื่มทั่วไปราว 60–150 บาท)",
@@ -430,7 +433,8 @@ window.SITE = {
         },
         {
           "src": "images/shops/shop13-1796309106496.jpg",
-          "kind": "vibe"
+          "kind": "vibe",
+          "cap": ""
         },
         {
           "src": "images/shops/shop13g-1796309123122.jpg",
@@ -477,15 +481,16 @@ window.SITE = {
           "kind": "other",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 14,
       "name": "ก๋วยเตี๋ยวเรือต่อชาม",
       "cat": "noodle",
       "sub": "ก๋วยเตี๋ยวเรือ ของทานเล่นและเครื่องเคียง ของหวานและเครื่องดื่ม",
-      "addr": "J359+MF3 ถนนไชยบุรี ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง 93000",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/ZW4qGT7jZNynsYEp9",
+      "loc": "https://maps.app.goo.gl/ZW4qGT7jZNynsYEp9",
       "tel": "-",
       "hours": "ทุกวันเวลา 09:00–20:00 น.",
       "price": "ชามเล็ก (15 บาท) และชามใหญ่ (45–99 บาท)",
@@ -495,7 +500,8 @@ window.SITE = {
       "gallery": [
         {
           "src": "images/shops/shop14-1796310153073.jpg",
-          "kind": "vibe"
+          "kind": "vibe",
+          "cap": ""
         },
         {
           "src": "images/shops/shop14g-1796309846811.jpg",
@@ -527,15 +533,16 @@ window.SITE = {
           "kind": "food",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 15,
-      "name": "ฉีเชี้ยว",
+      "name": "ร้านอาหาร ฉีเชี้ยว",
       "cat": "general",
       "sub": "อาหารจีนอาหารไทย",
-      "addr": "J338+H8 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/tBHL7NWauMz832uG8",
+      "loc": "https://maps.app.goo.gl/tBHL7NWauMz832uG8",
       "tel": "074880799",
       "hours": "ทุกวัน11:00 - 20:00",
       "price": "251",
@@ -598,15 +605,16 @@ window.SITE = {
           "kind": "vibe",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 16,
       "name": "ซูโม่ชาบู",
       "cat": "shabu",
       "sub": "บุฟเฟต์ ปิ้งย่าง เตาถ่านและชาบู",
-      "addr": "J3C9+P4 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/JbFs3PYvKKz3GXcN9",
+      "loc": "https://maps.app.goo.gl/JbFs3PYvKKz3GXcN9",
       "tel": "0972978508",
       "hours": ":ทุกวัน 10:30–21:30",
       "price": "บุฟเฟต์หลายระดับราคา (เช่น 199 บาท และ 299 บาท ตามช่วงโปรโมชัน/แพ็กเกจ)",
@@ -664,15 +672,16 @@ window.SITE = {
           "kind": "vibe",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 17,
       "name": "Super Grill&Shabu",
       "cat": "shabu",
       "sub": "บุฟเฟต์ ปิ้งย่าง เตาถ่านและชาบู",
-      "addr": "J399+85 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/wJozNnHQJAy1A51p6",
+      "loc": "https://maps.app.goo.gl/wJozNnHQJAy1A51p6",
       "tel": "0992419145",
       "hours": "วันจันทร์ – วันอาทิตย์\t11:00 – 22:00 น.",
       "price": "ขั้นตำ่ต่อคน 279. บาท",
@@ -775,15 +784,16 @@ window.SITE = {
           "kind": "food",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 18,
       "name": "Kenshin Shabu & Japanese Buffet",
       "cat": "shabu",
       "sub": "ร้านอาหารบุฟเฟต์แบบผสมผสาน",
-      "addr": "J3C9+57 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/YrybhByqZFCZp4VH9",
+      "loc": "https://maps.app.goo.gl/YrybhByqZFCZp4VH9",
       "tel": "0891300184",
       "hours": "จันทร์–อาทิตย์ เวลา 11:00 – 21:00 น.",
       "price": "เริ่มต้น289",
@@ -861,15 +871,16 @@ window.SITE = {
           "kind": "food",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 19,
       "name": "ฮีลใจหมูกระทะ & บุฟเฟ่ต์ พัทลุง",
       "cat": "shabu",
       "sub": "บุฟเฟ่ต์หมูกระทะและทะเลเผา",
-      "addr": "J3CR+88 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/9NVx3CfbjHzP1gVSA",
+      "loc": "https://maps.app.goo.gl/9NVx3CfbjHzP1gVSA",
       "tel": "0823265394",
       "hours": "วันอังคาร – วันอาทิตย์ เวลา 14.00 – 22.00 น. (ปิดทุกวันจันทร์)",
       "price": "เริ่มต้น 199",
@@ -947,15 +958,16 @@ window.SITE = {
           "kind": "vibe",
           "cap": "วิวหน้าเขาอกทะลุ"
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 20,
       "name": "พุงปลิ้นบุฟเฟ่ต์&หมูกระทะ ทะเลเผา",
       "cat": "shabu",
       "sub": "ร้านบุฟเฟ่ต์ / ร้านหมูกระทะ / ร้านอาหารทะเล (ทะเลเผา)",
-      "addr": "J345+VR ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/ZPBxPDPthu86fQ5x5",
+      "loc": "https://maps.app.goo.gl/ZPBxPDPthu86fQ5x5",
       "tel": "0872938878",
       "hours": "เปิดทุกวัน 12:00 – 22:00 น.",
       "price": "ขั้นตำ่199",
@@ -1043,15 +1055,16 @@ window.SITE = {
           "kind": "other",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 21,
       "name": "ร้านครัวแม่",
       "cat": "general",
       "sub": "• อาหารใต้และกับข้าว : อาหารจานเดียวและของว่าง:",
-      "addr": "J39J+F8 ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/hUbrkca5pNQ8LTFH8",
+      "loc": "https://maps.app.goo.gl/hUbrkca5pNQ8LTFH8",
       "tel": "074611560",
       "hours": "• วันจันทร์–เสาร์ 09:30–21:00 น. (ปิดวันอาทิตย์) • โทรศัพท์: 074-611-560",
       "price": "เริ่มต้น 50 บาท",
@@ -1114,15 +1127,16 @@ window.SITE = {
           "kind": "vibe",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 22,
       "name": "ก๋วยเตี๋ยวไม้ฟืนเจ๊วรรณ เขาแดง",
       "cat": "noodle",
       "sub": "ก๋วยเตี๋ยว ของทานเล่นและเครื่องเคียง ของหวานและเครื่องดื่ม",
-      "addr": "J3RR+F5 ตำบล พญาขัน อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/pQ3Nth8HKjnkS3sk8",
+      "loc": "https://maps.app.goo.gl/pQ3Nth8HKjnkS3sk8",
       "tel": "0822518492",
       "hours": "ทุกวัน 09:30 – 15:00 น.",
       "price": "เริ่มต้น 10 บาท",
@@ -1180,15 +1194,16 @@ window.SITE = {
           "kind": "vibe",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 23,
       "name": "มีวัว by ก้านยาว",
       "cat": "noodle",
       "sub": "อาหารจานเดียวและก๋วยเตี๋ยว (เน้นมื้อเช้าและมื้อกลางวัน)",
-      "addr": "J34G+FJ ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/SoiExqNNhu5LWxpHA",
+      "loc": "https://maps.app.goo.gl/SoiExqNNhu5LWxpHA",
       "tel": "0807762962",
       "hours": "ทุกวัน 06.00 – 14.30 น.",
       "price": "ขั้นตำ่ 50 บาท",
@@ -1256,15 +1271,16 @@ window.SITE = {
           "kind": "food",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 24,
       "name": "ก๋วยเตี๋ยวท่าเรือ ใต้ต้นหูกวาง",
       "cat": "noodle",
       "sub": "ก๋วยเตี๋ยวและอาหารจานเดียวสไตล์ท้องถิ่น",
-      "addr": "J3CP+2M ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/tnytpFTyRn3EXqVK7",
+      "loc": "https://maps.app.goo.gl/tnytpFTyRn3EXqVK7",
       "tel": "0842521239",
       "hours": "เปิดทุกวัน เวลา 08:00 – 16:00 น.",
       "price": "50 บาท",
@@ -1347,15 +1363,16 @@ window.SITE = {
           "kind": "vibe",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 25,
       "name": "ก๋วยเตี๋ยวเรือโกสองหน้าวัดนางลาด",
       "cat": "noodle",
       "sub": "ก๋วยเตี๋ยวเรือ ของทานเล่นและเครื่องเคียงและเครื่องดื่ม",
-      "addr": "J385+VG ตำบล เขาเจียก อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/TePCPXsqRPa38DEC9",
+      "loc": "https://maps.app.goo.gl/TePCPXsqRPa38DEC9",
       "tel": "0640401540",
       "hours": "จันทร์–เสาร์ เวลา 09:00–16:00 น. (หยุดทุกวันอาทิตย์)",
       "price": "ตำ่กว่า100บาท",
@@ -1433,20 +1450,21 @@ window.SITE = {
           "kind": "other",
           "cap": ""
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 26,
       "name": "ร้านยายกะตา พัทลุง",
       "cat": "general",
       "sub": "ร้านอาหารตามสั่ง ก๋วยเตี๋ยว และอาหารอีสาน",
-      "addr": "J24X+QF ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/RiCZPepEq94aMsvJ6",
+      "loc": "https://maps.app.goo.gl/RiCZPepEq94aMsvJ6",
       "tel": "095-438-0468",
       "hours": "วันจันทร์ – วันเสาร์ เวลา 08:30 – 17:00 น.",
       "price": "ขั้นต่ำ 60 บาท",
       "pmax": 100,
-      "desc": "ความหลากหลายของเมนูที่รวมทั้งอาหารตามสั่ง ก๋วยเตี๋ยว ส้มตำ และเครื่องดื่มคาเฟ่ไว้ในที่เดียว ในราคาที่เข้าถึงง่ายและคุ้มค่า",
+      "desc": "ความหลากหลายของเมนูที่รวมทั้งอาหารตามสั่ง ก๋วยเตี๋ยว ส้มตำ และเครื่องดื่มคาเฟ่ไว้ในที่เดียว ราคาที่เข้าถึงง่ายและคุ้มค่า",
       "img": "images/shops/shop26g-1797481781285.jpg",
       "gallery": [
         {
@@ -1519,15 +1537,16 @@ window.SITE = {
           "kind": "other",
           "cap": "โลโก้ร้าน"
         }
-      ]
+      ],
+      "near": null
     },
     {
       "id": 27,
       "name": "ร้านกล่องข้าว บ้านเฉาก๊วยพัทลุง",
       "cat": "order",
       "sub": "• อาหารจานเดียวและตามสั่ง • ของหวานและเครื่องดื่ม",
-      "addr": "J368+GG ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/MPYqszRshFgcwCtK6",
+      "loc": "https://maps.app.goo.gl/MPYqszRshFgcwCtK6",
       "tel": "083-655-0910",
       "hours": "จันทร์ และพุธ–อาทิตย์ 10:30–19:30 น., อังคาร 10:30–20:00 น.",
       "price": "เริ่มต้น 30 บาท",
@@ -1582,7 +1601,8 @@ window.SITE = {
         },
         {
           "src": "images/shops/shop27-1797483642861.jpg",
-          "kind": "vibe"
+          "kind": "vibe",
+          "cap": ""
         },
         {
           "src": "images/shops/shop27g-1797483583476.jpg",
@@ -1622,8 +1642,8 @@ window.SITE = {
       "name": "แซ่บตามสั่ง",
       "cat": "order",
       "sub": "อาหารตามสั่ง อาหารไทย และอาหารอีสาน",
-      "addr": "J368+FQ ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง",
-      "loc": null,
+      "addr": "https://maps.app.goo.gl/mj6uuGah42FEAsdi8",
+      "loc": "https://maps.app.goo.gl/mj6uuGah42FEAsdi8",
       "near": "ร้านจะตั้งอยู่เยื้องหรือตรงข้ามกับ ร้านณาราซาลอน",
       "tel": "0956230518",
       "hours": "ทุกวัน 11:00 – 22:00 น.",
@@ -1719,8 +1739,8 @@ window.SITE = {
       "name": "กินเกลี้ยง นั่งชิลล์ กินชา",
       "cat": null,
       "sub": "อาหารตามสั่ง / เครื่องดื่ม",
-      "addr": "17 ถนน พัฒนา ตำบล คูหาสวรรค์ อำเภอเมืองพัทลุง พัทลุง 93000",
-      "loc": "https://maps.app.goo.gl/fwNmL1mLkDZ9jVhZ6",
+      "addr": "https://maps.app.goo.gl/YekS1MsNPki494fL8",
+      "loc": "https://maps.app.goo.gl/YekS1MsNPki494fL8",
       "near": "ตรงข้ามร้านตัดผมเก็บทรงบาร์เบอร์ และติดกับโรงแรมเมอเดอลอง",
       "tel": "095-438-1915",
       "hours": "เปิดทุกวัน 10.00–22.00 น.",
