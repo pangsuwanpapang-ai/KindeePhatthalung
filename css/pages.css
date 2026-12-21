@@ -676,3 +676,29 @@ body:has(.gm-stage) #fab,body:has(.gm-stage) #chat{display:none}
   .sgrid .card .nm{font-size:.93rem}
   .sgrid .card .meta{font-size:.78rem}
   .sgrid .card .heart{transform:scale(.85);transform-origin:top right}}
+
+/* ===== ฟอร์มรีวิว: การ์ดสีอุ่นตัดกับพื้นหลัง ===== */
+.rvform{position:relative;margin:10px 0 14px;padding:16px 16px 14px;border-radius:18px;
+  background:linear-gradient(150deg,color-mix(in srgb,#ff5d8f 20%,var(--card)),color-mix(in srgb,#ffb546 14%,var(--card)) 70%);
+  border:1.5px solid color-mix(in srgb,#ff8fb1 55%,#0000);box-shadow:0 10px 26px #ff5d8f26,inset 0 1px 0 #ffffff1f}
+.rf-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rf-h b{font:700 1.05rem Prompt,sans-serif}
+.rf-mood{font:600 .85rem Prompt,sans-serif;padding:4px 12px;border-radius:99px;background:#fff;color:#e8436f;box-shadow:0 3px 10px #ff5d8f33}
+.rf-mood.bump{animation:rfBump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes rfBump{40%{transform:scale(1.15) rotate(-3deg)}}
+.rvform .stars-in{gap:6px;margin:10px 0 12px}
+.rvform .star{font-size:2.3rem;line-height:1;color:color-mix(in srgb,var(--ink) 22%,#0000);transition:transform .2s cubic-bezier(.3,1.8,.5,1),color .2s}
+.rvform .star.on{color:#ffc23a;text-shadow:0 0 14px #ffb54699,0 2px 0 #d98a00}
+.rvform .star:hover{transform:scale(1.2) rotate(-8deg)}
+.rvform .star.spop{animation:starPop .4s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes starPop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.rvform textarea{width:100%;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,#ff8fb1 45%,var(--line));border-radius:14px;padding:12px 14px;font:inherit;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.rvform textarea::placeholder{color:var(--mut)}
+.rvform textarea:focus{outline:0;border-color:#ff5d8f;box-shadow:0 0 0 4px #ff5d8f33}
+.rvform .rv-ph .add{background:color-mix(in srgb,#ff5d8f 12%,var(--card));border:2px dashed #ff8fb1;transition:transform .2s,background .2s}
+.rvform .rv-ph .add:hover{transform:translateY(-2px) rotate(-2deg);background:color-mix(in srgb,#ff5d8f 20%,var(--card))}
+.rf-send{padding:10px 26px;background:linear-gradient(135deg,#ff4f86,#ff8a5c);box-shadow:0 5px 0 #c93461,0 10px 20px #ff5d8f44;transition:transform .15s,box-shadow .15s}
+.rf-send:hover{transform:translateY(-2px)}
+.rf-send:active{transform:translateY(3px);box-shadow:0 2px 0 #c93461}
+@media(max-width:520px){.rf-foot{flex-direction:column-reverse;align-items:stretch;gap:6px}.rf-send{width:100%}}
+@media(prefers-reduced-motion:reduce){.rvform .star.spop,.rf-mood.bump{animation:none}}

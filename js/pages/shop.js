@@ -56,9 +56,16 @@ function reviewForm(s) {
   if (!AUTH_READY) return "";
   if (!user) return `<div class="private center">อยากบอกต่อความอร่อย?<div style="margin-top:8px"><button class="btn" onclick="needLogin('shop/${s.id}')">เข้าสู่ระบบเพื่อรีวิว</button></div></div>`;
   if (myReview(s.id)) return "";
-  return `<div class="private"><b>ให้คะแนนร้านนี้</b><div class="stars-in" role="radiogroup" aria-label="คะแนน">${[1, 2, 3, 4, 5].map(i => `<button class="star ${i <= RS ? "on" : ""}" role="radio" aria-checked="${i == RS}" aria-label="${i} ดาว" onclick="RS=${i};$$('.stars-in .star').forEach((b,j)=>b.classList.toggle('on',j<${i}))">★</button>`).join("")}</div>
-<textarea id="rvt" rows="3" maxlength="1000" placeholder="ชอบอะไร เมนูไหนเด็ด บรรยากาศเป็นยังไง"></textarea>
-<div class="rv-ph" id="rvph">${rvPhHTML()}</div><div class="row between"><span id="rvm" class="mut"></span><button class="btn" onclick="submitReview(${s.id})">ส่งรีวิว</button></div></div>`;
+  return `<div class="rvform"><div class="rf-h"><b>✍️ ให้คะแนนร้านนี้</b><span class="rf-mood" id="rfmood">${RS_MOOD[RS]}</span></div>
+<div class="stars-in" role="radiogroup" aria-label="คะแนน">${[1, 2, 3, 4, 5].map(i => `<button class="star ${i <= RS ? "on" : ""}" role="radio" aria-checked="${i == RS}" aria-label="${i} ดาว" onclick="rsPick(${i})">★</button>`).join("")}</div>
+<textarea id="rvt" rows="3" maxlength="1000" placeholder="ชอบอะไร เมนูไหนเด็ด บรรยากาศเป็นยังไง เล่าให้เพื่อนนักชิมฟังหน่อย"></textarea>
+<div class="rv-ph" id="rvph">${rvPhHTML()}</div><div class="row between rf-foot"><span id="rvm" class="mut"></span><button class="btn rf-send" onclick="submitReview(${s.id})">🚀 ส่งรีวิว</button></div></div>`;
+}
+const RS_MOOD = ["", "😣 ไม่ไหวเลย", "😕 พอกินได้", "🙂 โอเคนะ", "😋 อร่อย!", "🤩 อร่อยมาก ต้องไปซ้ำ!"];
+function rsPick(i) {
+  RS = i;
+  $$(".stars-in .star").forEach((b, j) => { b.classList.toggle("on", j < i); b.setAttribute("aria-checked", j + 1 == i); b.classList.remove("spop"); if (j < i) { void b.offsetWidth; b.style.animationDelay = j * 40 + "ms"; b.classList.add("spop") } });
+  const m = $("#rfmood"); if (m) { m.textContent = RS_MOOD[i]; m.classList.remove("bump"); void m.offsetWidth; m.classList.add("bump") }
 }
 
 async function submitReview(id) {
