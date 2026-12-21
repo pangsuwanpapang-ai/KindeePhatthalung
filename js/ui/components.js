@@ -70,7 +70,7 @@ ${themeSwitch()}${meButton()}</div>`;
 }
 
 function renderFooter() {
-  const tel = CONTACT_TEL.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"), yearTH = new Date().getFullYear() + 543;
+  const yearTH = new Date().getFullYear() + 543;
   const links = [["", "🏠 หน้าแรก"], ["explore", "🔍 ค้นหาร้าน"], ["random", "🎡 วงล้อสุ่มร้าน"], ["news", "📰 ข่าวสาร"], ["videos", "🎬 พาไปกิน"], ["me", "❤️ ร้านที่ถูกใจ"]];
   $("#foot").innerHTML = `<div class="in">
 <div class="fcol fbrand"><div class="logo">${logoInner()}</div>
@@ -80,9 +80,9 @@ function renderFooter() {
 <nav class="fcol" aria-label="เมนูลัด"><h4>เมนูลัด</h4>${links.map(([p, l]) => `<a href="${link(p)}">${l}</a>`).join("")}</nav>
 <nav class="fcol" aria-label="หมวดอาหาร"><h4>หิวอะไรอยู่?</h4>${Object.entries(CATS).map(([k, c]) => `<a href="${link("explore?cat=" + k)}">${c[0]} ${c[1]}</a>`).join("")}</nav>
 <div class="fcol fcontact"><h4>บอกต่อร้านเด็ด</h4>
-<p class="mut">รู้จักร้านอร่อยที่ยังไม่มีในเว็บ? หรือเป็นเจ้าของร้านแล้วอยากให้ร้านอยู่ในกินไหนดี โทรบอกเราได้เลย</p>
-<a class="btn sm" href="tel:${CONTACT_TEL}">📞 ${tel}</a>
-<p class="mut small">ข้อมูลผิด ร้านย้าย หรือร้านปิดไปแล้ว ก็แจ้งเบอร์นี้ได้เหมือนกัน</p></div></div>
+<p class="mut">กินร้านไหนแล้วติดใจ มารีวิวพร้อมแนบรูปเด็ด ๆ ช่วยให้คนพัทลุงเจอร้านอร่อยง่ายขึ้น ยิ่งรีวิว ยิ่งได้เหรียญเข้าบัตรนักชิม 🏅</p>
+<a class="btn sm" href="${link("me")}">✍️ ร่วมรีวิวกับเรา</a>
+<p class="mut small">เจอข้อมูลผิด ร้านย้าย หรือร้านปิดแล้ว? เขียนบอกไว้ในรีวิวร้านนั้นได้เลย ทีมงานอ่านทุกรีวิวแล้วอัปเดตให้</p></div></div>
 <div class="fbottom"><div class="in2">
 <p class="mut small">ℹ️ ข้อมูลร้านรวบรวมจากหน้าร้านบน Wongnai, Google Maps และทีมงาน เวลาเปิด-ปิดและราคาอาจเปลี่ยนได้ แนะนำโทรเช็กก่อนไป · คะแนนและรีวิวมาจากสมาชิกของเว็บนี้</p>
 <div class="row" style="gap:12px"><span class="mut small">© ${yearTH} กินไหนดี พัทลุง · ทำด้วย 💗 เพื่อคนหิวในพัทลุง</span><button class="btn alt sm" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️ กลับขึ้นด้านบน</button></div></div></div>`;
