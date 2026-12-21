@@ -64,8 +64,9 @@ async function shopPickImg(f) {
   try {
     const d = SHOP_EDIT.d, origImg = SHOP_EDIT.orig && SHOP_EDIT.orig.img;
     if (d.img && d.img != origImg) dropFile(d.img); // รูปที่เพิ่งเลือกแล้วเปลี่ยนอีก
-    d.img = await addImage(f, "shops", "shop" + d.id);
+    d.img = await addImage(f, "shops", "shop" + d.id, null, 1600); // รูปปกโชว์กว้างทั้งแถบ เก็บละเอียดกว่ารูปอื่น
     render();
+    const im = new Image; im.onload = () => { if (im.naturalWidth < 900) toast(`⚠️ รูปปกนี้เล็กไป (กว้าง ${im.naturalWidth}px) บนหน้าเว็บจะไม่คม แนะนำรูปกว้าง 1200px ขึ้นไป เช่น ถ่ายเองหรือบันทึกรูปต้นฉบับ ไม่ใช่แคปหน้าจอ/รูปย่อ`) }; im.src = PREV[d.img];
   } catch (e) { toast(e.message) }
 }
 

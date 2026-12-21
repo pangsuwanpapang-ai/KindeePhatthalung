@@ -11,7 +11,8 @@ function shopPage(id) {
   const c = CATS[s.cat], o = openState(s), liked = isLiked(s.id);
   const similar = SHOPS.filter(x => x.id != s.id && x.cat == s.cat).slice(0, 4);
   const url = location.href.split("#")[0] + link("shop/" + s.id);
-  return `<div class="cover" ${picStyle(s)}>${picEmoji(s)}<button class="icon-btn back" onclick="history.length>1?history.back():go('explore')" aria-label="ย้อนกลับ">←</button></div>
+  const im = shopImg(s);
+  return `<div class="cover" ${picStyle(s)}>${picEmoji(s)}${im ? `<img class="cv-img" src="${esc(im)}" alt="" onload="coverFit(this)">` : ""}<button class="icon-btn back" onclick="history.length>1?history.back():go('explore')" aria-label="ย้อนกลับ">←</button></div>
 <div class="shop-head"><div class="row" style="margin-bottom:6px">${c ? `<a class="chip" href="${link("explore?cat=" + s.cat)}" style="text-decoration:none">${c[0]} ${c[1]}</a>` : ""}${s.sub ? `<span class="chip">${esc(s.sub)}</span>` : ""}${o ? `<span class="chip ${o.open ? "ok" : "no"}">${o.text}</span>` : ""}</div>
 <h1>${esc(s.name)}</h1><div class="row" style="margin-top:6px">${ratingHTML(s.id)}${s.price ? `<span class="mut">· 💰 ${esc(s.price)}</span>` : ""}</div>
 <div class="actions"><a class="act" href="${esc(maps(s))}" target="_blank" rel="noopener"><span class="i">${navAct(s)[0]}</span>${navAct(s)[1]}</a>
@@ -42,6 +43,14 @@ ${!REVS_READY ? `<div class="skel" style="height:80px"></div>` : n ? `<div class
 <div class="bars">${dist.map(([k, c]) => `<div class="bar"><span>${k}</span><i><b style="width:${n ? c / n * 100 : 0}%"></b></i><span>${c}</span></div>`).join("")}</div></div>` : ""}
 ${reviewForm(s)}
 <div style="margin-top:8px">${rv.map(r => `<div class="rv">${avatar(r.av, 38)}<div class="grow"><div class="row between"><b>${esc(r.u)}</b><span class="mut" style="font-size:.8rem">${ago(r.d)}</span></div><div class="stars" style="font-size:.85rem">${"★".repeat(r.s)}${"☆".repeat(5 - r.s)}</div><div class="t">${esc(r.t)}</div>${revPhotosHTML(s.id, r.uid)}${user && r.uid == user.uid ? `<div class="row" style="margin-top:6px"><label class="btn alt sm">📷 ${myPhotos(s.id).length ? "เปลี่ยนรูป" : "เพิ่มรูป"}<input type="file" accept="image/*" multiple hidden onchange="addPhotosToMyReview(${s.id},this.files);this.value=''"></label><button class="btn alt sm" onclick="removeReview(${s.id})">🗑️ ลบรีวิวของฉัน</button></div>` : ""}</div></div>`).join("") || (REVS_READY ? `<div class="mut center" style="padding:10px">ยังไม่มีรีวิว มาเป็นคนแรกกัน!</div>` : "")}</div></div>`;
+}
+
+// รูปปกความละเอียดต่ำ: ถ้าต้องขยายเกิน 1.5 เท่าจะแตก → โชว์รูปขนาดจริงให้คม บนพื้นหลังรูปเดียวกันแบบเบลอ
+function coverFit(img) {
+  const c = img.parentElement;
+  if (!c || !img.naturalWidth) return;
+  const sc = Math.max(c.clientWidth / img.naturalWidth, c.clientHeight / img.naturalHeight);
+  if (sc > 1.5) { c.style.setProperty("--cv", `url("${img.src}")`); c.classList.add("lowres") }
 }
 
 // ปุ่มชวนแนบรูป: ยังไม่ล็อกอิน = ไปล็อกอิน, มีฟอร์มรีวิว = เลื่อนไปพิมพ์, รีวิวแล้ว = เลื่อนไปที่รีวิว (มีปุ่มเพิ่มรูป)
