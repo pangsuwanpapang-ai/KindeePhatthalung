@@ -56,7 +56,90 @@
 .box{border:1.5px solid #0000;background:linear-gradient(var(--card),var(--card)) padding-box,
   conic-gradient(from var(--ang),#ff8fb177,var(--line) 18%,var(--line) 42%,#ffb54677 52%,var(--line) 66%,var(--line) 90%,#ff8fb177) border-box;animation:edgeSpin 14s linear infinite}
 
-/* ---- 8) ส่วนท้ายเว็บ: เส้นรุ้งวิ่งด้านบน ---- */
-footer#foot{position:relative;border-top:0}
-footer#foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
-  background:linear-gradient(90deg,#ff5d8f,#ffb546,#ffe27a,#7ed3b2,#5cc8e8,#b28dff,#ff5d8f) 0 0/200% 100%;animation:railRun 8s linear infinite reverse}
+/* ---- 8) ส่วนท้ายเว็บ: ธีมร้านอาหารริมทาง ---- */
+footer#foot{position:relative;border-top:0;padding-top:0;overflow:hidden;
+  background:radial-gradient(620px 320px at 8% 4%,#ff5d8f26,#0000 70%),radial-gradient(560px 320px at 95% 30%,#ffb54624,#0000 70%),radial-gradient(500px 300px at 50% 100%,#7ed3b21a,#0000 70%),var(--bg2)}
+/* กันสาดลายทาง ขอบหยัก */
+footer#foot .awning{height:30px;margin:0 -16px 34px;
+  background:repeating-linear-gradient(90deg,#ff5d8f 0 30px,#fff4e6 30px 60px);
+  -webkit-mask:linear-gradient(#000 0 0) 0 0/100% 15px no-repeat,radial-gradient(circle at 50% 15px,#000 14.5px,#0000 15px) 0 0/30px 30px repeat-x;
+  mask:linear-gradient(#000 0 0) 0 0/100% 15px no-repeat,radial-gradient(circle at 50% 15px,#000 14.5px,#0000 15px) 0 0/30px 30px repeat-x;
+  filter:drop-shadow(0 5px 6px #0003);animation:awnSway 6s ease-in-out infinite;transform-origin:top}
+@keyframes awnSway{50%{transform:scaleY(1.08)}}
+
+/* แถบชวนกดใหญ่ มีน้องเสือ */
+footer#foot .fhero{position:relative;max-width:1080px;margin:0 auto 38px;padding:22px 26px 22px 150px;border-radius:26px;color:#fff;
+  background:linear-gradient(115deg,#ff4f86,#ff7a5c 45%,#ffb546);box-shadow:0 18px 40px #ff5d8f44,inset 0 1px 0 #fff7;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;isolation:isolate}
+footer#foot .fhero::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:.18;
+  background:radial-gradient(circle,#fff 1.6px,#0000 2.2px) 0 0/22px 22px}
+footer#foot .fhero::after{content:"";position:absolute;inset:-3px;border-radius:29px;padding:3px;pointer-events:none;
+  background:conic-gradient(from var(--ang),#0000 0 60%,#fff9 78%,#fff 90%,#ffe27a 95%,#0000 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edgeSpin 4s linear infinite}
+.fh-pet{position:absolute;left:22px;bottom:-6px;width:112px;height:139px;filter:drop-shadow(0 8px 10px #0004)}
+.fh-pet .tg{width:100%;height:100%}
+.fh-food{position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}
+.fh-food i{position:absolute;bottom:-34px;font-style:normal;font-size:1.6rem;opacity:.5;animation:fhUp 7s linear infinite}
+.fh-food i:nth-child(1){left:28%}.fh-food i:nth-child(2){left:40%;animation-delay:-1.2s}.fh-food i:nth-child(3){left:55%;animation-delay:-2.4s}
+.fh-food i:nth-child(4){left:68%;animation-delay:-3.6s}.fh-food i:nth-child(5){left:80%;animation-delay:-4.8s}.fh-food i:nth-child(6){left:92%;animation-delay:-6s}
+@keyframes fhUp{to{transform:translateY(-170px) rotate(200deg);opacity:0}}
+.fh-txt{flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px}
+.fh-txt small{font:600 .9rem Prompt,sans-serif;opacity:.92}
+.fh-txt b{font:800 clamp(1.35rem,2.6vw,1.8rem)/1.2 Prompt,sans-serif;text-shadow:0 2px 0 #c9346155}
+.fh-txt span{font-size:.92rem;opacity:.95}
+.fh-btns{display:flex;gap:8px;flex-wrap:wrap}
+.fh-btns a{padding:10px 16px;border-radius:99px;font:700 .95rem Prompt,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.fh-btns .fb1{background:#fff;color:#e8436f;box-shadow:0 5px 0 #c93461,0 8px 16px #0003}
+.fh-btns .fb2,.fh-btns .fb3{background:#ffffff2e;color:#fff;border:2px solid #fffb}
+.fh-btns a:hover{transform:translateY(-3px) scale(1.04)}
+.fh-btns .fb1:active{transform:translateY(3px);box-shadow:0 2px 0 #c93461}
+
+/* หัวคอลัมน์ + ลิงก์แบบฟองสี */
+footer#foot h4{display:inline-flex;flex-direction:column;gap:5px;width:max-content;font-size:1.05rem}
+footer#foot h4::after{content:"";height:4px;width:38px;border-radius:9px;background:linear-gradient(90deg,#ff5d8f,#ffb546)}
+footer#foot nav.fcol{gap:3px}
+footer#foot nav.fcol a{display:flex;align-items:center;gap:10px;padding:3px 10px 3px 3px;border-radius:99px;transition:background .2s,color .2s,transform .2s}
+footer#foot nav.fcol a i{--lc:#ff8fb1;width:30px;height:30px;flex:none;display:grid;place-items:center;font-style:normal;font-size:.95rem;border-radius:50%;
+  background:color-mix(in srgb,var(--lc) 22%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 45%,#0000);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+footer#foot nav.fcol a[style] i{--lc:inherit}
+footer#foot nav.fcol a:hover{background:color-mix(in srgb,var(--lc,#ff8fb1) 14%,#0000);color:var(--ink);transform:translateX(4px)}
+footer#foot nav.fcol a:hover i{transform:rotate(-12deg) scale(1.18)}
+
+/* ตัวเลขสถิติหลากสี */
+footer#foot .fstat span{border:0;color:#fff;font-weight:600}
+footer#foot .fstat b{color:#fff}
+footer#foot .fstat .s1{background:linear-gradient(135deg,#ff5d8f,#ff8a5c)}
+footer#foot .fstat .s2{background:linear-gradient(135deg,#7c6cf0,#b28dff)}
+footer#foot .fstat .s3{background:linear-gradient(135deg,#2fb59a,#5cc8e8)}
+
+/* คอลัมน์รีวิว: บัตรคูปองรอยปรุ */
+footer#foot .ticket{position:relative;padding:18px 18px 16px;border-radius:18px;display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(160deg,color-mix(in srgb,#ffb546 16%,var(--card)),var(--card) 70%);border:2px dashed color-mix(in srgb,#ffb546 60%,#0000);
+  -webkit-mask:radial-gradient(circle 11px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat}
+footer#foot .ticket p{font-size:.92rem;color:var(--ink)}
+footer#foot .ticket b{color:var(--pri2)}
+footer#foot .ticket .tk-note{font-size:.8rem;color:var(--mut);border-top:1.5px dashed var(--line);padding-top:8px}
+footer#foot .tk-badge{position:absolute;right:12px;top:10px;font-size:1.9rem;animation:tkSwing 2.6s ease-in-out infinite;transform-origin:50% 0}
+@keyframes tkSwing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+
+/* แถบล่าง */
+footer#foot .beat{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+footer#foot .totop{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;padding:6px 16px 6px 6px;border-radius:99px;font:600 .88rem Prompt,sans-serif;color:var(--ink);
+  background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .2s}
+footer#foot .totop i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,#ff5d8f,#ffb546);transform:rotate(-45deg);transition:transform .4s}
+footer#foot .totop:hover{transform:translateY(-2px)}
+footer#foot .totop:hover i{transform:rotate(-45deg) translate(3px,-3px)}
+
+@media(max-width:860px){
+  footer#foot .fhero{padding:20px 18px 20px 122px}
+  .fh-pet{left:10px;width:96px;height:119px}
+  .fh-btns{width:100%}}
+@media(max-width:520px){
+  footer#foot .fhero{padding:16px 14px 16px 92px;margin-bottom:28px;row-gap:14px}
+  .fh-pet{left:6px;top:8px;bottom:auto;width:78px;height:97px}
+  .fh-txt{min-height:92px;justify-content:center}
+  .fh-btns{margin-left:-78px;width:calc(100% + 78px)}
+  .fh-btns a{flex:1;text-align:center;padding:9px 8px;font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){footer#foot .awning,.fh-food i,footer#foot .tk-badge,footer#foot .beat,footer#foot .fhero::after{animation:none}}

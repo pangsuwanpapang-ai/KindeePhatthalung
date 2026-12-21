@@ -71,21 +71,27 @@ ${themeSwitch()}${meButton()}</div>`;
 
 function renderFooter() {
   const yearTH = new Date().getFullYear() + 543;
-  const links = [["", "🏠 หน้าแรก"], ["explore", "🔍 ค้นหาร้าน"], ["random", "🎡 วงล้อสุ่มร้าน"], ["news", "📰 ข่าวสาร"], ["videos", "🎬 พาไปกิน"], ["me", "❤️ ร้านที่ถูกใจ"]];
-  $("#foot").innerHTML = `<div class="in">
+  const links = [["", "🏠", "หน้าแรก"], ["explore", "🔍", "ค้นหาร้าน"], ["random", "🎡", "วงล้อสุ่มร้าน"], ["play", "🎮", "เกมน้องกินดี"], ["news", "📰", "ข่าวสาร"], ["videos", "🎬", "พาไปกิน"], ["me", "❤️", "ร้านที่ถูกใจ"]];
+  const lk = (h, e, l, c) => `<a href="${h}"${c ? ` style="--lc:${c}"` : ""}><i>${e}</i><span>${l}</span></a>`;
+  $("#foot").innerHTML = `<div class="awning" aria-hidden="true"></div>
+<div class="fhero"><span class="fh-food" aria-hidden="true"><i>🍜</i><i>🧋</i><i>🍗</i><i>🍰</i><i>🌶️</i><i>🍤</i></span>
+<span class="fh-pet" aria-hidden="true">${tigerBody()}</span>
+<div class="fh-txt"><small>ยังคิดไม่ออกว่ากินอะไรดี?</small><b>ให้น้องกินดีช่วยเลือก!</b><span>${SHOPS.length} ร้านอร่อยในเมืองพัทลุง รอให้คุณไปชิมอยู่</span></div>
+<div class="fh-btns"><a class="fb1" href="${link("random")}">🎡 หมุนวงล้อ</a><a class="fb2" href="${link("play")}">🎮 เล่นเกม</a><a class="fb3" href="${link("explore")}">🔍 ค้นหาร้าน</a></div></div>
+<div class="in">
 <div class="fcol fbrand"><div class="logo">${logoInner()}</div>
 <p class="tag">หิวเมื่อไหร่ ให้เราช่วยเลือก 🍓</p>
 <p class="mut">รวมร้านอร่อยในอำเภอเมืองพัทลุง ตั้งแต่ก๋วยเตี๋ยวเจ้าเด็ด ข้าวแกงปักษ์ใต้ คาเฟ่มุมสวย ไปจนถึงชาบูหมูกระทะ ค้นหาตามงบ สุ่มร้านด้วยวงล้อ แล้วอ่านรีวิวจากคนที่ไปกินมาจริง</p>
-<div class="fstat"><span><b>${SHOPS.length}</b> ร้าน</span><span><b>${Object.keys(CATS).length}</b> หมวด</span><span><b>1</b> อำเภอที่อร่อยที่สุด 😋</span></div></div>
-<nav class="fcol" aria-label="เมนูลัด"><h4>เมนูลัด</h4>${links.map(([p, l]) => `<a href="${link(p)}">${l}</a>`).join("")}</nav>
-<nav class="fcol" aria-label="หมวดอาหาร"><h4>หิวอะไรอยู่?</h4>${Object.entries(CATS).map(([k, c]) => `<a href="${link("explore?cat=" + k)}">${c[0]} ${c[1]}</a>`).join("")}</nav>
-<div class="fcol fcontact"><h4>บอกต่อร้านเด็ด</h4>
-<p class="mut">กินร้านไหนแล้วติดใจ มารีวิวพร้อมแนบรูปเด็ด ๆ ช่วยให้คนพัทลุงเจอร้านอร่อยง่ายขึ้น ยิ่งรีวิว ยิ่งได้เหรียญเข้าบัตรนักชิม 🏅</p>
+<div class="fstat"><span class="s1"><b>${SHOPS.length}</b> ร้าน</span><span class="s2"><b>${Object.keys(CATS).length}</b> หมวด</span><span class="s3"><b>1</b> อำเภอที่อร่อยที่สุด 😋</span></div></div>
+<nav class="fcol" aria-label="เมนูลัด"><h4>เมนูลัด</h4>${links.map(([p, e, l]) => lk(link(p), e, l)).join("")}</nav>
+<nav class="fcol" aria-label="หมวดอาหาร"><h4>หิวอะไรอยู่?</h4>${Object.entries(CATS).map(([k, c]) => lk(link("explore?cat=" + k), c[0], c[1], c[2])).join("")}</nav>
+<div class="fcol fcontact"><div class="ticket"><span class="tk-badge" aria-hidden="true">🏅</span><h4>บอกต่อร้านเด็ด</h4>
+<p>กินร้านไหนแล้วติดใจ มารีวิวพร้อมแนบรูปเด็ด ๆ ช่วยให้คนพัทลุงเจอร้านอร่อยง่ายขึ้น <b>ยิ่งรีวิว ยิ่งได้เหรียญเข้าบัตรนักชิม</b></p>
 <a class="btn sm" href="${link("me")}">✍️ ร่วมรีวิวกับเรา</a>
-<p class="mut small">เจอข้อมูลผิด ร้านย้าย หรือร้านปิดแล้ว? เขียนบอกไว้ในรีวิวร้านนั้นได้เลย ทีมงานอ่านทุกรีวิวแล้วอัปเดตให้</p></div></div>
+<p class="tk-note">เจอข้อมูลผิด ร้านย้าย หรือร้านปิดแล้ว? เขียนบอกไว้ในรีวิวร้านนั้นได้เลย ทีมงานอ่านทุกรีวิวแล้วอัปเดตให้</p></div></div></div>
 <div class="fbottom"><div class="in2">
 <p class="mut small">ℹ️ ข้อมูลร้านรวบรวมจากหน้าร้านบน Wongnai, Google Maps และทีมงาน เวลาเปิด-ปิดและราคาอาจเปลี่ยนได้ แนะนำโทรเช็กก่อนไป · คะแนนและรีวิวมาจากสมาชิกของเว็บนี้</p>
-<div class="row" style="gap:12px"><span class="mut small">© ${yearTH} กินไหนดี พัทลุง · ทำด้วย 💗 เพื่อคนหิวในพัทลุง</span><button class="btn alt sm" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️ กลับขึ้นด้านบน</button></div></div></div>`;
+<div class="row between" style="gap:12px"><span class="mut small">© ${yearTH} กินไหนดี พัทลุง · ทำด้วย <span class="beat">💗</span> เพื่อคนหิวในพัทลุง</span><button class="totop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="กลับขึ้นด้านบน"><i>🚀</i><span>กลับขึ้นด้านบน</span></button></div></div></div>`;
 }
 
 // ===== ดูรูปเต็มจอ (ปัดซ้าย/ขวา, ลูกศร, Esc) =====
