@@ -1844,7 +1844,7 @@ window.SITE = {
     {
       "id": 30,
       "name": "ชานนท์ คอฟฟี่ เมืองพัทลุง",
-      "cat": null,
+      "cat": "order",
       "sub": "ร้านอาหารตามสั่ง/เครื่องดื่ม",
       "addr": null,
       "loc": "https://maps.app.goo.gl/jktDibPdBEyL1aF86",
