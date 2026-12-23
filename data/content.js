@@ -1840,6 +1840,118 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 30,
+      "name": "ชานนท์ คอฟฟี่ เมืองพัทลุง",
+      "cat": null,
+      "sub": "ร้านอาหารตามสั่ง/เครื่องดื่ม",
+      "addr": null,
+      "loc": "https://maps.app.goo.gl/jktDibPdBEyL1aF86",
+      "near": null,
+      "tel": "093-167-3069",
+      "hours": "08:00 – 21:00 น. (หยุดทุกวันพุธ)",
+      "price": "ตำ่กว่า 100 บาท",
+      "pmax": 70,
+      "desc": "การผสมผสานระหว่างคาเฟ่วิวธรรมชาติใกล้ชิดเขาอกทะลุ กับอาหารตามสั่งรสจัดจ้านในราคาสบายกระเป๋า (เฉลี่ยไม่เกิน 100 บาท)",
+      "img": "images/shops/shop30-1797995591811.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop30g-1797995458688.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995464073.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995469203.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995473709.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995479613.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995490476.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995495500.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995500664.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995505282.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995510870.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995515962.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995519583.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995523251.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995526389.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995529923.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995534034.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995537677.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995540644.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop30g-1797995543776.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
