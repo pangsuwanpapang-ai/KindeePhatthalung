@@ -2233,7 +2233,7 @@ window.SITE = {
     }
   ],
   "catImg": {
-    "cafe": "images/categories/cafe-1796198626974.jpg",
+    "cafe": "images/categories/cafe-1798104147359.jpg",
     "order": "images/categories/order-1796198641532.jpg",
     "shabu": "images/categories/shabu-1796198665367.jpg",
     "noodle": "images/categories/noodle-1796198677031.jpg",
@@ -2288,7 +2288,7 @@ window.SITE = {
     "tint": "soft"
   },
   "play": {
-    "wheel": "",
+    "wheel": "images/play/wheel-1798104294664.jpg",
     "fortune": "",
     "tint": "mid"
   }
