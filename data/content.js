@@ -2153,6 +2153,83 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 34,
+      "name": "บิ๊กแอ๊ด 888",
+      "cat": "general",
+      "sub": null,
+      "addr": null,
+      "loc": null,
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop34-1798096714696.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop34g-1798096725962.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096734149.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096738654.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096742532.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096746658.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096756239.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096761396.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096764742.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096768102.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096774235.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096780116.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop34g-1798096784039.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
