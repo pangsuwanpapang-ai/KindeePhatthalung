@@ -2289,7 +2289,7 @@ window.SITE = {
   },
   "play": {
     "wheel": "images/play/wheel-1798104294664.jpg",
-    "fortune": "",
+    "fortune": "images/play/fortune-1798105494311.jpg",
     "tint": "mid"
   }
 };
