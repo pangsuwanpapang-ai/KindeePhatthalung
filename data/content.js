@@ -2215,6 +2215,58 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 35,
+      "name": "hatyai sashimi",
+      "cat": "shabu",
+      "sub": "ร้านอาหารญี่ปุ่น",
+      "addr": null,
+      "loc": null,
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop35-1798279556525.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop35g-1798279491541.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop35g-1798279497613.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop35g-1798279503670.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop35g-1798279507114.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop35g-1798279511428.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop35g-1798279516254.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop35g-1798279549050.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
@@ -2229,13 +2281,18 @@ window.SITE = {
       "k": "ร้านเปิดใหม่",
       "t": "ระดา RADA (Rada Camp & Chill)   นั่งชิลล์และดนตรีสด",
       "b": "• ที่ตั้ง: 404 ตำบลตำนาน (เส้นบายพาส) อำเภอเมืองพัทลุง\n• จุดเด่น: บรรยากาศสไตล์แคมป์ปิ้งช่วงค่ำ มีดนตรีสด มีเมนูกับแกล้มและอาหารจานเดียว เช่น ยำแซลมอน ยำปลาดุกฟูมะม่วง\n• เวลาเปิด–ปิด: ทุกวัน 16:00–00:00 น.",
-      "u": "images/news/news-1796213719256.jpg"
+      "u": "images/news/news-1796213719256.jpg",
+      "sid": 9,
+      "where": null,
+      "addr": null,
+      "loc": null,
+      "id": "0"
     },
     {
       "id": "my1bf2fe",
       "k": "ร้านเปิดใหม่",
-      "t": "ร้านเปิดใหม่ใจกลางเมือง",
-      "b": "",
+      "t": "ร้านอาหารญี่ปุ่นเปิดใหม่ใจกลางเมือง",
+      "b": "ผสมผสานร้านอาหารญี่ปุ่นคุณภาพเข้ากับความเข้าถึงง่ายในราคาสบายกระเป๋าและบรรยากาศสไตล์แฮงเอาต์ที่เป็นเอกลักษณ์ของภาคใต้ โดยมีรายละเอียดดังนี้",
       "u": "images/news/news-1798101930341.jpg",
       "sid": null,
       "where": "Hatyai Sashimi สาขาพัทลุง",
