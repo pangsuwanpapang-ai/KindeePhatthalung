@@ -2167,23 +2167,8 @@ window.SITE = {
       "price": "เริ่มต้น 60 บาท",
       "pmax": 250,
       "desc": "ร้านข้าวต้มและอาหารตามสั่งรอบค่ำถึงดึก ตั้งอยู่ริมถนนบายพาสเมืองพัทลุง ตำบลตำนาน อำเภอเมือง จังหวัดพัทลุง เหมาะสำหรับมื้อค่ำ มื้อดึก หรือนั่งสังสรรค์กับกลุ่มเพื่อน",
-      "img": "images/shops/shop34-1798096714696.jpg",
+      "img": "images/shops/shop34-1798279349809.jpg",
       "gallery": [
-        {
-          "src": "images/shops/shop34g-1798096725962.jpg",
-          "kind": "food",
-          "cap": ""
-        },
-        {
-          "src": "images/shops/shop34g-1798096734149.jpg",
-          "kind": "vibe",
-          "cap": ""
-        },
-        {
-          "src": "images/shops/shop34g-1798096738654.jpg",
-          "kind": "food",
-          "cap": ""
-        },
         {
           "src": "images/shops/shop34g-1798096742532.jpg",
           "kind": "food",
