@@ -2714,6 +2714,88 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 42,
+      "name": "ร้านอาหารบ้านตำนาน",
+      "cat": null,
+      "sub": null,
+      "addr": null,
+      "loc": null,
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop42-1798382120410.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop42g-1798382103162.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382128157.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382134760.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382138893.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382143177.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382147737.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382152182.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382156812.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382162438.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382167554.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382177874.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382183052.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop42g-1798382189252.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
