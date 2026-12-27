@@ -2329,6 +2329,68 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 37,
+      "name": "KIRI PHATTHALUNG",
+      "cat": "cafe",
+      "sub": "ึคาเฟ่",
+      "addr": null,
+      "loc": null,
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop37-1798345964892.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop37g-1798345903522.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345907816.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345911648.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345915521.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345919547.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345923803.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345928728.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345932567.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop37g-1798345959643.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
