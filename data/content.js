@@ -2550,6 +2550,170 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 40,
+      "name": "เคียงทะเล เทอเรส (ลำปำ พัทลุง)",
+      "cat": "general",
+      "sub": null,
+      "addr": null,
+      "loc": null,
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop40-1798348914360.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop40g-1798348809151.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348814964.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348818445.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348821932.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348825242.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348828927.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348832440.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348844119.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348847536.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348851372.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348855294.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop40g-1798348918935.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "ทิวทัศน์ @ ไฮเวย์",
+      "cat": "general",
+      "sub": null,
+      "addr": null,
+      "loc": null,
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop41-1798349559118.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop41g-1798348995929.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798348999334.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349002675.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349006364.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349010794.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349016104.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349026755.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349034522.jpg",
+          "kind": "vibe",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349038542.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349043513.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349048737.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349053222.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349394202.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop41g-1798349654900.jpg",
+          "kind": "vibe",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
