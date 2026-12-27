@@ -2267,6 +2267,68 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 36,
+      "name": "Lemon Thyme Cafe",
+      "cat": "cafe",
+      "sub": "คาเฟ่",
+      "addr": null,
+      "loc": null,
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop36-1798345758816.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop36g-1798345524996.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345529992.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345535488.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345540460.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345547009.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345555666.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345562094.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345569822.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop36g-1798345578442.jpg",
+          "kind": "food",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
