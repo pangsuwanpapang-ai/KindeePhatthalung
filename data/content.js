@@ -2934,14 +2934,7 @@ window.SITE = {
       "id": "1"
     }
   ],
-  "videos": [
-    {
-      "n": "อาชาคาเฟ่",
-      "d": "",
-      "c": "cafe",
-      "u": "videos/clip-1796215536124.mp4"
-    }
-  ],
+  "videos": [],
   "hero": {
     "imgs": [
       "images/hero/hero-1796218351685.jpg",
