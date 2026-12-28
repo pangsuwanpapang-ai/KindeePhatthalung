@@ -2222,7 +2222,7 @@ window.SITE = {
       "cat": "shabu",
       "sub": "ร้านอาหารญี่ปุ่น",
       "addr": null,
-      "loc": null,
+      "loc": "https://maps.app.goo.gl/T669v2Wk6DHBBEZJ7?g_st=ic",
       "near": null,
       "tel": null,
       "hours": null,
