@@ -2796,6 +2796,78 @@ window.SITE = {
           "cap": ""
         }
       ]
+    },
+    {
+      "id": 43,
+      "name": "Tea’s Time",
+      "cat": "general",
+      "sub": null,
+      "addr": null,
+      "loc": "https://maps.app.goo.gl/tnd2A4zNUwAsuTGP6?g_st=ic",
+      "near": null,
+      "tel": null,
+      "hours": null,
+      "price": null,
+      "pmax": null,
+      "desc": null,
+      "img": "images/shops/shop43-1798423974558.jpg",
+      "gallery": [
+        {
+          "src": "images/shops/shop43g-1798423922618.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423926596.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423930242.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423934279.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423937567.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423941193.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423944575.jpg",
+          "kind": "other",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423949539.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423953989.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423959426.jpg",
+          "kind": "food",
+          "cap": ""
+        },
+        {
+          "src": "images/shops/shop43g-1798423964173.jpg",
+          "kind": "other",
+          "cap": ""
+        }
+      ]
     }
   ],
   "catImg": {
